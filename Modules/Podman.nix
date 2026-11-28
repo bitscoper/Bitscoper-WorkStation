@@ -42,6 +42,8 @@
         defaultNetwork.settings = {
           dns_enabled = true;
         };
+
+        autoPrune.enable = true;
       };
 
       oci-containers.backend = "podman";
@@ -55,15 +57,50 @@
       config.virtualisation.podman.networkSocket.port
     ];
 
-    environment.systemPackages =
-      with pkgs;
-      [
-        diffoci
-        dive
-        podman-compose
-        pods
-      ]
-      ++ config.virtualisation.podman.extraRuntimes;
+    systemd = {
+      services = {
+        podman-clean-transient.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+        podman-restart.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+
+        ghostunnel-server-podman-socket.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+      };
+
+      sockets.podman.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+
+      timers = {
+        podman-auto-update.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+        podman-prune.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+      };
+
+      user = {
+        services = {
+          podman-clean-transient.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+          podman-restart.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+        };
+
+        sockets.podman.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+
+        timers.podman-auto-update.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+      };
+    };
+
+    environment = {
+      systemPackages =
+        with pkgs;
+        [
+          diffoci
+          dive
+          podman-compose
+          pods
+        ]
+        ++ config.virtualisation.podman.extraRuntimes;
+
+      shellAliases = {
+        start_podman = "sudo systemctl start podman.socket ghostunnel-server-podman-socket.service podman-clean-transient.service podman-restart.service podman-auto-update.timer podman-prune.timer; systemctl --user start podman.socket podman-clean-transient.service podman-restart.service podman-auto-update.timer";
+
+        stop_podman = "systemctl --user stop podman.socket podman.service podman-clean-transient.service podman-restart.service podman-auto-update.timer podman-auto-update.service; sudo systemctl stop podman.socket podman.service ghostunnel-server-podman-socket.service podman-clean-transient.service podman-restart.service podman-auto-update.timer podman-auto-update.service podman-prune.timer podman-prune.service";
+      };
+    };
 
     users.users.normal.extraGroups = [
       "podman"

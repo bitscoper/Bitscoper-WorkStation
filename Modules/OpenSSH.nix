@@ -68,6 +68,8 @@
       showMotd = true;
     };
 
+    systemd.services.sshd.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+
     programs.ssh = {
       package = config.services.openssh.package;
     };

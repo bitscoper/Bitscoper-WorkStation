@@ -83,6 +83,8 @@ let
 in
 {
   config = {
+    virtualisation.containerd.enable = true;
+
     services = {
       etcd = {
         enable = true;
@@ -356,6 +358,7 @@ in
           wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
         };
 
+        containerd.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
         etcd.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
         flannel.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
 
@@ -393,9 +396,9 @@ in
         ];
 
       shellAliases = {
-        start_kubernetes = "sudo systemctl start etcd.service flannel.service kube-proxy.service kube-addon-manager.service kube-apiserver.service kube-controller-manager.service kube-scheduler.service kubelet.service";
+        start_kubernetes = "sudo systemctl start containerd.service etcd.service flannel.service kube-proxy.service kube-addon-manager.service kube-apiserver.service kube-controller-manager.service kube-scheduler.service kubelet.service";
 
-        stop_kubernetes = "sudo systemctl stop etcd.service flannel.service kube-proxy.service kube-addon-manager.service kube-apiserver.service kube-controller-manager.service kube-scheduler.service kubelet.service";
+        stop_kubernetes = "sudo systemctl stop containerd.service etcd.service flannel.service kube-proxy.service kube-addon-manager.service kube-apiserver.service kube-controller-manager.service kube-scheduler.service kubelet.service";
       };
     };
 
