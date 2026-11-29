@@ -9,14 +9,14 @@
   ...
 }:
 let
-  stableNixPackages =
-    import
-      (fetchTarball {
-        url = "https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.05.tar.gz";
-      })
-      {
-        config = config.nixpkgs.config;
-      };
+  # stableNixPackages =
+  #   import
+  #     (fetchTarball {
+  #       url = "https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.05.tar.gz";
+  #     })
+  #     {
+  #       config = config.nixpkgs.config;
+  #     };
 
   homeManagerFlake = builtins.getFlake "github:nix-community/home-manager/master";
   sysdManagerFlake = builtins.getFlake "github:plrigaux/sysd-manager/main";
@@ -29,10 +29,6 @@ let
     emoji = "Noto Color Emoji";
   };
 
-  bgrtBmpFile = builtins.path {
-    path = "/sys/firmware/acpi/bgrt/image";
-    name = "bgrt.bmp";
-  };
   themedBgrtPngFile =
     pkgs.runCommand "Themed_BGRT.png"
       {
@@ -43,7 +39,12 @@ let
       ''
         set -euo pipefail
 
-        magick BMP:${bgrtBmpFile} \
+        magick BMP:${
+          builtins.path {
+            path = "/sys/firmware/acpi/bgrt/image";
+            name = "bgrt.bmp";
+          }
+        } \
           -fuzz 16% \
           -transparent black \
           -background "#1e1e2e" \
@@ -61,49 +62,6 @@ let
 
   designFactor = 8.0;
   transitionDuration = 400; # 400 Milliseconds
-
-  tlsCertificateFiles =
-    pkgs.runCommand "TLS_Certificate_Files"
-      {
-        CN = config.networking.fqdn;
-      }
-      ''
-        set -euo pipefail
-
-        mkdir -p "$out"
-
-        cat > OpenSSL.cnf <<EOF
-        [req]
-        prompt = no
-        distinguished_name = dn
-        x509_extensions = v3_ca
-
-        [dn]
-        CN = $CN
-
-        [v3_ca]
-        basicConstraints = critical, CA:TRUE
-        keyUsage = critical, digitalSignature, keyCertSign, cRLSign
-        subjectKeyIdentifier = hash
-        authorityKeyIdentifier = keyid:always
-        subjectAltName = @alt_names
-
-        [alt_names]
-        DNS.1 = $CN
-        EOF
-
-        ${pkgs.openssl}/bin/openssl ecparam -name secp521r1 -genkey -noout -out "$out/Private.key"
-
-        ${pkgs.openssl}/bin/openssl req -new -x509 -key "$out/Private.key" -out "$out/Certificate.crt" -days 36500 -config OpenSSL.cnf
-
-        cat "$out/Private.key" "$out/Certificate.crt" > "$out/Concatenated.pem"
-
-        cp "$out/Certificate.crt" "$out/CA_Certificate.crt"
-      '';
-  tlsCACertificateFile = "${tlsCertificateFiles}/CA_Certificate.crt";
-  tlsCertificateFile = "${tlsCertificateFiles}/Certificate.crt";
-  tlsCertificatePrivateKeyFile = "${tlsCertificateFiles}/Private.key";
-  tlsCertificateConcatenatedFile = "${tlsCertificateFiles}/Concatenated.pem";
 in
 {
   _class = "nixos";
@@ -113,10 +71,6 @@ in
       designFactor
       fontPreferences
       themedBgrtPngFile
-      tlsCACertificateFile
-      tlsCertificateConcatenatedFile
-      tlsCertificateFile
-      tlsCertificatePrivateKeyFile
       transitionDuration
       wallpaperFile
       ;
@@ -222,6 +176,8 @@ in
     ./Modules/xdg-desktop-portal-gtk.nix
     ./Modules/XDG.nix
     ./Modules/Zed.nix
+
+    ./TLS_Certificate_Files.nix
 
     ./Hardware_Specific_Modules/ASUS_VivoBook_X415EA.nix
     ./Hardware_Specific_Modules/Fantech_EOS_Lite_GP15L_Multi-Platform_Gamepad.nix
@@ -910,6 +866,7 @@ in
         fh
         file
         fileinfo
+        filen-desktop
         findutils
         flake-checker
         flare-floss
@@ -1122,14 +1079,13 @@ in
         sof-tools
         songrec
         soundconverter
-        spectre-meltdown-checker
+        spectre-meltdown-checker # sudo spectre-meltdown-checker
         speedtest
         spytrap-adb
         sqlite-analyzer
         squashfuse
         srain
         sslscan
-        stableNixPackages.filen-desktop
         stdenv.cc.libc.out # Includes Locales
         steam-run-free
         stellarium

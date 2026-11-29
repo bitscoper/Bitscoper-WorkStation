@@ -468,22 +468,13 @@ in
               TMP="$(mktemp -d)"
               trap 'rm -rf "$TMP"' EXIT
 
-              nix-store --query --requisites "$LUTRIS" \
-                > "$TMP/store-closure"
+              nix-store --query --requisites "$LUTRIS" > "$TMP/store-closure"
 
               mapfile -t STORE_REFS < "$TMP/store-closure"
 
-              PYTHON_TAG="$(
-                "$PYTHON" -c \
-                  'import sys; print("python%d.%d" % sys.version_info[:2])'
-              )"
+              PYTHON_TAG="$("$PYTHON" -c 'import sys; print("python%d.%d" % sys.version_info[:2])')"
 
-              INIT="$(
-                sed -nE \
-                  's/.*--symlink[[:space:]]+([^[:space:]]+)[[:space:]]+\/init.*/\1/p' \
-                  "$WRAPPER" |
-                  head -n1
-              )"
+              INIT="$(sed -nE 's/.*--symlink[[:space:]]+([^[:space:]]+)[[:space:]]+\/init.*/\1/p' "$WRAPPER" | head -n1)"
 
               if [[ -z "$INIT" || ! -f "$INIT" ]]; then
                 exit 1
@@ -651,9 +642,7 @@ in
 
               cp "$WRAPPER" "$TMP/lutris-wrapper"
 
-              sed -i \
-                "s|--symlink $INIT /init|--symlink $TMP/init /init|" \
-                "$TMP/lutris-wrapper"
+              sed -i "s|--symlink $INIT /init|--symlink $TMP/init /init|" "$TMP/lutris-wrapper"
 
               if ! grep -Fq -- "--symlink $TMP/init /init" "$TMP/lutris-wrapper"; then
                 exit 1

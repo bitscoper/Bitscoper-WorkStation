@@ -3,7 +3,6 @@
 {
   config,
   pkgs,
-  tlsCertificateConcatenatedFile,
   ...
 }:
 {
@@ -14,7 +13,7 @@
       hostname = config.networking.fqdn;
       listen = {
         address = "0.0.0.0";
-        port = 11111;
+        port = 11110; # HTTP
       };
 
       admin = {
@@ -23,6 +22,15 @@
       };
 
       extraConfig = ''
+        <listen-socket>
+          <bind-address>0.0.0.0</bind-address>
+          <port>11111</port>
+          <ssl>1</ssl>
+        </listen-socket>
+        <paths>
+          <ssl-certificate>${config.customOptions.pathsOfTlsCertificateFiles.concatenated}</ssl-certificate>
+        </paths>
+        <server-id>${config.networking.fqdn}</server-id>
         <location>${config.networking.fqdn}</location>
         <admin>root@${config.networking.fqdn}</admin>
         <authentication>
@@ -32,13 +40,9 @@
         <directory>
           <yp-url>http://dir.xiph.org/cgi-bin/yp-cgi</yp-url>
         </directory>
-        <paths>
-        <ssl-certificate>${tlsCertificateConcatenatedFile}</ssl-certificate>
-        </paths>
         <logging>
           <loglevel>2</loglevel>
         </logging>
-        <server-id>${config.networking.fqdn}</server-id>
       ''; # <loglevel>2</loglevel> = Warn
     };
 

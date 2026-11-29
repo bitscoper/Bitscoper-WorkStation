@@ -3,9 +3,6 @@
 {
   config,
   pkgs,
-  tlsCACertificateFile,
-  tlsCertificateFile,
-  tlsCertificatePrivateKeyFile,
   ...
 }:
 {
@@ -30,10 +27,10 @@
           port = 2376;
 
           tls = {
-            cert = tlsCertificateFile;
-            key = tlsCertificatePrivateKeyFile;
+            cert = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+            key = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
 
-            cacert = tlsCACertificateFile;
+            cacert = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
           };
 
           openFirewall = true;

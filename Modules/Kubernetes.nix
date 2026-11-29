@@ -3,9 +3,6 @@
 {
   config,
   pkgs,
-  tlsCACertificateFile,
-  tlsCertificateFile,
-  tlsCertificatePrivateKeyFile,
   ...
 }:
 let
@@ -36,7 +33,7 @@ let
 
         serial="$(openssl rand -hex 16)"
 
-        openssl x509 -req -in Scheduler.csr -CA "${tlsCACertificateFile}" -CAkey "${tlsCertificatePrivateKeyFile}" -set_serial "0x$serial" -out "$out/Certificate.crt" -days 365 -sha512 -extfile Scheduler_Extensions.cnf -extensions scheduler_tls_certificate
+        openssl x509 -req -in Scheduler.csr -CA "${config.customOptions.pathsOfTlsCertificateFiles.caCertificate}" -CAkey "${config.customOptions.pathsOfTlsCertificateFiles.privateKey}" -set_serial "0x$serial" -out "$out/Certificate.crt" -days 365 -sha512 -extfile Scheduler_Extensions.cnf -extensions scheduler_tls_certificate
       '';
 
   administratorTlsCertificateFiles =
@@ -66,13 +63,13 @@ let
 
         printf '1000\n' > CA.srl
 
-        openssl x509 -req -in Administrator.csr -CA "${tlsCACertificateFile}" -CAkey "${tlsCertificatePrivateKeyFile}" -CAserial CA.srl -out "$out/Certificate.crt" -days 365 -sha512 -extfile Administrator_Extensions.cnf -extensions administrator_tls_certificate
+        openssl x509 -req -in Administrator.csr -CA "${config.customOptions.pathsOfTlsCertificateFiles.caCertificate}" -CAkey "${config.customOptions.pathsOfTlsCertificateFiles.privateKey}" -CAserial CA.srl -out "$out/Certificate.crt" -days 365 -sha512 -extfile Administrator_Extensions.cnf -extensions administrator_tls_certificate
       '';
 
   administratorKubeconfig = config.services.kubernetes.lib.mkKubeConfig "cluster-admin" {
     server = config.services.kubernetes.apiserverAddress;
 
-    caFile = tlsCACertificateFile;
+    caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
     certFile = "${administratorTlsCertificateFiles}/Certificate.crt";
     keyFile = "${administratorTlsCertificateFiles}/Private.key";
   };
@@ -91,9 +88,9 @@ in
         package = pkgs.etcd;
 
         name = config.networking.fqdn;
-        trustedCaFile = tlsCACertificateFile;
-        certFile = tlsCertificateFile;
-        keyFile = tlsCertificatePrivateKeyFile;
+        trustedCaFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+        certFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+        keyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
 
         clientCertAuth = true;
         listenClientUrls = [
@@ -104,9 +101,9 @@ in
         ];
 
         peerClientCertAuth = true;
-        peerTrustedCaFile = tlsCACertificateFile;
-        peerCertFile = tlsCertificateFile;
-        peerKeyFile = tlsCertificatePrivateKeyFile;
+        peerTrustedCaFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+        peerCertFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+        peerKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
         listenPeerUrls = [
           "https://0.0.0.0:2380"
         ];
@@ -135,9 +132,9 @@ in
         kubeconfig = config.services.kubernetes.lib.mkKubeConfig "flannel" {
           server = config.services.kubernetes.apiserverAddress;
 
-          caFile = tlsCACertificateFile;
-          certFile = tlsCertificateFile;
-          keyFile = tlsCertificatePrivateKeyFile;
+          caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+          certFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+          keyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
         };
       };
 
@@ -153,16 +150,16 @@ in
         easyCerts = false; # Done Manually Instead
 
         masterAddress = config.networking.fqdn;
-        caFile = tlsCACertificateFile;
+        caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
 
         apiserverAddress = "https://${config.networking.fqdn}:6443";
 
         kubeconfig = {
           server = config.services.kubernetes.apiserverAddress;
 
-          caFile = tlsCACertificateFile;
-          certFile = tlsCertificateFile;
-          keyFile = tlsCertificatePrivateKeyFile;
+          caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+          certFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+          keyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
         };
 
         addonManager = {
@@ -209,9 +206,9 @@ in
           kubeconfig = {
             server = config.services.kubernetes.apiserverAddress;
 
-            caFile = tlsCACertificateFile;
-            certFile = tlsCertificateFile;
-            keyFile = tlsCertificatePrivateKeyFile;
+            caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+            certFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+            keyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
           };
         };
 
@@ -224,8 +221,8 @@ in
         apiserver = {
           enable = true;
 
-          tlsCertFile = tlsCertificateFile;
-          tlsKeyFile = tlsCertificatePrivateKeyFile;
+          tlsCertFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+          tlsKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
           bindAddress = "0.0.0.0";
           securePort = 6443;
 
@@ -235,25 +232,25 @@ in
               "https://${config.networking.fqdn}:2379"
             ];
 
-            caFile = tlsCACertificateFile;
-            certFile = tlsCertificateFile;
-            keyFile = tlsCertificatePrivateKeyFile;
+            caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+            certFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+            keyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
           };
 
           apiAudiences = "api,https://kubernetes.default.svc.${config.networking.fqdn}";
 
-          clientCaFile = tlsCACertificateFile;
+          clientCaFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
 
-          proxyClientCertFile = tlsCertificateFile;
-          proxyClientKeyFile = tlsCertificatePrivateKeyFile;
+          proxyClientCertFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+          proxyClientKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
 
-          kubeletClientCaFile = tlsCACertificateFile;
-          kubeletClientCertFile = tlsCertificateFile;
-          kubeletClientKeyFile = tlsCertificatePrivateKeyFile;
+          kubeletClientCaFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+          kubeletClientCertFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+          kubeletClientKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
 
           serviceAccountIssuer = "https://kubernetes.default.svc.${config.networking.fqdn}";
-          serviceAccountKeyFile = tlsCertificatePrivateKeyFile;
-          serviceAccountSigningKeyFile = tlsCertificatePrivateKeyFile;
+          serviceAccountKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
+          serviceAccountSigningKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
 
           allowPrivileged = false;
         };
@@ -261,22 +258,22 @@ in
         controllerManager = {
           enable = true;
 
-          rootCaFile = tlsCACertificateFile;
-          tlsCertFile = tlsCertificateFile;
-          tlsKeyFile = tlsCertificatePrivateKeyFile;
+          rootCaFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+          tlsCertFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+          tlsKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
           bindAddress = "0.0.0.0";
           securePort = 10252;
 
-          serviceAccountKeyFile = tlsCertificatePrivateKeyFile;
+          serviceAccountKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
 
           leaderElect = true;
 
           kubeconfig = {
             server = config.services.kubernetes.apiserverAddress;
 
-            caFile = tlsCACertificateFile;
-            certFile = tlsCertificateFile;
-            keyFile = tlsCertificatePrivateKeyFile;
+            caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+            certFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+            keyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
           };
 
           allocateNodeCIDRs = true;
@@ -293,7 +290,7 @@ in
           kubeconfig = {
             server = config.services.kubernetes.apiserverAddress;
 
-            caFile = tlsCACertificateFile;
+            caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
             certFile = "${schedulerTlsCertificateFiles}/Certificate.crt";
             keyFile = "${schedulerTlsCertificateFiles}/Private.key";
           };
@@ -303,8 +300,8 @@ in
           enable = true;
 
           hostname = config.networking.fqdn;
-          tlsCertFile = tlsCertificateFile;
-          tlsKeyFile = tlsCertificatePrivateKeyFile;
+          tlsCertFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+          tlsKeyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
           address = "0.0.0.0";
           port = 10250;
 
@@ -318,12 +315,12 @@ in
           kubeconfig = {
             server = config.services.kubernetes.apiserverAddress;
 
-            caFile = tlsCACertificateFile;
-            certFile = tlsCertificateFile;
-            keyFile = tlsCertificatePrivateKeyFile;
+            caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+            certFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+            keyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
           };
 
-          clientCaFile = tlsCACertificateFile;
+          clientCaFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
 
           containerRuntimeEndpoint = "unix:///run/containerd/containerd.sock";
 
@@ -341,9 +338,9 @@ in
           environment.KUBECONFIG = config.services.kubernetes.lib.mkKubeConfig "addon-manager" {
             server = config.services.kubernetes.apiserverAddress;
 
-            caFile = tlsCACertificateFile;
-            certFile = tlsCertificateFile;
-            keyFile = tlsCertificatePrivateKeyFile;
+            caFile = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
+            certFile = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+            keyFile = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
           };
 
           preStart = ''

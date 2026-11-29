@@ -1,6 +1,7 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   pkgs,
   ...
 }:
@@ -46,6 +47,12 @@
 
       showMotd = true;
     };
+
+    systemd.tmpfiles.rules = [
+      "d /etc/cockpit/ws-certs.d 0755 root root -"
+      "L+ /etc/cockpit/ws-certs.d/99-custom.cert - - - - ${config.customOptions.pathsOfTlsCertificateFiles.certificate}"
+      "L+ /etc/cockpit/ws-certs.d/99-custom.key - - - - ${config.customOptions.pathsOfTlsCertificateFiles.privateKey}"
+    ];
 
     systemd.sockets.cockpit.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
   };
