@@ -76,6 +76,7 @@ in
       systemPackages =
         with pkgs;
         [
+          aapt
           android-tools
           clang-analyzer
           clang-tools

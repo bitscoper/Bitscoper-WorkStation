@@ -23,8 +23,8 @@
     };
 
     environment.systemPackages = with pkgs; [
-      # gearlever # FIXME: Build Failure
       appimageupdate-qt
+      gearlever
     ];
   };
 }

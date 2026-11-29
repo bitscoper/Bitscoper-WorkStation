@@ -262,13 +262,7 @@ in
     };
 
     gc.automatic = !config.programs.nh.enable;
-
-    optimise = {
-      automatic = true;
-
-      dates = "weekly";
-      persistent = true;
-    };
+    optimise.automatic = false; # Will be Done Manually Instead
 
     daemonCPUSchedPolicy = "batch";
     daemonIOSchedClass = "best-effort";
@@ -533,12 +527,6 @@ in
       enable = true;
 
       allowPing = true;
-
-      # allowedTCPPorts = [
-      # ];
-
-      # allowedUDPPorts = [
-      # ];
     };
   };
 
@@ -586,10 +574,7 @@ in
   services = {
     das_watchdog.enable = true;
 
-    fstrim = {
-      enable = true;
-      interval = "weekly";
-    };
+    fstrim.enable = false; # Will be Done Manually Instead
 
     upower = {
       enable = true;
@@ -692,12 +677,7 @@ in
       enable = true;
       package = pkgs.nh;
 
-      clean = {
-        enable = true;
-
-        dates = "weekly";
-        extraArgs = "--optimise";
-      };
+      clean.enable = false; # Will be Done Manually Instead
     };
 
     command-not-found.enable = true;
@@ -813,20 +793,9 @@ in
     systemPackages =
       with pkgs;
       [
-        # apkeep # FIXME: Build Failure
         # darling-dmg # Marked as Broken
-        # flake-checker # FIXME: Build Failure
-        # genealogos-cli # FIXME: Build Failure
-        # markitdown # FIXME: Build Failure
-        # newsflash # FIXME: Build Failure
-        # oha # FIXME: Build Failure
         # python314Packages.pymobiledevice3 # Marked as Broken
         # reiser4progs # Marked as Broken
-        # soundconverter # FIXME: Build Failure
-        # streamlit # FIXME: Build Failure
-        # video2x # FIXME: Build Failure
-        # zizmor # FIXME: Build Failure
-        aapt
         acl
         acpica-tools
         acpidump-all
@@ -841,6 +810,7 @@ in
         ansilove
         apfs-fuse
         apfsprogs
+        apkeep
         apkleaks
         archivemount
         arduino-cli
@@ -941,6 +911,7 @@ in
         file
         fileinfo
         findutils
+        flake-checker
         flare-floss
         flawz
         font-manager
@@ -954,6 +925,7 @@ in
         gcc
         gcr_4
         gdk-pixbuf
+        genealogos-cli
         gerbolyze
         gh
         gh-contribs
@@ -1063,6 +1035,7 @@ in
         lzham
         macchanger
         mailcap
+        markitdown
         mergerfs
         mesa-demos
         metadata-cleaner
@@ -1076,6 +1049,7 @@ in
         mtools
         mtr-gui # mtr --gtk
         nethogs
+        newsflash
         nilfs-utils
         nix-diff
         nix-forecast
@@ -1091,6 +1065,7 @@ in
         ntfsprogs-plus
         nurl
         nvme-cli
+        oha
         openafs
         openai-whisper
         openapv
@@ -1146,6 +1121,7 @@ in
         smag
         sof-tools
         songrec
+        soundconverter
         spectre-meltdown-checker
         speedtest
         spytrap-adb
@@ -1159,6 +1135,7 @@ in
         stellarium
         strace
         strace-analyzer
+        streamlit
         subfinder
         svt-av1
         switcheroo
@@ -1193,6 +1170,7 @@ in
         util-linux
         valgrind
         valuta
+        video2x
         vorbis-tools
         vulnix
         wafw00f
@@ -1222,10 +1200,11 @@ in
         zenmap
         zfs
         zip
+        zizmor
 
-        # (cutter.withPlugins (plugins: [
-        #   plugins.rz-ghidra
-        # ])) # FIXME: Build Failure
+        (cutter.withPlugins (plugins: [
+          plugins.rz-ghidra
+        ]))
 
         (curlFull.override {
           brotliSupport = true;
@@ -1612,11 +1591,11 @@ in
                 command = "${pkgs.fastcrw}/bin/crw-mcp";
               };
 
-              # markitdown-mcp = {
-              #   enabled = true;
+              markitdown-mcp = {
+                enabled = true;
 
-              #   command = "${pkgs.markitdown-mcp}/bin/markitdown-mcp";
-              # }; # FIXME: Build Failure
+                command = "${pkgs.markitdown-mcp}/bin/markitdown-mcp";
+              };
 
               mcp-nixos = {
                 enabled = true;

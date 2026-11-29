@@ -7,12 +7,7 @@
 {
   config = {
     services = {
-      btrfs.autoScrub = {
-        enable = true;
-        interval = "weekly";
-      };
-
-      beesd = { };
+      btrfs.autoScrub.enable = false; # Will be Done Manually Instead
     };
 
     environment.systemPackages = with pkgs; [

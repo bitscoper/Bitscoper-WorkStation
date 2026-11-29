@@ -376,7 +376,6 @@ in
       systemPackages =
         with pkgs;
         [
-          # kubectl-validate # FIXME: Build Failure
           kubectl
           kubectl-doctor
           kubectl-evict-pod
@@ -386,6 +385,7 @@ in
           kubectl-neat
           kubectl-node-shell
           kubectl-tree
+          kubectl-validate
           kubectl-view-secret
           kubescape
           kubeshark

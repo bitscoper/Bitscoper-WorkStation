@@ -31,7 +31,7 @@
         enable = true;
         package = (
           pkgs.libvirt.override {
-            enableCeph = false; # FIXME: Build Failure
+            enableCeph = true;
             enableGlusterfs = true;
             enableIscsi = true;
             enableXen = config.virtualisation.xen.enable;
