@@ -21,6 +21,7 @@
       '';
 
       kernelParams = [
+        "iommu=pt"
         "kvm.ignore_msrs=1"
       ];
     };

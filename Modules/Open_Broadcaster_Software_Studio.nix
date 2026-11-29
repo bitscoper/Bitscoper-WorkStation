@@ -7,6 +7,10 @@
 }:
 {
   config = {
+    boot.extraModulePackages = with config.boot.kernelPackages; [
+      v4l2loopback
+    ];
+
     programs.obs-studio = {
       enable = true;
       package = (
@@ -55,10 +59,6 @@
           flavor = config.catppuccin.flavor;
         }; # Settings > Appearance > Theme, Style
       }
-    ];
-
-    boot.extraModulePackages = with config.boot.kernelPackages; [
-      v4l2loopback
     ];
   };
 }

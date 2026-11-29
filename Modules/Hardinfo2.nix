@@ -15,6 +15,12 @@
       })
     ];
 
+    boot.kernelModules = [
+      "at24" # lsmod | grep at24 # SDR/DDR/DDR2/DDR3 SPD and I²C
+      "ee1004" # lsmod | grep ee1004 # DDR4 SPD
+      "spd5118" # lsmod | grep spd5118 # DDR5 SPD
+    ];
+
     environment.systemPackages = with pkgs; [
       (writeShellScriptBin "hardinfo2" ''
         exec sudo -E ${hardinfo2}/bin/hardinfo2 "$@"

@@ -351,22 +351,16 @@ in
     hardwareScan = true;
 
     kernelModules = [
-      "at24" # SDR/DDR/DDR2/DDR3 SPD and I²C
-      "ee1004" # DDR4 SPD
-      "spd5118" # DDR5 SPD
-    ];
-
-    blacklistedKernelModules = [
-      "efifb"
-      "simplefb"
+      "ahci" # lsmod | grep ahci
+      "nvme" # lsmod | grep nvme
+      "sd_mod" # lsmod | grep sd_mod
+      "usbhid" # lsmod | grep usbhid
+      "xhci_pci" # lsmod | grep xhci_pci
     ];
 
     kernelParams = [
       "boot.shell_on_fail"
-      "initcall_blacklist=simpledrm_platform_driver_init"
-      "iommu=pt"
       "mitigations=auto"
-      "splash"
     ];
 
     initrd = {
@@ -374,9 +368,7 @@ in
 
       kernelModules = config.boot.kernelModules;
       availableKernelModules = [
-        "usb_storage"
-        "usbhid"
-        "xhci_pci"
+        "usb_storage" # lsmod | grep usb_storage
       ];
 
       network.enable = true;
@@ -1399,9 +1391,6 @@ in
     };
 
     shellAliases = {
-      unbind_i8042_driver = "echo -n i8042 | sudo tee /sys/bus/platform/drivers/i8042/unbind >/dev/null";
-      bind_i8042_driver = "echo -n i8042 | sudo tee /sys/bus/platform/drivers/i8042/bind >/dev/null";
-
       clean_optimise_upgrade = "sudo nh clean all && sudo nix-store --optimise && sudo nixos-rebuild switch --upgrade-all --refresh --install-bootloader";
       clean_repair_optimise_upgrade = "sudo nh clean all && sudo nix-store --verify --check-contents --repair && sudo nix-store --optimise && sudo nixos-rebuild switch --upgrade-all --refresh --install-bootloader";
     };

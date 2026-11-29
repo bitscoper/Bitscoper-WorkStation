@@ -4,6 +4,8 @@
 
 # for device in /sys/class/hidraw/hidraw*; do echo "== $device =="; readlink -f "$device/device"; cat "$device/device/uevent" 2>/dev/null || true; done
 
+# cat /sys/firmware/acpi/platform_profile_choices
+
 {
   pkgs,
   ...
@@ -17,8 +19,8 @@
         visible = true;
         readOnly = false;
         description = "Width of Screen";
-        default = "1920";
-        example = "1920";
+        default = 1920;
+        example = 1080;
       };
 
       height = pkgs.lib.mkOption {
@@ -35,7 +37,7 @@
 
   config = {
     customOptions.hardwareSpecificConfiguration.screen = {
-      width = 1980;
+      width = 1920;
       height = 1080;
     };
 
@@ -43,10 +45,13 @@
 
     boot = {
       kernelModules = [
-        "i915"
-        "kvm-intel"
-        "spi_pxa2xx_platform"
-        "spidev"
+        "asus-nb-wmi" # lsmod | grep asus_nb_wmi
+        "i8042" # lsmod | grep i8042
+        "i915" # lsmod | grep i915
+        "kvm-intel" # lsmod | grep kvm_intel
+        "rtsx_usb_sdmmc" # lsmod | grep rtsx_usb_sdmmc
+        "spi_pxa2xx_platform" # lsmod | grep spi_pxa2xx_platform
+        "spidev" # lsmod | grep spidev
       ];
 
       extraModprobeConfig = ''
@@ -61,10 +66,7 @@
       ];
 
       initrd.availableKernelModules = [
-        "ahci"
-        "nvme"
-        "rtsx_usb_sdmmc"
-        "sd_mod"
+        "vmd" # lsmod | grep vmd
       ];
     };
 
@@ -116,8 +118,18 @@
       };
     };
 
-    environment.systemPackages = with pkgs; [
-      intel-gpu-tools
-    ];
+    environment = {
+      shellAliases = {
+        maximize_fan_speed = "echo 0 | sudo tee /sys/devices/platform/asus-nb-wmi/hwmon/hwmon*/pwm1_enable > /dev/null";
+        automate_fan_speed_to_performance = "echo 1 | sudo tee /sys/devices/platform/asus-nb-wmi/throttle_thermal_policy > /dev/null && echo 2 | sudo tee /sys/devices/platform/asus-nb-wmi/hwmon/hwmon*/pwm1_enable > /dev/null";
+
+        unbind_internal_keyboard = "echo -n i8042 | sudo tee /sys/bus/platform/drivers/i8042/unbind > /dev/null";
+        bind_internal_keyboard = "echo -n i8042 | sudo tee /sys/bus/platform/drivers/i8042/bind > /dev/null";
+      };
+
+      systemPackages = with pkgs; [
+        intel-gpu-tools
+      ];
+    };
   };
 }

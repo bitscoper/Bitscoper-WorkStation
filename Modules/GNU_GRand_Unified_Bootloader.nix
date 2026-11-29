@@ -25,44 +25,55 @@
       })
     ];
 
-    boot.loader = {
-      efi.canTouchEfiVariables = true;
+    boot = {
+      blacklistedKernelModules = [
+        "efifb"
+        "simplefb"
+      ];
 
-      grub = {
-        enable = true;
+      kernelParams = [
+        "initcall_blacklist=simpledrm_platform_driver_init"
+      ];
 
-        copyKernels = true;
+      loader = {
+        efi.canTouchEfiVariables = true;
 
-        efiSupport = true;
-        zfsSupport = true;
-        enableCryptodisk = true;
-        useOSProber = false;
-
-        fsIdentifier = "uuid";
-        device = "nodev";
-
-        gfxmodeEfi = "${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.width)}x${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.height)},auto";
-        gfxpayloadEfi = "keep";
-        splashMode = "normal";
-
-        theme = "${pkgs.catppuccin-grub}/";
-        splashImage = pkgs.lib.mkForce "${themedBgrtPngFile}";
-
-        configurationLimit = 100;
-        extraEntriesBeforeNixOS = false;
-
-        memtest86 = {
+        grub = {
           enable = true;
 
-          params = [
-            "btrace"
-          ];
+          copyKernels = true;
+
+          efiSupport = true;
+          zfsSupport = true;
+          enableCryptodisk = true;
+          useOSProber = false;
+
+          fsIdentifier = "uuid";
+          device = "nodev";
+
+          gfxmodeEfi = "${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.width)}x${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.height)},auto";
+          gfxpayloadEfi = "keep";
+          splashMode = "normal";
+
+          theme = "${pkgs.catppuccin-grub}/";
+          splashImage = pkgs.lib.mkForce "${themedBgrtPngFile}";
+
+          configurationLimit = 100;
+          extraEntriesBeforeNixOS = false;
+
+          memtest86 = {
+            enable = true;
+
+            params = [
+              "btrace"
+            ];
+          };
+
+          forceInstall = false;
         };
 
-        forceInstall = false;
+        timeout = 1; # 1 Second
       };
-
-      timeout = 1; # 1 Second
     };
 
     catppuccin.grub.enable = false; # Done Manually Instead

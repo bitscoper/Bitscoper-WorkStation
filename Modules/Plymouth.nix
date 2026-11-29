@@ -28,25 +28,31 @@
       })
     ];
 
-    boot.plymouth = {
-      enable = true;
-
-      themePackages = with pkgs; [
-        catppuccin-plymouth
+    boot = {
+      kernelParams = [
+        "splash"
       ];
-      theme = "catppuccin-${config.catppuccin.flavor}";
 
-      font = "${config.home-manager.users.normal.gtk.font.package}/share/fonts/truetype/NerdFonts/Noto/NotoSansNerdFont-Regular.ttf";
+      plymouth = {
+        enable = true;
 
-      logo = builtins.fetchurl {
-        url = "https://upload.wikimedia.org/wikipedia/commons/c/ca/1x1.png";
-      }; # Due to zero margin between the logo and throbber, and because the shutdown screen does not render the logo like the boot screen.
+        themePackages = with pkgs; [
+          catppuccin-plymouth
+        ];
+        theme = "catppuccin-${config.catppuccin.flavor}";
 
-      showDelay = 0;
+        font = "${config.home-manager.users.normal.gtk.font.package}/share/fonts/truetype/NerdFonts/Noto/NotoSansNerdFont-Regular.ttf";
 
-      extraConfig = ''
-        UseFirmwareBackground=false
-      ''; # Done Manually Instead
+        logo = builtins.fetchurl {
+          url = "https://upload.wikimedia.org/wikipedia/commons/c/ca/1x1.png";
+        }; # Due to zero margin between the logo and throbber, and because the shutdown screen does not render the logo like the boot screen.
+
+        showDelay = 0;
+
+        extraConfig = ''
+          UseFirmwareBackground=false
+        ''; # Done Manually Instead
+      };
     };
 
     catppuccin.plymouth.enable = false; # Done Manually Instead
