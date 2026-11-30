@@ -100,14 +100,14 @@ My NixOS Configuration
 - Ungoogled Chromium
 - Universal Wayland Session Manager
 - vivid
+- VSCodium
 - Waybar
 - Waydroid
 - Wayscriber
 - WayVNC
 - Wireshark
-- xdg-desktop-portal-gtk
 - XDG
-- Zed
+- xdg-desktop-portal-gtk
 
 ### Hardware Specific Modules
 

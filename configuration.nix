@@ -168,6 +168,7 @@ in
     ./Modules/Ungoogled_Chromium.nix
     ./Modules/Universal_Wayland_Session_Manager.nix
     ./Modules/vivid.nix
+    ./Modules/VSCodium.nix
     ./Modules/Waybar.nix
     ./Modules/Waydroid.nix
     ./Modules/Wayscriber.nix
@@ -175,7 +176,6 @@ in
     ./Modules/Wireshark.nix
     ./Modules/xdg-desktop-portal-gtk.nix
     ./Modules/XDG.nix
-    ./Modules/Zed.nix
 
     ./TLS_Certificate_Files.nix
 
@@ -1657,7 +1657,7 @@ in
     ];
 
     users = {
-      root = { };
+      # root = { };
       normal = { };
     };
 
