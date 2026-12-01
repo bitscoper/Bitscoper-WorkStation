@@ -276,7 +276,7 @@ in
 
     # userActivationScripts = { };
 
-    stateVersion = "26.11";
+    stateVersion = "26.11"; # First: 24.05
   };
 
   boot = {
@@ -288,7 +288,7 @@ in
 
     extraModulePackages = with config.boot.kernelPackages; [
       # openafs # FIXME: Build Failure
-      # zfs_2_4 # Marked as Broken
+      # zfs_2_4 # BUG: Marked as Broken
       apfs
       bcachefs
       cpupower
@@ -749,9 +749,9 @@ in
     systemPackages =
       with pkgs;
       [
-        # darling-dmg # Marked as Broken
-        # python314Packages.pymobiledevice3 # Marked as Broken
-        # reiser4progs # Marked as Broken
+        # darling-dmg # BUG: Marked as Broken
+        # python314Packages.pymobiledevice3 # BUG: Marked as Broken
+        # reiser4progs # BUG: Marked as Broken
         acl
         acpica-tools
         acpidump-all
@@ -913,6 +913,7 @@ in
         gphoto2fs
         gpu-viewer
         graphviz
+        grpc_cli
         gtk-frdp
         gtkhash
         gucharmap
@@ -1130,8 +1131,8 @@ in
         vorbis-tools
         vulnix
         wafw00f
-        wayback-machine-archiver
         wayback_machine_downloader
+        wayback-machine-archiver
         waycheck
         wayland-utils
         webfont-bundler

@@ -9,11 +9,13 @@
   config = {
     services.phpfpm = {
       phpPackage =
-        (pkgs.php85.override {
+        (pkgs.php86.override {
+          apxs2Support = false;
           argon2Support = true;
           cgiSupport = true;
           cgotoSupport = true;
           cliSupport = true;
+          embedSupport = true;
           fpmSupport = true;
           ipv6Support = true;
           pearSupport = true;
@@ -34,43 +36,52 @@
               }:
               enabled
               ++ (with all; [
+                # decimal # BUG: Marked as Broken
+                # gnupg # BUG: Marked as Broken
+                # grpc # BUG: Marked as Broken
+                # imap # BUG: Marked as Broken
+                # memprof # FIXME: Build Failure
+                # smbclient # BUG: Marked as Broken
+                # xdebug # BUG: Marked as Broken
+                # xml # Already Added
+                # yaml # BUG: Marked as Broken
+                bcmath
                 bz2
                 calendar
                 ctype
                 curl
-                dba
                 dom
                 exif
-                ffi
                 fileinfo
                 filter
                 ftp
-                gd
-                gnupg
                 iconv
                 imagick
-                imap
+                inotify
+                intl
                 mailparse
+                mbstring
+                meminfo
                 mysqli
-                mysqlnd
                 openssl
                 pcntl
-                pdo
-                pdo_mysql
-                pdo_pgsql
                 pgsql
                 posix
+                readline
                 session
+                simplexml
                 sockets
                 sodium
+                sqlite3
+                ssh2
                 systemd
-                xdebug
-                xml
+                uuid
                 xmlreader
                 xmlwriter
                 xsl
                 zip
                 zlib
+                zstd
               ]);
 
             extraConfig = config.services.phpfpm.phpOptions;
@@ -96,7 +107,7 @@
         session.cookie_secure = 1
         session.cookie_samesite = "Strict"
         session.gc_maxlifetime = 43200
-        session.use_trans_sid = O
+        session.use_trans_sid = 0
         session.cache_limiter = nocache
         xdebug.mode=debug
       '';

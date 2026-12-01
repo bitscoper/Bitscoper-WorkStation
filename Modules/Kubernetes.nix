@@ -373,6 +373,9 @@ in
       systemPackages =
         with pkgs;
         [
+          helm-dashboard
+          helm-docs
+          helmify
           kubectl
           kubectl-doctor
           kubectl-evict-pod
@@ -384,10 +387,18 @@ in
           kubectl-tree
           kubectl-validate
           kubectl-view-secret
+          kubernetes-helm-wrapped
           kubescape
           kubeshark
           seabird
         ]
+        ++ (with pkgs.kubernetes-helmPlugins; [
+          helm-diff
+          helm-git
+          helm-mapkubeapis
+          helm-schema
+          helm-secrets
+        ])
         ++ [
           config.services.kubernetes.package
         ];

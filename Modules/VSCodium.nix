@@ -2,6 +2,7 @@
 
 {
   config,
+  fontPreferences,
   pkgs,
   ...
 }:
@@ -222,7 +223,71 @@
 
               mutableUserSettings = true;
               userSettings = {
+                "debug.console.fontFamily" = fontPreferences.monospace;
 
+                "chat.editor.fontFamily" = fontPreferences.monospace;
+                "chat.editor.wordWrap" = "on";
+                "chat.fontFamily" = fontPreferences.sansSerif;
+
+                "editor.codeLensFontFamily" = fontPreferences.monospace;
+                "editor.cursorBlinking" = "phase";
+                "editor.cursorSmoothCaretAnimation" = "on";
+                "editor.fontFamily" = fontPreferences.monospace;
+                "editor.formatOnSave" = true;
+                "editor.inertialScroll" = true;
+                "editor.inlayHints.fontFamily" = fontPreferences.monospace;
+                "editor.inlineSuggest.fontFamily" = fontPreferences.monospace;
+                "editor.smoothScrolling" = true;
+                "editor.wordWrap" = "on";
+                "editor.wordWrapIndicator" = true;
+
+                "errorLens.fontFamily" = fontPreferences.sansSerif;
+                "errorLens.gutterIconSet" = "defaultOutline";
+
+                "markdown.preview.fontFamily" = fontPreferences.sansSerif;
+
+                "nix.enableLanguageServer" = true;
+                "nix.formatterPath" = "nixfmt";
+                "nix.serverPath" = "nixd";
+
+                "notebook.markup.fontFamily" = fontPreferences.sansSerif;
+                "notebook.output.fontFamily" = fontPreferences.monospace;
+                "notebook.output.wordWrap" = true;
+
+                "partialDiff.enableTelemetry" = false;
+
+                "redhat.telemetry.enabled" = false;
+
+                "rest-client.enableTelemetry" = false;
+                "rest-client.fontFamily" = fontPreferences.monospace;
+
+                "scm.inputFontFamily" = fontPreferences.monospace;
+
+                "telemetry.feedback.enabled" = false;
+
+                "terminal.external.linuxExec" = config.customOptions.nameOfExecutableOfTerminalEmulator;
+                "terminal.integrated.cursorStyle" = "line";
+                "terminal.integrated.enableImages" = true;
+                "terminal.integrated.fontFamily" = fontPreferences.monospace;
+                "terminal.integrated.gpuAcceleration" = "on";
+                "terminal.integrated.smoothScrolling" = true;
+
+                "vscode-kubernetes.log-viewer.wrap" = false;
+
+                "window.menuBarVisibility" = "visible";
+
+                "workbench.activityBar.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.bottomPane.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.colorTheme" = "Catppuccin Mocha";
+                "workbench.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.experimental.modernUI" = true;
+                "workbench.iconTheme" = "catppuccin-mocha";
+                "workbench.preferredDarkColorTheme" = "Catppuccin Mocha";
+                "workbench.reduceMotion" = "off";
+                "workbench.sideBar.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.startupEditor" = "none";
+                "workbench.statusBar.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.tabs.experimental.fontFamily" = fontPreferences.sansSerif;
               };
             };
           };
