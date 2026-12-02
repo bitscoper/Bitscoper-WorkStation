@@ -127,6 +127,7 @@ in
     ./Modules/Kubernetes.nix
     ./Modules/LibreOffice.nix
     ./Modules/libvirt.nix
+    ./Modules/logrotate.nix
     ./Modules/Loupe.nix
     ./Modules/Lutris.nix
     ./Modules/MariaDB.nix
@@ -155,6 +156,7 @@ in
     ./Modules/Rofi.nix
     ./Modules/rtl-sdr.nix
     ./Modules/Simple_Desktop_Display_Manager.nix
+    ./Modules/smartd.nix
     ./Modules/Starship.nix
     ./Modules/Sudo.nix
     ./Modules/SwayNotificationCenter.nix
@@ -165,8 +167,11 @@ in
     ./Modules/Tor.nix
     ./Modules/udev.nix
     ./Modules/udiskie.nix
+    ./Modules/UDisks2.nix
     ./Modules/Ungoogled_Chromium.nix
     ./Modules/Universal_Wayland_Session_Manager.nix
+    ./Modules/UPower.nix
+    ./Modules/Ventoy.nix
     ./Modules/vivid.nix
     ./Modules/VSCodium.nix
     ./Modules/Waybar.nix
@@ -176,6 +181,7 @@ in
     ./Modules/Wireshark.nix
     ./Modules/xdg-desktop-portal-gtk.nix
     ./Modules/XDG.nix
+    ./Modules/yt-dlp.nix
 
     ./TLS_Certificate_Files.nix
 
@@ -233,10 +239,6 @@ in
     config = {
       allowAliases = false;
       allowUnfree = true;
-
-      permittedInsecurePackages = pkgs.lib.optionals config.nixpkgs.config.allowUnfree [
-        "ventoy-1.1.18"
-      ];
     };
 
     overlays = [
@@ -532,22 +534,6 @@ in
 
     fstrim.enable = false; # Will be Done Manually Instead
 
-    upower = {
-      enable = true;
-      package = (
-        pkgs.upower.override {
-          withDocs = true;
-          withIntrospection = true;
-
-        }
-      );
-
-      allowRiskyCriticalPowerAction = false;
-      criticalPowerAction = "PowerOff";
-
-      ignoreLid = true;
-    };
-
     acpid = {
       enable = true;
 
@@ -558,36 +544,7 @@ in
       logEvents = false;
     };
 
-    thermald = {
-      enable = true;
-      package = pkgs.thermald;
-
-      ignoreCpuidCheck = false;
-
-      debug = config.environment.enableDebugInfo;
-    };
-
     colord.enable = true;
-
-    smartd = {
-      enable = true;
-
-      autodetect = true;
-
-      notifications = {
-        mail.enable = false;
-        systembus-notify.enable = false;
-        test = false;
-        wall.enable = true;
-      };
-    };
-
-    udisks2 = {
-      enable = true;
-      package = pkgs.udisks;
-
-      mountOnMedia = false;
-    };
 
     accounts-daemon.enable = true;
 
@@ -603,13 +560,6 @@ in
 
     sysstat = {
       enable = true;
-    };
-
-    logrotate = {
-      enable = true;
-
-      allowNetworking = true;
-      checkConfig = true;
     };
   };
 
@@ -1193,10 +1143,6 @@ in
           enableUnfree = config.nixpkgs.config.allowUnfree; # Includes RAR
         })
 
-        (parabolic.override {
-          yt-dlp = config.home-manager.users.normal.programs.yt-dlp.package;
-        })
-
         (python315FreeThreading.override {
           bluezSupport = config.hardware.bluetooth.enable;
           enableNoSemanticInterposition = true;
@@ -1294,13 +1240,6 @@ in
           megasync # Open Source
           rar
           unrar
-
-          (ventoy-full.override {
-            withCryptsetup = true;
-            withExt4 = true;
-            withNtfs = true;
-            withXfs = true;
-          })
         ]
       );
 
@@ -1394,7 +1333,7 @@ in
       cache = {
         enable = true;
         generateAtRuntime = true;
-      }; # Spams "gzip: stdout: Broken pipe"
+      };
     };
 
     nixos = {
@@ -1506,7 +1445,7 @@ in
 
           enableDebugInfo = config.environment.enableDebugInfo;
 
-          stateVersion = config.system.stateVersion;
+          stateVersion = config.system.stateVersion; # First: 24.05
         };
 
         fonts.fontconfig = {
@@ -1591,22 +1530,6 @@ in
               axes = {
                 grid = true;
               };
-            };
-          };
-
-          yt-dlp = {
-            enable = true;
-            package = (
-              pkgs.yt-dlp.override {
-                atomicparsleySupport = true;
-                ffmpegSupport = true;
-                rtmpSupport = true;
-                withAlias = true;
-              }
-            );
-
-            settings = {
-              no-embed-thumbnail = true;
             };
           };
 

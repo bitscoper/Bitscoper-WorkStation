@@ -10,7 +10,7 @@ My NixOS Configuration
 
 ## Details
 
-### Modules
+### Modules (102)
 
 - AppImage
 - Avahi
@@ -59,6 +59,7 @@ My NixOS Configuration
 - Kubernetes
 - LibreOffice
 - libvirt
+- logrotate
 - Loupe
 - Lutris
 - MariaDB
@@ -87,6 +88,7 @@ My NixOS Configuration
 - Rofi
 - rtl-sdr
 - Simple Desktop Display Manager
+- smartd
 - Starship
 - Sudo
 - SwayNotificationCenter
@@ -97,8 +99,11 @@ My NixOS Configuration
 - Tor
 - udev
 - udiskie
+- UDisks2
 - Ungoogled Chromium
 - Universal Wayland Session Manager
+- UPower
+- Ventoy
 - vivid
 - VSCodium
 - Waybar
@@ -108,8 +113,9 @@ My NixOS Configuration
 - Wireshark
 - XDG
 - xdg-desktop-portal-gtk
+- yt-dlp
 
-### Hardware Specific Modules
+### Hardware Specific Modules (3)
 
 - ASUS VivoBook X415EA
 - Fantech EOS Lite GP15L Multi-Platform Gamepad

@@ -7,6 +7,7 @@
 # cat /sys/firmware/acpi/platform_profile_choices
 
 {
+  config,
   pkgs,
   ...
 }:
@@ -111,10 +112,21 @@
       };
     };
 
-    services.fprintd = {
-      tod = {
-        enable = false;
-        driver = pkgs.emptyDirectory;
+    services = {
+      thermald = {
+        enable = true;
+        package = pkgs.thermald;
+
+        ignoreCpuidCheck = false;
+
+        debug = config.environment.enableDebugInfo;
+      };
+
+      fprintd = {
+        tod = {
+          enable = false;
+          driver = pkgs.emptyDirectory;
+        };
       };
     };
 

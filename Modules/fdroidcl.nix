@@ -43,16 +43,6 @@
             id = 'Guardian_Project_Archive'
             url = 'https://guardianproject.info/fdroid/archive'
             enabled = true
-
-            [[repos]]
-            id = 'microG'
-            url = 'https://repo.microg.org/fdroid/repo'
-            enabled = true
-
-            [[repos]]
-            id = 'microG_Archive'
-            url = 'https://microg.org/fdroid/archive'
-            enabled = true
           '';
 
           target = "fdroidcl/config.toml";
