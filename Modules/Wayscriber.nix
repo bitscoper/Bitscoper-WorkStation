@@ -12,6 +12,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         wayland.windowManager.hyprland.settings.bind = [
           {
             _args = [

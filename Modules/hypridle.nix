@@ -8,6 +8,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.hypridle = {
           enable = true;
           package = pkgs.hypridle;

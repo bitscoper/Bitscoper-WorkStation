@@ -15,6 +15,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         gtk = {
           enable = true;
 

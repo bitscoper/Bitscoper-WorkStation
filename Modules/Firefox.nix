@@ -124,6 +124,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs = {
           firefox = {
             enable = config.programs.firefox.enable;

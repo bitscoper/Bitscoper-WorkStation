@@ -105,6 +105,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.easyeffects = {
           enable = true;
           package = pkgs.easyeffects;

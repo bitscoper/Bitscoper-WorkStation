@@ -43,6 +43,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.mcp.servers.mcp-server-git = {
           enabled = true;
 

@@ -36,6 +36,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         i18n.inputMethod = {
           enable = config.i18n.inputMethod.enable;
 

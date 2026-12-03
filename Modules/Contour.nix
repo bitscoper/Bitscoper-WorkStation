@@ -52,6 +52,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         xdg.configFile = {
           "contour/contour.yml" = {
             enable = true;

@@ -12,6 +12,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.hyprlock = {
           enable = true;
           package = pkgs.hyprlock;

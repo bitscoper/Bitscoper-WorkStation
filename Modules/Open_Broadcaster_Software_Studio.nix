@@ -47,6 +47,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.obs-studio = {
           enable = config.programs.obs-studio.enable;
           package = config.programs.obs-studio.package;

@@ -15,6 +15,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.nix-index = {
           enable = config.programs.nix-index.enable;
           package = config.programs.nix-index.package;

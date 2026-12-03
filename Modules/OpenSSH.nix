@@ -76,6 +76,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.ssh = {
           enable = true;
           package = config.services.openssh.package;

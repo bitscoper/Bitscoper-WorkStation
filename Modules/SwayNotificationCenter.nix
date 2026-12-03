@@ -11,6 +11,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.swaync = {
           enable = true;
           package = pkgs.swaynotificationcenter;

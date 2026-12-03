@@ -13,6 +13,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         xdg.dataFile."imhex/themes/catppuccin-${config.catppuccin.flavor}.json" = {
           enable = true;
           force = true;

@@ -12,6 +12,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         xdg.configFile."fdroidcl/config.toml" = {
           enable = true;
           force = true;

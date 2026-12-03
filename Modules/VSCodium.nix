@@ -10,6 +10,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.vscodium = {
           enable = true;
           package = (
@@ -223,11 +225,29 @@
 
               mutableUserSettings = true;
               userSettings = {
+                "dart.flutterGenerateLocalizationsOnSave" = "all";
+                "dart.flutterHotReloadOnSave" = "all";
+                "dart.hotReloadOnSave" = "all";
+                "dart.openDevTools" = "always";
+                "dart.previewFlutterUiGuides" = true;
+                "dart.previewHotReloadOnSaveWatcher" = true;
+
+                "database-client.telemetry.usesOnlineServices" = false;
+
                 "debug.console.fontFamily" = fontPreferences.monospace;
+
+                "debugpy.showPythonInlineValues" = true;
+
+                "diffEditor.wordWrap" = "on";
+
+                "direnv.restart.automatic" = true;
+
+                "docker.lsp.telemetry" = "off";
 
                 "chat.editor.fontFamily" = fontPreferences.monospace;
                 "chat.editor.wordWrap" = "on";
                 "chat.fontFamily" = fontPreferences.sansSerif;
+                "chat.viewProgressBadge.enabled" = true;
 
                 "editor.codeLensFontFamily" = fontPreferences.monospace;
                 "editor.cursorBlinking" = "phase";
@@ -237,6 +257,7 @@
                 "editor.inertialScroll" = true;
                 "editor.inlayHints.fontFamily" = fontPreferences.monospace;
                 "editor.inlineSuggest.fontFamily" = fontPreferences.monospace;
+                "editor.linkedEditing" = true;
                 "editor.smoothScrolling" = true;
                 "editor.wordWrap" = "on";
                 "editor.wordWrapIndicator" = true;
@@ -244,24 +265,70 @@
                 "errorLens.fontFamily" = fontPreferences.sansSerif;
                 "errorLens.gutterIconSet" = "defaultOutline";
 
+                "git.allowForcePush" = true;
+                "git.alwaysShowStagedChangesResourceGroup" = true;
+                "git.alwaysSignOff" = true;
+                "git.autofetch" = "all";
+                "git.autoStash" = true;
+                "git.blame.editorDecoration.enabled" = true;
+                "git.detectWorktrees" = true;
+                "git.diagnosticsCommitHook.enabled" = true;
+                "git.enableCommitSigning" = true;
+                "git.fetchOnPull" = true;
+                "git.inputValidation" = true;
+                "git.openRepositoryInParentFolders" = "always";
+                "git.pruneOnFetch" = true;
+                "git.pullBeforeCheckout" = true;
+                "git.rememberPostCommitCommand" = true;
+                "git.replaceTagsWhenPull" = true;
+                "git.showPushSuccessNotification" = true;
+                "git.supportCancellation" = true;
+                "git.terminalGitEditor" = true;
+                "git.timeline.showUncommitted" = true;
+
+                "github.gitProtocol" = "ssh";
+
+                "githubIssues.alwaysPromptForNewIssueRepo" = true;
+
+                "gradle.showStoppedDaemons" = true;
+
+                "isort.check" = true;
+
+                "latex-workshop.showContextMenu" = true;
+
+                "makefile.alwaysPostConfigure" = true;
+                "makefile.alwaysPreConfigure" = true;
+
+                "markdown-checkboxes.label" = true;
+
                 "markdown.preview.fontFamily" = fontPreferences.sansSerif;
 
                 "nix.enableLanguageServer" = true;
                 "nix.formatterPath" = "nixfmt";
                 "nix.serverPath" = "nixd";
 
+                "notebook.formatOnSave.enabled" = true;
                 "notebook.markup.fontFamily" = fontPreferences.sansSerif;
                 "notebook.output.fontFamily" = fontPreferences.monospace;
                 "notebook.output.wordWrap" = true;
 
                 "partialDiff.enableTelemetry" = false;
 
+                "platformio-ide.activateProjectOnTextEditorChange" = true;
+                "platformio-ide.autoPreloadEnvTasks" = true;
+
+                "python.analysis.formatOnTypeStyle" = "black";
+
                 "redhat.telemetry.enabled" = false;
 
                 "rest-client.enableTelemetry" = false;
                 "rest-client.fontFamily" = fontPreferences.monospace;
 
-                "scm.inputFontFamily" = fontPreferences.monospace;
+                "scm.graph.badges" = "all";
+                "scm.inputFontFamily" = fontPreferences.sansSerif;
+                "scm.providerCountBadge" = "visible";
+
+                "todo-tree.general.showActivityBarBadge" = true;
 
                 "telemetry.feedback.enabled" = false;
 
@@ -272,13 +339,15 @@
                 "terminal.integrated.gpuAcceleration" = "on";
                 "terminal.integrated.smoothScrolling" = true;
 
-                "vscode-kubernetes.log-viewer.wrap" = false;
+                "vscode-kubernetes.log-viewer.autorun" = true;
+                "vscode-kubernetes.log-viewer.wrap" = true;
 
                 "window.menuBarVisibility" = "visible";
 
                 "workbench.activityBar.experimental.fontFamily" = fontPreferences.sansSerif;
                 "workbench.bottomPane.experimental.fontFamily" = fontPreferences.sansSerif;
                 "workbench.colorTheme" = "Catppuccin Mocha";
+                "workbench.editor.wrapTabs" = true;
                 "workbench.experimental.fontFamily" = fontPreferences.sansSerif;
                 "workbench.experimental.modernUI" = true;
                 "workbench.iconTheme" = "catppuccin-mocha";

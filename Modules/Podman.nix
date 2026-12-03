@@ -85,6 +85,7 @@
       systemPackages =
         with pkgs;
         [
+          compose2nix
           diffoci
           dive
           podman-compose

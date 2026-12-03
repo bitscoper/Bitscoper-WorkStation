@@ -11,6 +11,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.rofi = {
           enable = true;
           package = (

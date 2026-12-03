@@ -412,6 +412,8 @@ in
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs = {
           kubecolor = {
             enable = true;

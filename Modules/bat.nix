@@ -22,6 +22,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.bat = {
           enable = config.programs.bat.enable;
           package = config.programs.bat.package;

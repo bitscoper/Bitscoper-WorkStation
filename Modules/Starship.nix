@@ -26,6 +26,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.starship = {
           enable = config.programs.starship.enable;
           package = config.programs.starship.package;

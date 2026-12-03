@@ -29,6 +29,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         home.preferXdgDirectories = true;
 
         xdg = {

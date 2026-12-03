@@ -137,6 +137,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.mpris-proxy = {
           enable = true;
           package = config.hardware.bluetooth.package;

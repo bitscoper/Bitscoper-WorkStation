@@ -198,6 +198,8 @@ in
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs = {
           mangohud = {
             enable = true;

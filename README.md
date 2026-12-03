@@ -10,18 +10,22 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (102)
+### Modules (111)
 
+- Advanced Configuration and Power Interface
 - AppImage
 - Avahi
 - bat
 - BlueZ
+- Boot Graphics Resource Table
 - brightnessctl
 - Btrfs
+- Catppuccin
 - chrony
 - Cine
 - cliphist
 - Cockpit
+- command-not-found
 - Contour
 - CPU-X
 - Curtail
@@ -35,10 +39,12 @@ My NixOS Configuration
 - FFmpeg
 - Firefox
 - Flutter
+- Font Manager
 - fprintd
 - fwupd
 - Git
 - GNOME Keyring
+- GNOME Virtual File System
 - GNU Bash
 - GNU GRand Unified Bootloader
 - GnuPG
@@ -51,6 +57,7 @@ My NixOS Configuration
 - hyprlock
 - hyprpaper
 - Hyprshot
+- i18n
 - I2C
 - Icecast
 - ImHex
@@ -65,6 +72,7 @@ My NixOS Configuration
 - MariaDB
 - Nautilus
 - NetworkManager
+- Nix
 - nix-index
 - Nocturne
 - nwg-bar
@@ -93,6 +101,7 @@ My NixOS Configuration
 - Sudo
 - SwayNotificationCenter
 - sysctl
+- SysD Manager
 - Syshud
 - systemd
 - Tailscale
@@ -120,6 +129,11 @@ My NixOS Configuration
 - ASUS VivoBook X415EA
 - Fantech EOS Lite GP15L Multi-Platform Gamepad
 - SDDPNQD-512G-1102
+
+### Other Modules (2)
+
+- TLS Certificate Files
+- User Preferences
 
 ## Run
 

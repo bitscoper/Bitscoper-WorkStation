@@ -9,6 +9,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.yt-dlp = {
           enable = true;
           package = (

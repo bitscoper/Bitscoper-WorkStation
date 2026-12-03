@@ -33,6 +33,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         xdg.desktopEntries = {
           cpu-x =
             let

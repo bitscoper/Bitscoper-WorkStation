@@ -3,7 +3,6 @@
 {
   config,
   pkgs,
-  themedBgrtPngFile,
   ...
 }:
 {
@@ -19,7 +18,7 @@
                 THEME_DIRECTORY=$out/share/plymouth/themes/catppuccin-${config.catppuccin.flavor}
                 mkdir -p $THEME_DIRECTORY
 
-                cp ${themedBgrtPngFile} $THEME_DIRECTORY/background.png
+                cp ${config.customOptions.pathOfThemedBgrtPngFile} $THEME_DIRECTORY/background.png
 
                 sed -i 's/VerticalAlignment=.*/VerticalAlignment=.90/g' $THEME_DIRECTORY/catppuccin-${config.catppuccin.flavor}.plymouth
                 sed -i 's/DialogVerticalAlignment=.*/DialogVerticalAlignment=.90/g' $THEME_DIRECTORY/catppuccin-${config.catppuccin.flavor}.plymouth

@@ -46,6 +46,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.network-manager-applet = {
           enable = config.programs.nm-applet.enable;
           package = config.programs.nm-applet.package;

@@ -41,6 +41,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.gpg = {
           enable = true;
           package = config.programs.gnupg.package;

@@ -14,6 +14,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.wayvnc = {
           enable = config.programs.wayvnc.enable;
           package = config.programs.wayvnc.package;

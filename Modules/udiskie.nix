@@ -9,6 +9,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.udiskie = {
           enable = true;
           package = pkgs.udiskie;

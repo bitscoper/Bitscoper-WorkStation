@@ -42,6 +42,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.mcp.servers = {
           mcp-server-time = {
             enabled = true;

@@ -62,6 +62,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         home.activation.permitJellyfin = ''
           set -euo pipefail
 

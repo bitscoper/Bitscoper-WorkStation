@@ -9,6 +9,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.syshud = {
           enable = true;
           package = pkgs.syshud;

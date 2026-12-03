@@ -47,6 +47,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         xdg.desktopEntries = {
           hardinfo2 =
             let

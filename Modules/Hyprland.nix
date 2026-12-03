@@ -43,6 +43,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         wayland.windowManager.hyprland = {
           enable = config.programs.hyprland.enable;
           package = config.programs.hyprland.package;

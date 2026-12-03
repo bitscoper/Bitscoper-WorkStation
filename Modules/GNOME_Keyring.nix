@@ -19,6 +19,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.gnome-keyring = {
           enable = config.services.gnome.gnome-keyring.enable;
           package = pkgs.gnome-keyring;

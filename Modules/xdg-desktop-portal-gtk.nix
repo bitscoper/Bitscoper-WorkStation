@@ -13,6 +13,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         xdg.portal.extraPortals = config.xdg.portal.extraPortals;
       }
     ];

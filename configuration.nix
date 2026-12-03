@@ -9,18 +9,7 @@
   ...
 }:
 let
-  # stableNixPackages =
-  #   import
-  #     (fetchTarball {
-  #       url = "https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.05.tar.gz";
-  #     })
-  #     {
-  #       config = config.nixpkgs.config;
-  #     };
-
   homeManagerFlake = builtins.getFlake "github:nix-community/home-manager/master";
-  sysdManagerFlake = builtins.getFlake "github:plrigaux/sysd-manager/main";
-  catppuccinThemeFlake = builtins.getFlake "github:catppuccin/nix/main";
 
   fontPreferences = {
     monospace = "NotoMono Nerd Font Mono";
@@ -28,33 +17,6 @@ let
     serif = "NotoSerif Nerd Font";
     emoji = "Noto Color Emoji";
   };
-
-  themedBgrtPngFile =
-    pkgs.runCommand "Themed_BGRT.png"
-      {
-        nativeBuildInputs = with pkgs; [
-          imagemagickBig
-        ];
-      }
-      ''
-        set -euo pipefail
-
-        magick BMP:${
-          builtins.path {
-            path = "/sys/firmware/acpi/bgrt/image";
-            name = "bgrt.bmp";
-          }
-        } \
-          -fuzz 16% \
-          -transparent black \
-          -background "#1e1e2e" \
-          -resize ${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.width)}x${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.height)}\> \
-          -gravity center \
-          -extent ${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.width)}x${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.height)} \
-          $out
-      '';
-  # It assumes that the background color of BGRT is black and that 16% fuzz is sufficient.
-  # #1e1e2e: Base of Catppuccin Mocha
 
   wallpaperFile = builtins.fetchurl {
     url = "https://raw.githubusercontent.com/Shavanced/ame-quattro/refs/heads/main/backgrounds/21330483-catppuccin-mocha.png";
@@ -70,7 +32,6 @@ in
     inherit
       designFactor
       fontPreferences
-      themedBgrtPngFile
       transitionDuration
       wallpaperFile
       ;
@@ -78,18 +39,21 @@ in
 
   imports = [
     homeManagerFlake.nixosModules.home-manager
-    catppuccinThemeFlake.nixosModules.catppuccin
 
+    ./Modules/Advanced_Configuration_and_Power_Interface.nix
     ./Modules/AppImage.nix
     ./Modules/Avahi.nix
     ./Modules/bat.nix
     ./Modules/BlueZ.nix
+    ./Modules/Boot_Graphics_Resource_Table.nix
     ./Modules/brightnessctl.nix
     ./Modules/Btrfs.nix
+    ./Modules/Catppuccin.nix
     ./Modules/chrony.nix
     ./Modules/Cine.nix
     ./Modules/cliphist.nix
     ./Modules/Cockpit.nix
+    ./Modules/command-not-found.nix
     ./Modules/Contour.nix
     ./Modules/CPU-X.nix
     ./Modules/Curtail.nix
@@ -103,10 +67,12 @@ in
     ./Modules/FFmpeg.nix
     ./Modules/Firefox.nix
     ./Modules/Flutter.nix
+    ./Modules/Font_Manager.nix
     ./Modules/fprintd.nix
     ./Modules/fwupd.nix
     ./Modules/Git.nix
     ./Modules/GNOME_Keyring.nix
+    ./Modules/GNOME_Virtual_File_System.nix
     ./Modules/GNU_Bash.nix
     ./Modules/GNU_GRand_Unified_Bootloader.nix
     ./Modules/GnuPG.nix
@@ -119,6 +85,7 @@ in
     ./Modules/hyprlock.nix
     ./Modules/hyprpaper.nix
     ./Modules/Hyprshot.nix
+    ./Modules/i18n.nix
     ./Modules/I2C.nix
     ./Modules/Icecast.nix
     ./Modules/ImHex.nix
@@ -134,6 +101,7 @@ in
     ./Modules/Nautilus.nix
     ./Modules/NetworkManager.nix
     ./Modules/nix-index.nix
+    ./Modules/Nix.nix
     ./Modules/Nocturne.nix
     ./Modules/nwg-bar.nix
     ./Modules/nwg-drawer.nix
@@ -161,6 +129,7 @@ in
     ./Modules/Sudo.nix
     ./Modules/SwayNotificationCenter.nix
     ./Modules/sysctl.nix
+    ./Modules/SysD_Manager.nix
     ./Modules/Syshud.nix
     ./Modules/systemd.nix
     ./Modules/Tailscale.nix
@@ -192,64 +161,14 @@ in
     ./User_Preferences.nix
   ];
 
-  nix = {
-    enable = true;
-    package = pkgs.nix;
-
-    channel.enable = true;
-
-    settings = {
-      experimental-features = [
-        "flakes"
-        "nix-command"
-        "pipe-operators"
-      ];
-
-      sandbox = true;
-      auto-optimise-store = true;
-
-      trusted-users = [
-        "root"
-        "@wheel"
-      ];
-
-      # substituters = [ ];
-
-      require-sigs = true;
-      trusted-substituters = config.nix.settings.substituters;
-      # trusted-public-keys = [ ];
-
-      cores = 0; # 0 = All
-      max-jobs = 1;
-    };
-
-    gc.automatic = !config.programs.nh.enable;
-    optimise.automatic = false; # Will be Done Manually Instead
-
-    daemonCPUSchedPolicy = "batch";
-    daemonIOSchedClass = "best-effort";
-
-    firewall.enable = false;
-
-    checkConfig = true;
-    checkAllErrors = true;
-  };
-
-  nixpkgs = {
-    config = {
-      allowAliases = false;
-      allowUnfree = true;
-    };
-
-    overlays = [
-      (final: previous: {
-        coreutils-full = previous.coreutils-full.override {
-          aclSupport = true;
-          withOpenssl = true;
-        };
-      })
-    ];
-  };
+  nixpkgs.overlays = [
+    (final: previous: {
+      coreutils-full = previous.coreutils-full.override {
+        aclSupport = true;
+        withOpenssl = true;
+      };
+    })
+  ];
 
   appstream.enable = true;
 
@@ -267,15 +186,7 @@ in
       nixos-version.enable = true;
     };
 
-    activationScripts = {
-      linkLocales = ''
-        set -euo pipefail
-
-        mkdir --parents /usr/share/i18n
-        ln --symbolic --force --no-dereference /run/current-system/sw/share/i18n/locales /usr/share/i18n/locales
-      '';
-    };
-
+    # activationScripts = { };
     # userActivationScripts = { };
 
     stateVersion = "26.11"; # First: 24.05
@@ -488,75 +399,14 @@ in
     };
   };
 
-  i18n = {
-    defaultCharset = "UTF-8";
-
-    localeCharsets = {
-      LC_ADDRESS = config.i18n.defaultCharset;
-      LC_COLLATE = config.i18n.defaultCharset;
-      LC_CTYPE = config.i18n.defaultCharset;
-      LC_IDENTIFICATION = config.i18n.defaultCharset;
-      LC_MEASUREMENT = config.i18n.defaultCharset;
-      LC_MESSAGES = config.i18n.defaultCharset;
-      LC_MONETARY = config.i18n.defaultCharset;
-      LC_NAME = config.i18n.defaultCharset;
-      LC_NUMERIC = config.i18n.defaultCharset;
-      LC_PAPER = config.i18n.defaultCharset;
-      LC_TELEPHONE = config.i18n.defaultCharset;
-      LC_TIME = config.i18n.defaultCharset;
-
-      LC_ALL = config.i18n.defaultCharset;
-    };
-
-    defaultLocale = "en_US.UTF-8";
-    extraLocales = "all";
-
-    extraLocaleSettings = {
-      LC_ADDRESS = config.i18n.defaultLocale;
-      LC_COLLATE = config.i18n.defaultLocale;
-      LC_CTYPE = config.i18n.defaultLocale;
-      LC_IDENTIFICATION = config.i18n.defaultLocale;
-      LC_MEASUREMENT = config.i18n.defaultLocale;
-      LC_MESSAGES = config.i18n.defaultLocale;
-      LC_MONETARY = config.i18n.defaultLocale;
-      LC_NAME = config.i18n.defaultLocale;
-      LC_NUMERIC = config.i18n.defaultLocale;
-      LC_PAPER = config.i18n.defaultLocale;
-      LC_TELEPHONE = config.i18n.defaultLocale;
-      LC_TIME = config.i18n.defaultLocale;
-
-      LC_ALL = config.i18n.defaultLocale;
-    };
-  };
-
   services = {
     das_watchdog.enable = true;
 
     fstrim.enable = false; # Will be Done Manually Instead
 
-    acpid = {
-      enable = true;
-
-      # powerEventCommands = '''';
-      # acEventCommands = '''';
-      # lidEventCommands = '''';
-
-      logEvents = false;
-    };
-
     colord.enable = true;
 
     accounts-daemon.enable = true;
-
-    gvfs = {
-      enable = true;
-      package = (
-        pkgs.gvfs.override {
-          gnomeSupport = false;
-          udevSupport = config.services.udev.enable;
-        }
-      );
-    };
 
     sysstat = {
       enable = true;
@@ -586,8 +436,6 @@ in
       clean.enable = false; # Will be Done Manually Instead
     };
 
-    command-not-found.enable = true;
-
     usbtop.enable = true;
 
     nano.enable = false;
@@ -610,6 +458,7 @@ in
 
     partition-manager = {
       enable = true;
+      package = pkgs.kdePackages.partitionmanager;
     };
 
     k3b.enable = true;
@@ -703,8 +552,6 @@ in
         # python314Packages.pymobiledevice3 # BUG: Marked as Broken
         # reiser4progs # BUG: Marked as Broken
         acl
-        acpica-tools
-        acpidump-all
         act
         actionlint
         addlicense
@@ -757,7 +604,6 @@ in
         codeowners
         codevis
         colorgrind
-        compose2nix
         compsize
         concessio
         constrict
@@ -813,15 +659,12 @@ in
         fdt-viewer
         fdupes
         ffmpegthumbnailer
-        fh
         file
         fileinfo
         filen-desktop
         findutils
-        flake-checker
         flare-floss
         flawz
-        font-manager
         fontfor
         freerouting
         fritzing
@@ -959,13 +802,7 @@ in
         nethogs
         newsflash
         nilfs-utils
-        nix-diff
-        nix-forecast
-        nix-health
-        nix-info
-        nix-query-tree-viewer
         nixoscope
-        nixpkgs-reviewFull
         noaa-apt
         normcap
         ntfs2btrfs
@@ -1037,7 +874,6 @@ in
         squashfuse
         srain
         sslscan
-        stdenv.cc.libc.out # Includes Locales
         steam-run-free
         stellarium
         strace
@@ -1048,7 +884,6 @@ in
         switcheroo
         syft
         symlinks
-        sysdManagerFlake.packages.${config.nixpkgs.hostPlatform.system}.sysd-manager
         tauno-monitor
         telegraph
         teleprompter
@@ -1245,7 +1080,6 @@ in
 
     pathsToLink = [
       "/share/applications"
-      "/share/i18n"
       "/share/thumbnailers"
     ];
 
@@ -1278,29 +1112,7 @@ in
     enableDebugInfo = false;
   };
 
-  xdg.mime.defaultApplications = {
-    "application/vnd.ms-opentype" = "com.github.FontManager.FontViewer.desktop";
-    "application/x-font-otf" = "com.github.FontManager.FontViewer.desktop";
-    "application/x-font-ttf" = "com.github.FontManager.FontViewer.desktop";
-    "font/collection" = "com.github.FontManager.FontViewer.desktop";
-    "font/otf" = "com.github.FontManager.FontViewer.desktop";
-    "font/sfnt" = "com.github.FontManager.FontViewer.desktop";
-    "font/ttc" = "com.github.FontManager.FontViewer.desktop";
-    "font/ttf" = "com.github.FontManager.FontViewer.desktop";
-    "font/woff" = "com.github.FontManager.FontViewer.desktop";
-    "font/woff2" = "com.github.FontManager.FontViewer.desktop";
-  };
-
   catppuccin = {
-    enable = true;
-
-    enableReleaseCheck = true;
-    cache.enable = true;
-
-    autoEnable = true;
-    flavor = "mocha";
-    accent = "lavender";
-
     tty = {
       enable = config.catppuccin.enable;
 
@@ -1313,7 +1125,7 @@ in
       flavor = config.catppuccin.flavor;
       accent = config.catppuccin.accent;
     };
-  }; # From catppuccinThemeFlake
+  };
 
   documentation = {
     enable = true;
@@ -1409,8 +1221,6 @@ in
     backupFileExtension = "bak";
 
     sharedModules = [
-      catppuccinThemeFlake.homeModules.catppuccin
-
       {
         _class = "homeManager";
 
@@ -1463,8 +1273,6 @@ in
         };
 
         programs = {
-          command-not-found.enable = config.programs.command-not-found.enable;
-
           mcp = {
             enable = true;
 
@@ -1548,15 +1356,6 @@ in
         };
 
         catppuccin = {
-          enable = config.catppuccin.enable;
-
-          enableReleaseCheck = config.catppuccin.enableReleaseCheck;
-          cache.enable = config.catppuccin.cache.enable;
-
-          autoEnable = config.catppuccin.autoEnable;
-          flavor = config.catppuccin.flavor;
-          accent = config.catppuccin.accent;
-
           cursors = {
             enable = config.catppuccin.cursors.enable;
 
@@ -1570,7 +1369,7 @@ in
             flavor = config.catppuccin.flavor;
             accent = config.catppuccin.accent;
           };
-        }; # From catppuccinThemeFlake
+        };
 
         manual = {
           manpages.enable = true;

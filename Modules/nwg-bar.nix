@@ -99,6 +99,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         xdg.configFile = {
           "nwg-bar/bar.json" = {
             enable = true;

@@ -8,6 +8,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.opencode = {
           enable = true;
           package = pkgs.opencode-desktop;

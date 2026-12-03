@@ -43,6 +43,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.waybar = {
           enable = true;
           package = config.programs.waybar.package;

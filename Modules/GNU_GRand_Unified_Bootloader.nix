@@ -3,7 +3,6 @@
 {
   config,
   pkgs,
-  themedBgrtPngFile,
   ...
 }:
 {
@@ -16,7 +15,7 @@
           }).overrideAttrs
             (oldAttributes: {
               postInstall = (oldAttributes.postInstall or "") + ''
-                cp ${themedBgrtPngFile} $out/background.png
+                cp ${config.customOptions.pathOfThemedBgrtPngFile} $out/background.png
 
                 rm -f $out/logo.png
                 sed -i '/# Logo image/,+5d' $out/theme.txt
@@ -56,7 +55,7 @@
           splashMode = "normal";
 
           theme = "${pkgs.catppuccin-grub}/";
-          splashImage = pkgs.lib.mkForce "${themedBgrtPngFile}";
+          splashImage = pkgs.lib.mkForce config.customOptions.pathOfThemedBgrtPngFile;
 
           configurationLimit = 100;
           extraEntriesBeforeNixOS = false;

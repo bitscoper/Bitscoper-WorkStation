@@ -9,6 +9,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         services.hyprpaper = {
           enable = true;
           package = pkgs.hyprpaper;

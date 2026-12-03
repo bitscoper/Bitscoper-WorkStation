@@ -69,6 +69,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.bash = {
           enable = true;
           package = pkgs.bashInteractive;

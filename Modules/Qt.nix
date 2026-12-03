@@ -18,6 +18,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         qt = {
           enable = config.qt.enable;
 

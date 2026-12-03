@@ -9,6 +9,8 @@
   config = {
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.chromium = {
           enable = true;
           package = pkgs.ungoogled-chromium;

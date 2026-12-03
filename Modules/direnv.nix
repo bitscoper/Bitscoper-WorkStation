@@ -25,6 +25,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         programs.direnv = {
           enable = config.programs.direnv.enable;
           package = config.programs.direnv.package;

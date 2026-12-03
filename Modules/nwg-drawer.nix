@@ -31,6 +31,8 @@
 
     home-manager.sharedModules = [
       {
+        _class = "homeManager";
+
         xdg.configFile."nwg-drawer/style.css" = {
           enable = true;
           force = true;
