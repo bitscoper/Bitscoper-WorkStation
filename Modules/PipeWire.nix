@@ -71,37 +71,43 @@
         KERNEL=="hpet", GROUP="audio"
         DEVPATH=="/devices/virtual/misc/cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
       '';
+
+      das_watchdog.enable = true;
     };
 
-    security.pam.loginLimits = [
-      {
-        domain = "@audio";
-        item = "memlock";
-        type = "-";
-        value = "unlimited";
-      }
+    security = {
+      rtkit.enable = true;
 
-      {
-        domain = "@audio";
-        item = "rtprio";
-        type = "-";
-        value = "99";
-      }
+      pam.loginLimits = [
+        {
+          domain = "@audio";
+          item = "memlock";
+          type = "-";
+          value = "unlimited";
+        }
 
-      {
-        domain = "@audio";
-        item = "nofile";
-        type = "soft";
-        value = "524288"; # 524288 > 99999
-      }
+        {
+          domain = "@audio";
+          item = "rtprio";
+          type = "-";
+          value = "99";
+        }
 
-      {
-        domain = "@audio";
-        item = "nofile";
-        type = "hard";
-        value = "524288"; # 524288 > 99999
-      }
-    ];
+        {
+          domain = "@audio";
+          item = "nofile";
+          type = "soft";
+          value = "524288"; # 524288 > 99999
+        }
+
+        {
+          domain = "@audio";
+          item = "nofile";
+          type = "hard";
+          value = "524288"; # 524288 > 99999
+        }
+      ];
+    };
 
     home-manager.sharedModules = [
       {
@@ -164,6 +170,7 @@
       helvum
       millisecond
       pwvucontrol
+      rt-tests
     ];
 
     programs.dconf.profiles.user.databases = [

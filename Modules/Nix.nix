@@ -51,6 +51,7 @@ in
       gc.automatic = !config.programs.nh.enable;
       optimise.automatic = false; # Will be Done Manually Instead
 
+      daemon.enable = true;
       daemonCPUSchedPolicy = "batch";
       daemonIOSchedClass = "best-effort";
 
@@ -68,6 +69,7 @@ in
     environment.systemPackages = with pkgs; [
       fh
       flake-checker
+      hydra-check
       nix-diff
       nix-forecast
       nix-health

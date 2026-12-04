@@ -36,7 +36,7 @@
           wireplumberSupport = config.services.pipewire.wireplumber.enable;
           withMediaPlayer = true;
 
-          runTests = false;
+          runTests = true;
         }
       );
     };

@@ -16,7 +16,7 @@
       package = (
         pkgs.obs-studio.override {
           alsaSupport = true;
-          browserSupport = false;
+          browserSupport = true;
           pipewireSupport = true;
           pulseaudioSupport = true;
           scriptingSupport = true;

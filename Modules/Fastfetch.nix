@@ -19,12 +19,12 @@
               brightnessSupport = true;
               dbusSupport = true;
               enlightenmentSupport = !config.programs.hyprland.enable;
-              flashfetchSupport = false;
+              flashfetchSupport = true;
               gnomeSupport = !config.programs.hyprland.enable;
               imageSupport = true;
               openclSupport = true;
               openglSupport = true;
-              rpmSupport = false;
+              rpmSupport = true;
               sqliteSupport = true;
               terminalSupport = true;
               vulkanSupport = true;

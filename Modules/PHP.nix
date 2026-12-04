@@ -24,7 +24,7 @@
           staticSupport = true;
           systemdSupport = true;
           valgrindSupport = true;
-          zendMaxExecutionTimersSupport = false;
+          zendMaxExecutionTimersSupport = true;
           zendSignalsSupport = true;
           ztsSupport = true;
         }).buildEnv

@@ -11,7 +11,7 @@
       package = (
         pkgs.gnupg1compat.override {
           gnupg = (
-            pkgs.gnupg24.override {
+            pkgs.gnupg.override {
               enableMinimal = false;
               guiSupport = true;
               withPcsc = true;

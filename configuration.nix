@@ -53,31 +53,29 @@ in
     ./Modules/Cine.nix
     ./Modules/cliphist.nix
     ./Modules/Cockpit.nix
-    ./Modules/command-not-found.nix
     ./Modules/Contour.nix
     ./Modules/CPU-X.nix
     ./Modules/Curtail.nix
     ./Modules/D-Bus.nix
+    ./Modules/dconf.nix
     ./Modules/direnv.nix
     ./Modules/Evince.nix
     ./Modules/Exhibit.nix
     ./Modules/Fastfetch.nix
-    ./Modules/Fcitx_5.nix
+    ./Modules/Fcitx_5+OpenBangla_Keyboard.nix
     ./Modules/fdroidcl.nix
     ./Modules/FFmpeg.nix
     ./Modules/Firefox.nix
-    ./Modules/Flutter.nix
+    ./Modules/Flutter+Android_SDK+Java.nix
     ./Modules/Font_Manager.nix
     ./Modules/fprintd.nix
     ./Modules/fwupd.nix
     ./Modules/Git.nix
     ./Modules/GNOME_Keyring.nix
-    ./Modules/GNOME_Virtual_File_System.nix
-    ./Modules/GNU_Bash.nix
+    ./Modules/GNU_Bash+Ghost.nix
     ./Modules/GNU_GRand_Unified_Bootloader.nix
     ./Modules/GnuPG.nix
     ./Modules/GPSd.nix
-    ./Modules/GStreamer.nix
     ./Modules/GTK.nix
     ./Modules/Hardinfo2.nix
     ./Modules/hypridle.nix
@@ -91,15 +89,16 @@ in
     ./Modules/ImHex.nix
     ./Modules/Jellyfin.nix
     ./Modules/KeePassXC.nix
-    ./Modules/Kubernetes.nix
+    ./Modules/Kubernetes+etcd+flannel+containerd.nix
     ./Modules/LibreOffice.nix
     ./Modules/libvirt.nix
     ./Modules/logrotate.nix
     ./Modules/Loupe.nix
-    ./Modules/Lutris.nix
+    ./Modules/Lutris+GameMode.nix
     ./Modules/MariaDB.nix
-    ./Modules/Nautilus.nix
-    ./Modules/NetworkManager.nix
+    ./Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System.nix.nix
+    ./Modules/NetworkManager+wpa_supplicant.nix
+    ./Modules/nftables.nix
     ./Modules/nix-index.nix
     ./Modules/Nix.nix
     ./Modules/Nocturne.nix
@@ -115,9 +114,10 @@ in
     ./Modules/PipeWire.nix
     ./Modules/Playerctl.nix
     ./Modules/Plymouth.nix
-    ./Modules/Podman.nix
+    ./Modules/Podman+Ghostunnel.nix
     ./Modules/polkit.nix
     ./Modules/PostgreSQL.nix
+    ./Modules/Python.nix
     ./Modules/qBittorrent.nix
     ./Modules/Qt.nix
     ./Modules/Resources.nix
@@ -141,6 +141,7 @@ in
     ./Modules/Universal_Wayland_Session_Manager.nix
     ./Modules/UPower.nix
     ./Modules/Ventoy.nix
+    ./Modules/Virtual_Console.nix
     ./Modules/vivid.nix
     ./Modules/VSCodium.nix
     ./Modules/Waybar.nix
@@ -148,7 +149,6 @@ in
     ./Modules/Wayscriber.nix
     ./Modules/WayVNC.nix
     ./Modules/Wireshark.nix
-    ./Modules/xdg-desktop-portal-gtk.nix
     ./Modules/XDG.nix
     ./Modules/yt-dlp.nix
 
@@ -189,7 +189,7 @@ in
     # activationScripts = { };
     # userActivationScripts = { };
 
-    stateVersion = "26.11"; # First: 24.05
+    stateVersion = "27.05"; # First: 24.05
   };
 
   boot = {
@@ -242,8 +242,6 @@ in
     };
 
     kexec.enable = true;
-
-    consoleLogLevel = 4; # 4 = KERN_WARNING
   };
 
   powerManagement = {
@@ -294,8 +292,6 @@ in
     tpm2.enable = true;
 
     lockKernelModules = false;
-
-    rtkit.enable = true;
 
     pam = {
       mount = {
@@ -382,35 +378,12 @@ in
     domain = "local";
     hostName = "bitscoper-workstation";
     fqdn = "${config.networking.hostName}.${config.networking.domain}";
-
-    wireless = {
-      dbusControlled = config.services.dbus.enable;
-      userControlled = true;
-      enableHardening = true;
-    };
-
-    useDHCP = if config.networking.networkmanager.dhcp == "internal" then false else true;
-    dhcpcd.enable = false;
-
-    firewall = {
-      enable = true;
-
-      allowPing = true;
-    };
   };
 
   services = {
-    das_watchdog.enable = true;
-
     fstrim.enable = false; # Will be Done Manually Instead
 
-    colord.enable = true;
-
     accounts-daemon.enable = true;
-
-    sysstat = {
-      enable = true;
-    };
   };
 
   programs = {
@@ -439,22 +412,6 @@ in
     usbtop.enable = true;
 
     nano.enable = false;
-
-    dconf = {
-      enable = true;
-
-      profiles.user.databases = [
-        {
-          lockAll = true;
-
-          settings = {
-            "org/gnome/desktop/privacy" = {
-              remember-recent-files = false;
-            };
-          };
-        }
-      ];
-    };
 
     partition-manager = {
       enable = true;
@@ -616,13 +573,10 @@ in
         cryptsetup
         cve-bin-tool
         cyclonedx-cli
-        cyclonedx-python
         daemon
         darktable
         davfs2
         dbeaver-bin # To Use the GTK Theme: Window > Preferences > "User Interface" > Appearance > Uncheck "Enable theming"
-        dconf-editor
-        dconf2nix
         ddrescue
         ddrescueview
         dduper
@@ -658,7 +612,6 @@ in
         fdk_aac
         fdt-viewer
         fdupes
-        ffmpegthumbnailer
         file
         fileinfo
         filen-desktop
@@ -674,7 +627,6 @@ in
         gawk
         gcc
         gcr_4
-        gdk-pixbuf
         genealogos-cli
         gerbolyze
         gh
@@ -722,7 +674,6 @@ in
         hstsparser
         httpdirfs
         hw-probe
-        hydra-check
         hyprmag
         hyprshutdown
         hyprtoolkit
@@ -754,14 +705,10 @@ in
         letterpress
         lha
         libaom
-        libavif
         libde265
         libfreeaptx
-        libheif.bin
-        libheif.out
         libilbc
         libimobiledevice
-        libjxl
         liblc3
         libnotify
         libogg
@@ -850,7 +797,6 @@ in
         rp-pppoe
         rpi-imager
         rpmextract
-        rt-tests
         runme
         sbc
         sbom2dot
@@ -978,19 +924,6 @@ in
           enableUnfree = config.nixpkgs.config.allowUnfree; # Includes RAR
         })
 
-        (python315FreeThreading.override {
-          bluezSupport = config.hardware.bluetooth.enable;
-          enableNoSemanticInterposition = true;
-          enableOptimizations = true;
-          mimetypesSupport = true;
-          withExpat = true;
-          withGdbm = true;
-          withMpdecimal = true;
-          withOpenssl = true;
-          withReadline = true;
-          withSqlite = true;
-        })
-
         (testdisk-qt.override {
           enableExtFs = true;
           enableNtfs = true;
@@ -1080,11 +1013,10 @@ in
 
     pathsToLink = [
       "/share/applications"
-      "/share/thumbnailers"
     ];
 
     variables = {
-      GI_TYPELIB_PATH = pkgs.lib.mkForce "${pkgs.libportal}/lib/girepository-1.0:${pkgs.libportal-gtk4}/lib/girepository-1.0:GI_TYPELIB_PATH";
+      GI_TYPELIB_PATH = pkgs.lib.mkForce "${pkgs.libportal}/lib/girepository-1.0:${pkgs.libportal-gtk4}/lib/girepository-1.0:$GI_TYPELIB_PATH";
     };
 
     sessionVariables = {
@@ -1112,19 +1044,12 @@ in
     enableDebugInfo = false;
   };
 
-  catppuccin = {
-    tty = {
-      enable = config.catppuccin.enable;
+  catppuccin.cursors = {
+    enable = config.catppuccin.enable;
 
-      flavor = config.catppuccin.flavor;
-    };
+    flavor = config.catppuccin.flavor;
+    accent = config.catppuccin.accent;
 
-    cursors = {
-      enable = config.catppuccin.enable;
-
-      flavor = config.catppuccin.flavor;
-      accent = config.catppuccin.accent;
-    };
   };
 
   documentation = {
@@ -1327,16 +1252,6 @@ in
                   MODE = "stdio";
                   DEFAULT_SEARCH_ENGINE = "duckduckgo";
                 };
-              };
-            };
-          };
-
-          matplotlib = {
-            enable = true;
-
-            config = {
-              axes = {
-                grid = true;
               };
             };
           };

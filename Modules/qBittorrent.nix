@@ -16,6 +16,7 @@
 
     xdg.mime.defaultApplications = {
       "application/x-bittorrent" = "org.qbittorrent.qBittorrent.desktop";
+
       "x-scheme-handler/magnet" = "org.qbittorrent.qBittorrent.desktop";
     };
   };

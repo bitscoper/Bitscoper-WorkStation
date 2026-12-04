@@ -10,18 +10,22 @@
     services.postgresql = {
       enable = true;
       package = (
-        pkgs.postgresql_18.override {
+        pkgs.postgresql_19.override {
           # bonjourSupport = config.services.avahi.enable;
           bonjourSupport = false; # FIXME: Build Failure
           curlSupport = true;
           gssSupport = true;
+          icuSupport = true;
           jitSupport = true;
+          ldapSupport = true;
           nlsSupport = false; # FIXME: Build Failure
           numaSupport = true;
           pamSupport = true;
+          perlSupport = true;
           pythonSupport = true;
           selinuxSupport = true;
           systemdSupport = true;
+          tclSupport = true;
           uringSupport = true;
         }
       );

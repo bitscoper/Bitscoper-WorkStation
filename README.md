@@ -25,31 +25,29 @@ My NixOS Configuration
 - Cine
 - cliphist
 - Cockpit
-- command-not-found
 - Contour
 - CPU-X
 - Curtail
 - D-Bus
+- dconf
 - direnv
 - Evince
 - Exhibit
 - Fastfetch
-- Fcitx 5
+- Fcitx 5, OpenBangla Keyboard
 - fdroidcl
 - FFmpeg
 - Firefox
-- Flutter
+- Flutter, Android SDK, Java
 - Font Manager
 - fprintd
 - fwupd
 - Git
 - GNOME Keyring
-- GNOME Virtual File System
-- GNU Bash
+- GNU Bash, Ghost
 - GNU GRand Unified Bootloader
 - GnuPG
 - GPSd
-- GStreamer
 - GTK
 - Hardinfo2
 - hypridle
@@ -63,15 +61,16 @@ My NixOS Configuration
 - ImHex
 - Jellyfin
 - KeePassXC
-- Kubernetes
+- Kubernetes, etcd, flannel, containerd
 - LibreOffice
 - libvirt
 - logrotate
 - Loupe
-- Lutris
+- Lutris, GameMode
 - MariaDB
-- Nautilus
-- NetworkManager
+- Nautilus, xdg-desktop-portal-gtk, GNOME Virtual File System
+- NetworkManager, wpa_supplicant
+- nftables
 - Nix
 - nix-index
 - Nocturne
@@ -87,9 +86,10 @@ My NixOS Configuration
 - PipeWire
 - Playerctl
 - Plymouth
-- Podman
+- Podman, Ghostunnel
 - polkit
 - PostgreSQL
+- Python
 - qBittorrent
 - Qt
 - Resources
@@ -113,6 +113,7 @@ My NixOS Configuration
 - Universal Wayland Session Manager
 - UPower
 - Ventoy
+- Virtual Console
 - vivid
 - VSCodium
 - Waybar
@@ -121,7 +122,6 @@ My NixOS Configuration
 - WayVNC
 - Wireshark
 - XDG
-- xdg-desktop-portal-gtk
 - yt-dlp
 
 ### Hardware Specific Modules (3)

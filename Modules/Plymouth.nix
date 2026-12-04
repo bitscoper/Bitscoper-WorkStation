@@ -47,10 +47,6 @@
         }; # Due to zero margin between the logo and throbber, and because the shutdown screen does not render the logo like the boot screen.
 
         showDelay = 0;
-
-        extraConfig = ''
-          UseFirmwareBackground=false
-        ''; # Done Manually Instead
       };
     };
 

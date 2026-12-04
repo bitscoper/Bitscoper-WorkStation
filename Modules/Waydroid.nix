@@ -1,6 +1,7 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   pkgs,
   ...
 }:
@@ -9,8 +10,8 @@
     virtualisation.waydroid = {
       enable = true;
       package = (
-        pkgs.waydroid-nftables.override {
-          withNftables = true;
+        pkgs.waydroid.override {
+          withNftables = config.networking.nftables.enable;
         }
       );
     };
