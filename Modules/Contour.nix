@@ -1,32 +1,34 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   designFactor,
-  fontPreferences,
   pkgs,
   transitionDuration,
   ...
 }:
 {
-  options.customOptions = {
-    nameOfExecutableOfTerminalEmulator = pkgs.lib.mkOption {
-      type = pkgs.lib.types.str;
-      internal = false;
-      visible = true;
-      readOnly = false;
-      description = "Name of Executable of Terminal Emulator";
-      default = "contour";
-      example = "contour";
-    };
+  options = {
+    customOptions = {
+      nameOfExecutableOfTerminalEmulator = pkgs.lib.mkOption {
+        type = pkgs.lib.types.str;
+        internal = false;
+        visible = true;
+        readOnly = false;
+        description = "Name of Executable of Terminal Emulator";
+        default = "contour";
+        example = "contour";
+      };
 
-    workingDirectoryFlagOfTerminalEmulator = pkgs.lib.mkOption {
-      type = pkgs.lib.types.str;
-      internal = false;
-      visible = true;
-      readOnly = false;
-      description = "Working Directory Flag of Terminal Emulator";
-      default = "working-directory";
-      example = "working-directory";
+      workingDirectoryFlagOfTerminalEmulator = pkgs.lib.mkOption {
+        type = pkgs.lib.types.str;
+        internal = false;
+        visible = true;
+        readOnly = false;
+        description = "Working Directory Flag of Terminal Emulator";
+        default = "working-directory";
+        example = "working-directory";
+      };
     };
   };
 
@@ -116,7 +118,7 @@
               accessibility_announcements: true
               accessibility_caret_reporting: true
 
-              ui_font_family: ${fontPreferences.sansSerif}
+              ui_font_family: ${config.customOptions.namesOfPreferredFonts.sansSerif}
 
               color_schemes:
                 catppuccin_mocha:
@@ -225,12 +227,12 @@
                     render_mode: Gray
 
                     regular:
-                      family: ${fontPreferences.monospace}
+                      family: ${config.customOptions.namesOfPreferredFonts.monospace}
                       slant: Normal
                       weight: Regular
                       features: []
 
-                    emoji: ${fontPreferences.emoji}
+                    emoji: ${config.customOptions.namesOfPreferredFonts.emoji}
 
                   background:
                     blur: false

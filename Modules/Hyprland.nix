@@ -3,7 +3,6 @@
 {
   config,
   designFactor,
-  fontPreferences,
   pkgs,
   ...
 }:
@@ -272,7 +271,7 @@
 
                 middle_click_paste = true;
 
-                font_family = fontPreferences.sansSerif;
+                font_family = config.customOptions.namesOfPreferredFonts.sansSerif;
               };
 
               layers = {
@@ -303,25 +302,6 @@
                 new_render_scheduling = true;
                 xp_mode = false;
                 commit_timing_enabled = true;
-              };
-
-              cursor = {
-                invisible = false;
-                hide_on_key_press = false;
-                hide_on_tablet = false;
-                hide_on_touch = true;
-
-                no_hardware_cursors = 2; # 2 = Automatic (Disabled When Tearing)
-                enable_hyprcursor = true;
-                sync_gsettings_theme = true;
-
-                no_warps = false;
-                persistent_warps = true;
-                warp_back_after_non_mouse_input = true;
-
-                zoom_rigid = true;
-                zoom_detached_camera = false;
-                zoom_disable_aa = false;
               };
 
               ecosystem = {
@@ -432,7 +412,7 @@
               }
               {
                 _args = [
-                  "SUPER + S"
+                  "SUPER + M"
                   (pkgs.lib.generators.mkLuaInline " hl.dsp.workspace.toggle_special(\"magic\")")
                 ];
               }

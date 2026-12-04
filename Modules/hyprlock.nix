@@ -3,7 +3,6 @@
 {
   config,
   designFactor,
-  fontPreferences,
   pkgs,
   wallpaperFile,
   ...
@@ -69,7 +68,7 @@
                 }";
 
                 text_align = "center";
-                font_family = fontPreferences.sansSerif;
+                font_family = config.customOptions.namesOfPreferredFonts.sansSerif;
                 font_size = builtins.floor (designFactor * 8.0);
                 color = "\$text";
                 text = "\$TIME12";
@@ -86,7 +85,7 @@
                 }";
 
                 text_align = "center";
-                font_family = fontPreferences.sansSerif;
+                font_family = config.customOptions.namesOfPreferredFonts.sansSerif;
                 font_size = builtins.floor (designFactor * 1.5);
                 color = "\$lavender";
                 text = "\$FPRINTPROMPT";
@@ -115,7 +114,7 @@
                 inner_color = "\$mantle";
 
                 hide_input = false;
-                font_family = fontPreferences.sansSerif;
+                font_family = config.customOptions.namesOfPreferredFonts.sansSerif;
                 font_color = "\$lavender";
                 placeholder_text = "Enter Password for $DESC";
                 dots_center = true;

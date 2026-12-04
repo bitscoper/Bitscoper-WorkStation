@@ -56,15 +56,6 @@
         enable = true;
         playSound = true;
       };
-
-      # shellAliases = { };
-
-      # loginShellInit = '''';
-      # shellInit = '''';
-      # interactiveShellInit = '''';
-      # promptInit = '''';
-
-      # logout = '''';
     };
 
     home-manager.sharedModules = [
@@ -99,8 +90,6 @@
 
           shellAliases = config.programs.bash.shellAliases;
 
-          # profileExtra = '''';
-
           initExtra = ''
             export PROMPT_COMMAND="history -a"
 
@@ -109,8 +98,6 @@
               source "${pkgs.ghost-sh}/share/ghost/ghost.sh"
             fi
           '';
-
-          # logoutExtra = '''';
         };
       }
     ];

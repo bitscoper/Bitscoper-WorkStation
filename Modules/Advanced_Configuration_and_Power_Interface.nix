@@ -9,10 +9,6 @@
     services.acpid = {
       enable = true;
 
-      # powerEventCommands = '''';
-      # acEventCommands = '''';
-      # lidEventCommands = '''';
-
       logEvents = false;
     };
 

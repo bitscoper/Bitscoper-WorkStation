@@ -2,7 +2,6 @@
 
 {
   config,
-  fontPreferences,
   pkgs,
   ...
 }:
@@ -234,7 +233,7 @@
 
                 "database-client.telemetry.usesOnlineServices" = false;
 
-                "debug.console.fontFamily" = fontPreferences.monospace;
+                "debug.console.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
 
                 "debugpy.showPythonInlineValues" = true;
 
@@ -244,25 +243,26 @@
 
                 "docker.lsp.telemetry" = "off";
 
-                "chat.editor.fontFamily" = fontPreferences.monospace;
+                "chat.editor.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
                 "chat.editor.wordWrap" = "on";
-                "chat.fontFamily" = fontPreferences.sansSerif;
+                "chat.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
                 "chat.viewProgressBadge.enabled" = true;
 
-                "editor.codeLensFontFamily" = fontPreferences.monospace;
+                "editor.codeLensFontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
                 "editor.cursorBlinking" = "phase";
                 "editor.cursorSmoothCaretAnimation" = "on";
-                "editor.fontFamily" = fontPreferences.monospace;
+                "editor.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
                 "editor.formatOnSave" = true;
                 "editor.inertialScroll" = true;
-                "editor.inlayHints.fontFamily" = fontPreferences.monospace;
-                "editor.inlineSuggest.fontFamily" = fontPreferences.monospace;
+                "editor.inlayHints.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+                "editor.inlineSuggest.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
                 "editor.linkedEditing" = true;
+                "editor.renderWhitespace" = "all";
                 "editor.smoothScrolling" = true;
                 "editor.wordWrap" = "on";
                 "editor.wordWrapIndicator" = true;
 
-                "errorLens.fontFamily" = fontPreferences.sansSerif;
+                "errorLens.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
                 "errorLens.gutterIconSet" = "defaultOutline";
 
                 "git.allowForcePush" = true;
@@ -301,15 +301,15 @@
 
                 "markdown-checkboxes.label" = true;
 
-                "markdown.preview.fontFamily" = fontPreferences.sansSerif;
+                "markdown.preview.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
 
                 "nix.enableLanguageServer" = true;
                 "nix.formatterPath" = "nixfmt";
                 "nix.serverPath" = "nixd";
 
                 "notebook.formatOnSave.enabled" = true;
-                "notebook.markup.fontFamily" = fontPreferences.sansSerif;
-                "notebook.output.fontFamily" = fontPreferences.monospace;
+                "notebook.markup.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
+                "notebook.output.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
                 "notebook.output.wordWrap" = true;
 
                 "partialDiff.enableTelemetry" = false;
@@ -322,10 +322,10 @@
                 "redhat.telemetry.enabled" = false;
 
                 "rest-client.enableTelemetry" = false;
-                "rest-client.fontFamily" = fontPreferences.monospace;
+                "rest-client.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
 
                 "scm.graph.badges" = "all";
-                "scm.inputFontFamily" = fontPreferences.sansSerif;
+                "scm.inputFontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
                 "scm.providerCountBadge" = "visible";
 
                 "todo-tree.general.showActivityBarBadge" = true;
@@ -335,7 +335,7 @@
                 "terminal.external.linuxExec" = config.customOptions.nameOfExecutableOfTerminalEmulator;
                 "terminal.integrated.cursorStyle" = "line";
                 "terminal.integrated.enableImages" = true;
-                "terminal.integrated.fontFamily" = fontPreferences.monospace;
+                "terminal.integrated.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
                 "terminal.integrated.gpuAcceleration" = "on";
                 "terminal.integrated.smoothScrolling" = true;
 
@@ -344,19 +344,22 @@
 
                 "window.menuBarVisibility" = "visible";
 
-                "workbench.activityBar.experimental.fontFamily" = fontPreferences.sansSerif;
-                "workbench.bottomPane.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.activityBar.experimental.fontFamily" =
+                  config.customOptions.namesOfPreferredFonts.sansSerif;
+                "workbench.bottomPane.experimental.fontFamily" =
+                  config.customOptions.namesOfPreferredFonts.sansSerif;
                 "workbench.colorTheme" = "Catppuccin Mocha";
                 "workbench.editor.wrapTabs" = true;
-                "workbench.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
                 "workbench.experimental.modernUI" = true;
                 "workbench.iconTheme" = "catppuccin-mocha";
                 "workbench.preferredDarkColorTheme" = "Catppuccin Mocha";
                 "workbench.reduceMotion" = "off";
-                "workbench.sideBar.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.sideBar.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
                 "workbench.startupEditor" = "none";
-                "workbench.statusBar.experimental.fontFamily" = fontPreferences.sansSerif;
-                "workbench.tabs.experimental.fontFamily" = fontPreferences.sansSerif;
+                "workbench.statusBar.experimental.fontFamily" =
+                  config.customOptions.namesOfPreferredFonts.sansSerif;
+                "workbench.tabs.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
               };
             };
           };

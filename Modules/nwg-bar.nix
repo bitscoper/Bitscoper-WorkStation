@@ -1,8 +1,8 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   designFactor,
-  fontPreferences,
   pkgs,
   transitionDuration,
   ...
@@ -169,7 +169,7 @@
               @define-color crust #11111b;
 
               * {
-                font-family: ${fontPreferences.sansSerif};
+                font-family: ${config.customOptions.namesOfPreferredFonts.sansSerif};
                 font-size: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
               }
 

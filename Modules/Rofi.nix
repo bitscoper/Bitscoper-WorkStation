@@ -3,7 +3,6 @@
 {
   config,
   designFactor,
-  fontPreferences,
   pkgs,
   ...
 }:
@@ -31,7 +30,9 @@
           settings = {
             modes = "run";
 
-            font = "${fontPreferences.sansSerif} ${pkgs.lib.toString (builtins.floor (designFactor * 1.5))}";
+            font = "${config.customOptions.namesOfPreferredFonts.sansSerif} ${
+              pkgs.lib.toString (builtins.floor (designFactor * 1.5))
+            }";
             show-icons = false; # For dmenu
             icon-theme = config.home-manager.users.normal.gtk.iconTheme.name;
 

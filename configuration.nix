@@ -1,5 +1,7 @@
 # By Abdullah As-Sadeed
 
+# Under Development
+
 {
   config,
   lib,
@@ -9,15 +11,6 @@
   ...
 }:
 let
-  homeManagerFlake = builtins.getFlake "github:nix-community/home-manager/master";
-
-  fontPreferences = {
-    monospace = "NotoMono Nerd Font Mono";
-    sansSerif = "NotoSans Nerd Font";
-    serif = "NotoSerif Nerd Font";
-    emoji = "Noto Color Emoji";
-  };
-
   wallpaperFile = builtins.fetchurl {
     url = "https://raw.githubusercontent.com/Shavanced/ame-quattro/refs/heads/main/backgrounds/21330483-catppuccin-mocha.png";
   };
@@ -31,19 +24,17 @@ in
   _module.args = {
     inherit
       designFactor
-      fontPreferences
       transitionDuration
       wallpaperFile
       ;
   };
 
   imports = [
-    homeManagerFlake.nixosModules.home-manager
-
     ./Modules/Advanced_Configuration_and_Power_Interface.nix
     ./Modules/AppImage.nix
     ./Modules/Avahi.nix
     ./Modules/bat.nix
+    ./Modules/Block_IO_Scheduler.nix
     ./Modules/BlueZ.nix
     ./Modules/Boot_Graphics_Resource_Table.nix
     ./Modules/brightnessctl.nix
@@ -55,6 +46,7 @@ in
     ./Modules/Cockpit.nix
     ./Modules/Contour.nix
     ./Modules/CPU-X.nix
+    ./Modules/Cursors.nix
     ./Modules/Curtail.nix
     ./Modules/D-Bus.nix
     ./Modules/dconf.nix
@@ -67,7 +59,7 @@ in
     ./Modules/FFmpeg.nix
     ./Modules/Firefox.nix
     ./Modules/Flutter+Android_SDK+Java.nix
-    ./Modules/Font_Manager.nix
+    ./Modules/Fonts.nix
     ./Modules/fprintd.nix
     ./Modules/fwupd.nix
     ./Modules/Git.nix
@@ -78,6 +70,7 @@ in
     ./Modules/GPSd.nix
     ./Modules/GTK.nix
     ./Modules/Hardinfo2.nix
+    ./Modules/Home_Manager.nix
     ./Modules/hypridle.nix
     ./Modules/Hyprland.nix
     ./Modules/hyprlock.nix
@@ -92,6 +85,7 @@ in
     ./Modules/Kubernetes+etcd+flannel+containerd.nix
     ./Modules/LibreOffice.nix
     ./Modules/libvirt.nix
+    ./Modules/LocalSend.nix
     ./Modules/logrotate.nix
     ./Modules/Loupe.nix
     ./Modules/Lutris+GameMode.nix
@@ -100,6 +94,7 @@ in
     ./Modules/NetworkManager+wpa_supplicant.nix
     ./Modules/nftables.nix
     ./Modules/nix-index.nix
+    ./Modules/nix-ld.nix
     ./Modules/Nix.nix
     ./Modules/Nocturne.nix
     ./Modules/nwg-bar.nix
@@ -109,6 +104,7 @@ in
     ./Modules/OpenCode.nix
     ./Modules/OpenDM.nix
     ./Modules/OpenSSH.nix
+    ./Modules/PAM_Mount.nix
     ./Modules/PeaZip.nix
     ./Modules/PHP.nix
     ./Modules/PipeWire.nix
@@ -186,9 +182,6 @@ in
       nixos-version.enable = true;
     };
 
-    # activationScripts = { };
-    # userActivationScripts = { };
-
     stateVersion = "27.05"; # First: 24.05
   };
 
@@ -248,11 +241,6 @@ in
     enable = true;
 
     scsiLinkPolicy = "max_performance";
-
-    # powerUpCommands = '''';
-    # bootCommands = '''';
-    # resumeCommands = '''';
-    # powerDownCommands = '''';
   };
 
   hardware = {
@@ -263,17 +251,6 @@ in
     ];
 
     firmwareCompression = "zstd";
-
-    block = {
-      scheduler = {
-        "mmcblk[0-9]*" = "bfq";
-        "nvme[0-9]*" = "none";
-      };
-
-      defaultScheduler = "none";
-      defaultSchedulerExclude = "loop[0-9]*";
-      defaultSchedulerRotational = "bfq";
-    };
 
     graphics = {
       enable = true;
@@ -294,19 +271,6 @@ in
     lockKernelModules = false;
 
     pam = {
-      mount = {
-        enable = true;
-
-        createMountPoints = true;
-        removeCreatedMountPoints = true;
-
-        logoutHup = true;
-        logoutTerm = false;
-        logoutKill = false;
-
-        logoutWait = 0;
-      };
-
       services = builtins.listToAttrs (
         map
           (name: {
@@ -353,23 +317,6 @@ in
     };
 
     enableWrappers = true;
-
-    audit = {
-      enable = true;
-      package = (
-        pkgs.audit.override {
-          enablePython = true;
-        }
-      );
-
-      failureMode = "printk";
-      rateLimit = 0; # 0 = Unlimited
-    };
-
-    auditd = {
-      enable = true;
-      package = config.security.audit.package;
-    };
   };
 
   networking = {
@@ -380,35 +327,9 @@ in
     fqdn = "${config.networking.hostName}.${config.networking.domain}";
   };
 
-  services = {
-    fstrim.enable = false; # Will be Done Manually Instead
-
-    accounts-daemon.enable = true;
-  };
+  services.accounts-daemon.enable = true;
 
   programs = {
-    nix-ld = {
-      enable = true;
-      package = pkgs.nix-ld;
-
-      libraries =
-        options.programs.nix-ld.libraries.default
-        ++ (with pkgs; [
-          glib.out
-          llvmPackages.stdenv.cc.cc.lib
-          sqlite
-          stdenv.cc
-          stdenv.cc.cc.lib
-        ]);
-    };
-
-    nh = {
-      enable = true;
-      package = pkgs.nh;
-
-      clean.enable = false; # Will be Done Manually Instead
-    };
-
     usbtop.enable = true;
 
     nano.enable = false;
@@ -419,79 +340,6 @@ in
     };
 
     k3b.enable = true;
-
-    localsend = {
-      enable = true;
-      package = pkgs.localsend;
-
-      openFirewall = true;
-    };
-  };
-
-  fonts = {
-    enableDefaultPackages = false;
-    enableGhostscriptFonts = false;
-    packages =
-      with pkgs;
-      [
-        noto-fonts
-        noto-fonts-cjk-sans
-        noto-fonts-cjk-serif
-        noto-fonts-color-emoji
-        noto-fonts-lgc-plus
-      ]
-      ++ [
-        config.home-manager.users.normal.gtk.font.package
-      ]
-      ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
-        with pkgs;
-        [
-          corefonts
-        ]
-      );
-
-    fontconfig = {
-      enable = true;
-
-      allowBitmaps = true;
-      allowType1 = false;
-      cache32Bit = true;
-
-      defaultFonts = {
-        monospace = [
-          fontPreferences.monospace
-        ];
-
-        sansSerif = [
-          fontPreferences.sansSerif
-        ];
-
-        serif = [
-          fontPreferences.serif
-        ];
-
-        emoji = [
-          fontPreferences.emoji
-        ];
-      };
-
-      useEmbeddedBitmaps = false;
-      antialias = true;
-
-      hinting = {
-        enable = true;
-
-        autohint = false;
-        style = "full";
-      };
-
-      subpixel = {
-        rgba = "rgb";
-        lcdfilter = "default";
-      };
-
-      includeUserConf = true;
-    };
   };
 
   environment = {
@@ -499,8 +347,6 @@ in
 
     homeBinInPath = true;
     localBinInPath = true;
-
-    stub-ld.enable = true;
 
     systemPackages =
       with pkgs;
@@ -618,7 +464,6 @@ in
         findutils
         flare-floss
         flawz
-        fontfor
         freerouting
         fritzing
         fuse-overlayfs
@@ -771,6 +616,7 @@ in
         pana
         paper-clip
         parallel-full
+        patchelf
         pbzx
         pciutils
         pdfarranger
@@ -997,10 +843,8 @@ in
       ]
 
       ++ config.boot.extraModulePackages
-      ++ config.fonts.packages
       ++ config.hardware.graphics.extraPackages
       ++ config.hardware.graphics.extraPackages32
-      ++ config.programs.nix-ld.libraries
 
       ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
         with pkgs;
@@ -1015,20 +859,12 @@ in
       "/share/applications"
     ];
 
-    variables = {
-      GI_TYPELIB_PATH = pkgs.lib.mkForce "${pkgs.libportal}/lib/girepository-1.0:${pkgs.libportal-gtk4}/lib/girepository-1.0:$GI_TYPELIB_PATH";
-    };
-
     sessionVariables = {
       EGL_PLATFORM = "wayland";
       GDK_BACKEND = "wayland";
       SDL_VIDEODRIVER = "wayland";
-      NIXOS_OZONE_WL = 1;
       ANKI_WAYLAND = 1;
       _JAVA_AWT_WM_NONREPARENTING = "1";
-
-      XCURSOR_THEME = config.home-manager.users.normal.home.pointerCursor.name;
-      XCURSOR_SIZE = config.home-manager.users.normal.home.pointerCursor.size;
     };
 
     shellAliases = {
@@ -1036,20 +872,7 @@ in
       clean_repair_optimise_upgrade = "sudo nh clean all && sudo nix-store --verify --check-contents --repair && sudo nix-store --optimise && sudo nixos-rebuild switch --upgrade-all --refresh --install-bootloader";
     };
 
-    # extraInit = '''';
-    # loginShellInit = '''';
-    # shellInit = '''';
-    # interactiveShellInit = '''';
-
     enableDebugInfo = false;
-  };
-
-  catppuccin.cursors = {
-    enable = config.catppuccin.enable;
-
-    flavor = config.catppuccin.flavor;
-    accent = config.catppuccin.accent;
-
   };
 
   documentation = {
@@ -1140,62 +963,11 @@ in
   };
 
   home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-
-    backupFileExtension = "bak";
-
     sharedModules = [
       {
         _class = "homeManager";
 
-        home = {
-          enableNixpkgsReleaseCheck = true;
-
-          shell = {
-            enableShellIntegration = true;
-            enableBashIntegration = true;
-          };
-
-          pointerCursor = {
-            enable = true;
-
-            name = "catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}-cursors";
-            # package = config.catppuccin.sources.cursors."${config.catppuccin.flavor}${pkgs.lib.toSentenceCase config.catppuccin.accent}"; # Already Defined by Catppuccin
-            size = builtins.floor (designFactor * 3.0);
-
-            gtk = {
-              enable = true;
-              size = config.home-manager.users.normal.home.pointerCursor.size;
-            };
-
-            x11.enable = config.programs.hyprland.xwayland.enable;
-
-            dotIcons.enable = true;
-          };
-
-          # sessionSearchVariables = { };
-
-          # activation = { };
-
-          enableDebugInfo = config.environment.enableDebugInfo;
-
-          stateVersion = config.system.stateVersion; # First: 24.05
-        };
-
-        fonts.fontconfig = {
-          enable = config.fonts.fontconfig.enable;
-
-          defaultFonts = config.fonts.fontconfig.defaultFonts;
-
-          antialiasing = config.fonts.fontconfig.antialias;
-          hinting = pkgs.lib.optionals config.fonts.fontconfig.hinting.enable config.fonts.fontconfig.hinting.style;
-          subpixelRendering = config.fonts.fontconfig.subpixel.rgba;
-        };
-
-        services = {
-          poweralertd.enable = true;
-        };
+        services.poweralertd.enable = true;
 
         programs = {
           mcp = {
@@ -1270,20 +1042,11 @@ in
           };
         };
 
-        catppuccin = {
-          cursors = {
-            enable = config.catppuccin.cursors.enable;
+        catppuccin.hyprtoolkit = {
+          enable = config.catppuccin.enable;
 
-            flavor = config.catppuccin.flavor;
-            accent = config.catppuccin.accent;
-          };
-
-          hyprtoolkit = {
-            enable = config.catppuccin.enable;
-
-            flavor = config.catppuccin.flavor;
-            accent = config.catppuccin.accent;
-          };
+          flavor = config.catppuccin.flavor;
+          accent = config.catppuccin.accent;
         };
 
         manual = {
@@ -1298,7 +1061,5 @@ in
       # root = { };
       normal = { };
     };
-
-    verbose = true;
-  }; # From homeManagerFlake
+  };
 }

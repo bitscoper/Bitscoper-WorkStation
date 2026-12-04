@@ -10,12 +10,13 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (111)
+### Modules (117)
 
 - Advanced Configuration and Power Interface
 - AppImage
 - Avahi
 - bat
+- Block I/O Scheduler
 - BlueZ
 - Boot Graphics Resource Table
 - brightnessctl
@@ -27,6 +28,7 @@ My NixOS Configuration
 - Cockpit
 - Contour
 - CPU-X
+- Cursors
 - Curtail
 - D-Bus
 - dconf
@@ -39,7 +41,7 @@ My NixOS Configuration
 - FFmpeg
 - Firefox
 - Flutter, Android SDK, Java
-- Font Manager
+- Fonts
 - fprintd
 - fwupd
 - Git
@@ -50,6 +52,7 @@ My NixOS Configuration
 - GPSd
 - GTK
 - Hardinfo2
+- Home Manager
 - hypridle
 - Hyprland
 - hyprlock
@@ -64,6 +67,7 @@ My NixOS Configuration
 - Kubernetes, etcd, flannel, containerd
 - LibreOffice
 - libvirt
+- LocalSend
 - logrotate
 - Loupe
 - Lutris, GameMode
@@ -73,6 +77,7 @@ My NixOS Configuration
 - nftables
 - Nix
 - nix-index
+- nix-ld
 - Nocturne
 - nwg-bar
 - nwg-drawer
@@ -81,6 +86,7 @@ My NixOS Configuration
 - OpenCode
 - OpenDM
 - OpenSSH
+- PAM Mount
 - PeaZip
 - PHP
 - PipeWire

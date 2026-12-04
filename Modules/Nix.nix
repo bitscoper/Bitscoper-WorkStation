@@ -38,11 +38,8 @@ in
           "@wheel"
         ];
 
-        # substituters = [ ];
-
         require-sigs = true;
         trusted-substituters = config.nix.settings.substituters;
-        # trusted-public-keys = [ ];
 
         cores = 0; # 0 = All
         max-jobs = 1;
@@ -64,6 +61,13 @@ in
     nixpkgs.config = {
       allowAliases = false;
       allowUnfree = true;
+    };
+
+    programs.nh = {
+      enable = true;
+      package = pkgs.nh;
+
+      clean.enable = false; # Will be Done Manually Instead
     };
 
     environment.systemPackages = with pkgs; [

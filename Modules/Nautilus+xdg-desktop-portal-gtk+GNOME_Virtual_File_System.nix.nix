@@ -6,15 +6,17 @@
   ...
 }:
 {
-  options.customOptions = {
-    nameOfExecutableOfFileManager = pkgs.lib.mkOption {
-      type = pkgs.lib.types.str;
-      internal = false;
-      visible = true;
-      readOnly = false;
-      description = "Name of Executable of File Manager";
-      default = "nautilus";
-      example = "nautilus";
+  options = {
+    customOptions = {
+      nameOfExecutableOfFileManager = pkgs.lib.mkOption {
+        type = pkgs.lib.types.str;
+        internal = false;
+        visible = true;
+        readOnly = false;
+        description = "Name of Executable of File Manager";
+        default = "nautilus";
+        example = "nautilus";
+      };
     };
   };
 

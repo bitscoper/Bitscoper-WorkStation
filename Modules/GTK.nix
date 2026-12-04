@@ -3,7 +3,6 @@
 {
   config,
   designFactor,
-  fontPreferences,
   pkgs,
   ...
 }:
@@ -19,12 +18,6 @@
 
         gtk = {
           enable = true;
-
-          font = {
-            name = fontPreferences.sansSerif;
-            package = pkgs.nerd-fonts.noto;
-            size = builtins.floor (designFactor * 1.5);
-          };
 
           colorScheme = "dark";
           theme = {
@@ -52,20 +45,8 @@
             );
           };
 
-          cursorTheme = {
-            name = config.home-manager.users.normal.home.pointerCursor.name;
-            package = config.home-manager.users.normal.home.pointerCursor.package;
-            size = config.home-manager.users.normal.home.pointerCursor.size;
-          };
-
           gtk4 = {
             enable = true;
-
-            font = {
-              name = config.home-manager.users.normal.gtk.font.name;
-              package = config.home-manager.users.normal.gtk.font.package;
-              size = config.home-manager.users.normal.gtk.font.size;
-            };
 
             colorScheme = config.home-manager.users.normal.gtk.colorScheme;
             theme = {
@@ -76,24 +57,12 @@
             iconTheme = {
               name = config.home-manager.users.normal.gtk.iconTheme.name;
               package = config.home-manager.users.normal.gtk.iconTheme.package;
-            };
-
-            cursorTheme = {
-              name = config.home-manager.users.normal.gtk.cursorTheme.name;
-              package = config.home-manager.users.normal.gtk.cursorTheme.package;
-              size = config.home-manager.users.normal.gtk.cursorTheme.size;
             };
           };
 
           gtk3 = {
             enable = true;
 
-            font = {
-              name = config.home-manager.users.normal.gtk.font.name;
-              package = config.home-manager.users.normal.gtk.font.package;
-              size = config.home-manager.users.normal.gtk.font.size;
-            };
-
             colorScheme = config.home-manager.users.normal.gtk.colorScheme;
             theme = {
               name = config.home-manager.users.normal.gtk.theme.name;
@@ -104,22 +73,10 @@
               name = config.home-manager.users.normal.gtk.iconTheme.name;
               package = config.home-manager.users.normal.gtk.iconTheme.package;
             };
-
-            cursorTheme = {
-              name = config.home-manager.users.normal.gtk.cursorTheme.name;
-              package = config.home-manager.users.normal.gtk.cursorTheme.package;
-              size = config.home-manager.users.normal.gtk.cursorTheme.size;
-            };
           };
 
           gtk2 = {
             enable = true;
-
-            font = {
-              name = config.home-manager.users.normal.gtk.font.name;
-              package = config.home-manager.users.normal.gtk.font.package;
-              size = config.home-manager.users.normal.gtk.font.size;
-            };
 
             theme = {
               name = config.home-manager.users.normal.gtk.theme.name;
@@ -129,12 +86,6 @@
             iconTheme = {
               name = config.home-manager.users.normal.gtk.iconTheme.name;
               package = config.home-manager.users.normal.gtk.iconTheme.package;
-            };
-
-            cursorTheme = {
-              name = config.home-manager.users.normal.gtk.cursorTheme.name;
-              package = config.home-manager.users.normal.gtk.cursorTheme.package;
-              size = config.home-manager.users.normal.gtk.cursorTheme.size;
             };
           };
         };
@@ -152,7 +103,7 @@
         settings = {
           "org/gnome/desktop/interface" = {
             gtk-enable-primary-paste = true;
-            monospace-font-name = "${fontPreferences.monospace} ${
+            monospace-font-name = "${config.customOptions.namesOfPreferredFonts.monospace} ${
               pkgs.lib.toString (builtins.floor (designFactor * 1.5))
             }";
           };

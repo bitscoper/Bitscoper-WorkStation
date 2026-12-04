@@ -3,7 +3,6 @@
 {
   config,
   designFactor,
-  fontPreferences,
   pkgs,
   transitionDuration,
   ...
@@ -514,7 +513,7 @@
 
           style = ''
             * {
-              font-family: ${fontPreferences.sansSerif};
+              font-family: ${config.customOptions.namesOfPreferredFonts.sansSerif};
               font-size: ${pkgs.lib.toString (builtins.floor (designFactor * 1.5))}px;
               font-weight: 500; /* Medium */
             }

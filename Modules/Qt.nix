@@ -2,8 +2,6 @@
 
 {
   config,
-  designFactor,
-  fontPreferences,
   pkgs,
   ...
 }:
@@ -27,15 +25,6 @@
           style.name = config.qt.style;
 
           qt6ctSettings = {
-            Fonts = {
-              fixed = "\"${fontPreferences.monospace},${
-                pkgs.lib.toString (builtins.floor (designFactor * 1.5))
-              },-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0\"";
-              general = "\"${fontPreferences.sansSerif},${
-                pkgs.lib.toString (builtins.floor (designFactor * 1.5))
-              },-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0\"";
-            };
-
             Appearance = {
               custom_palette = true;
               color_scheme_path = "${config.catppuccin.sources.qt5ct}/catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}.conf";

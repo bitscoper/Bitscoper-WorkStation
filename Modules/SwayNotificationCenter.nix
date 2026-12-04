@@ -3,7 +3,6 @@
 {
   config,
   designFactor,
-  fontPreferences,
   pkgs,
   ...
 }:
@@ -23,7 +22,7 @@
 
           flavor = config.catppuccin.flavor;
 
-          font = fontPreferences.sansSerif;
+          font = config.customOptions.namesOfPreferredFonts.sansSerif;
           fontSize = pkgs.lib.toString (builtins.floor (designFactor * 1.5));
         };
       }

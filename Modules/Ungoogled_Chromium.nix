@@ -124,6 +124,8 @@
       }
     ];
 
+    environment.sessionVariables.NIXOS_OZONE_WL = 1;
+
     xdg.mime.defaultApplications = {
       "x-scheme-handler/http" = "chromium-browser.desktop";
       "x-scheme-handler/https" = "chromium-browser.desktop";

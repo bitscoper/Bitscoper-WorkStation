@@ -90,7 +90,6 @@
             DNSOverTLS = true;
 
             DNS = config.networking.nameservers;
-            FallbackDNS = [ ];
 
             Domains = [
               "~."

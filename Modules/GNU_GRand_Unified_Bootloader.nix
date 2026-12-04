@@ -69,9 +69,11 @@
           };
 
           forceInstall = false;
+
+          timeoutStyle = "hidden"; # Press F4 for Menu
         };
 
-        timeout = 1; # 1 Second
+        timeout = 0; # 0 Second
       };
     };
 

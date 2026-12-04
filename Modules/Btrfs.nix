@@ -8,6 +8,8 @@
   config = {
     services = {
       btrfs.autoScrub.enable = false; # Will be Done Manually Instead
+
+      fstrim.enable = false; # Will be Done Manually Instead
     };
 
     environment.systemPackages = with pkgs; [

@@ -3,7 +3,6 @@
 {
   config,
   designFactor,
-  fontPreferences,
   pkgs,
   wallpaperFile,
   ...
@@ -48,7 +47,7 @@
 
       background = wallpaperFile;
 
-      font = fontPreferences.sansSerif;
+      font = config.customOptions.namesOfPreferredFonts.sansSerif;
       fontSize = pkgs.lib.toString (builtins.floor (designFactor * 1.5));
 
       loginBackground = true;
