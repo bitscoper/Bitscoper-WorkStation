@@ -19,6 +19,8 @@
     environment.systemPackages = with pkgs; [
       gnss-sdr
       gpredict
+      noaa-apt
+      qsstv
       rtl-sdr-librtlsdr
       sdrangel
 

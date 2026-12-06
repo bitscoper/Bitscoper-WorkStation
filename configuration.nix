@@ -91,7 +91,7 @@ in
     ./Modules/nftables.nix
     ./Modules/nix-index.nix
     ./Modules/nix-ld.nix
-    ./Modules/Nix.nix
+    ./Modules/Nix+NixOS.nix
     ./Modules/Nocturne.nix
     ./Modules/Non-Volatile_Memory_Express.nix
     ./Modules/nwg-bar.nix
@@ -124,7 +124,7 @@ in
     ./Modules/sysctl.nix
     ./Modules/SysD_Manager.nix
     ./Modules/Syshud.nix
-    ./Modules/systemd-journald.nix
+    ./Modules/systemd-journald+Audit.nix
     ./Modules/systemd-logind.nix
     ./Modules/systemd-resolved.nix
     ./Modules/systemd.nix
@@ -168,23 +168,6 @@ in
   ];
 
   appstream.enable = true;
-
-  system = {
-    copySystemConfiguration = true;
-
-    switch.enable = true;
-    tools = {
-      nixos-build-vms.enable = true;
-      nixos-enter.enable = true;
-      nixos-generate-config.enable = true;
-      nixos-install.enable = true;
-      nixos-option.enable = true;
-      nixos-rebuild.enable = true;
-      nixos-version.enable = true;
-    };
-
-    stateVersion = "27.05"; # First: 24.05
-  };
 
   boot = {
     extraModulePackages = with config.boot.kernelPackages; [
@@ -385,7 +368,6 @@ in
         dduper
         delineate
         desktop-file-utils
-        dig
         dippi
         dislocker
         disorderfs
@@ -508,7 +490,6 @@ in
         libvpx
         linux-exploit-suggester
         livecaptions
-        llmfit
         logtop
         lorem
         lsb-release
@@ -536,8 +517,6 @@ in
         nethogs
         newsflash
         nilfs-utils
-        nixoscope
-        noaa-apt
         normcap
         ntfs3g
         ntfsprogs-plus
@@ -553,7 +532,6 @@ in
         otree
         packet
         paleta
-        pana
         paper-clip
         parallel-full
         patchelf
@@ -576,7 +554,6 @@ in
         qalculate-gtk
         qdirstat
         qr-backup
-        qsstv
         qtrvsim
         raider
         rdap
@@ -606,7 +583,6 @@ in
         squashfuse
         srain
         sslscan
-        steam-run-free
         stellarium
         strace
         strace-analyzer
@@ -644,7 +620,6 @@ in
         valuta
         video2x
         vorbis-tools
-        vulnix
         wafw00f
         wayback_machine_downloader
         wayback-machine-archiver
@@ -804,11 +779,6 @@ in
       SDL_VIDEODRIVER = "wayland";
       ANKI_WAYLAND = 1;
       _JAVA_AWT_WM_NONREPARENTING = "1";
-    };
-
-    shellAliases = {
-      clean_optimise_upgrade = "sudo nh clean all && sudo nix-store --optimise && sudo nixos-rebuild switch --upgrade-all --refresh --install-bootloader";
-      clean_repair_optimise_upgrade = "sudo nh clean all && sudo nix-store --verify --check-contents --repair && sudo nix-store --optimise && sudo nixos-rebuild switch --upgrade-all --refresh --install-bootloader";
     };
 
     enableDebugInfo = false;

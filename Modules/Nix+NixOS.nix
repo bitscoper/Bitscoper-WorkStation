@@ -9,7 +9,7 @@ let
   # stableNixPackages =
   #   import
   #     (fetchTarball {
-  #       url = "https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.05.tar.gz";
+  #       url = "https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.11.tar.gz";
   #     })
   #     {
   #       config = config.nixpkgs.config;
@@ -70,16 +70,43 @@ in
       clean.enable = false; # Will be Done Manually Instead
     };
 
-    environment.systemPackages = with pkgs; [
-      fh
-      flake-checker
-      hydra-check
-      nix-diff
-      nix-forecast
-      nix-health
-      nix-info
-      nix-query-tree-viewer
-      nixpkgs-reviewFull
-    ];
+    system = {
+      copySystemConfiguration = true;
+
+      switch.enable = true;
+      tools = {
+        nixos-build-vms.enable = true;
+        nixos-enter.enable = true;
+        nixos-generate-config.enable = true;
+        nixos-install.enable = true;
+        nixos-option.enable = true;
+        nixos-rebuild.enable = true;
+        nixos-version.enable = true;
+      };
+
+      stateVersion = "27.05"; # First: 24.05
+    };
+
+    environment = {
+      systemPackages = with pkgs; [
+        fh
+        flake-checker
+        hydra-check
+        nix-diff
+        nix-forecast
+        nix-health
+        nix-info
+        nix-query-tree-viewer
+        nixoscope
+        nixpkgs-reviewFull
+        vulnix
+      ];
+
+      shellAliases = {
+        clean_optimise_upgrade = "sudo nh clean all && sudo nix-store --optimise && sudo nixos-rebuild switch --upgrade-all --refresh --install-bootloader";
+
+        clean_repair_optimise_upgrade = "sudo nh clean all && sudo nix-store --verify --check-contents --repair && sudo nix-store --optimise && sudo nixos-rebuild switch --upgrade-all --refresh --install-bootloader";
+      };
+    };
   };
 }

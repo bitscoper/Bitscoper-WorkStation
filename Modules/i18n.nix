@@ -58,13 +58,11 @@
       ];
     };
 
-    system.activationScripts = {
-      linkLocales = ''
-        set -euo pipefail
+    system.activationScripts.linkLocales = ''
+      set -euo pipefail
 
-        mkdir --parents /usr/share/i18n
-        ln --symbolic --force --no-dereference /run/current-system/sw/share/i18n/locales /usr/share/i18n/locales
-      '';
-    };
+      mkdir --parents /usr/share/i18n
+      ln --symbolic --force --no-dereference /run/current-system/sw/share/i18n/locales /usr/share/i18n/locales
+    '';
   };
 }

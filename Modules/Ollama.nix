@@ -25,6 +25,7 @@
     systemd.services.ollama.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
 
     environment.systemPackages = with pkgs; [
+      llmfit
       newelle
     ];
   };

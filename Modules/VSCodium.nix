@@ -82,6 +82,7 @@
                 quicktype.quicktype
                 rioj7.commandonallfiles
                 ryu1kn.partial-diff
+                saoudrizwan.claude-dev
                 shardulm94.trailing-spaces
                 spywhere.guides
                 stylelint.vscode-stylelint

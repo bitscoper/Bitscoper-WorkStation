@@ -79,7 +79,7 @@ My NixOS Configuration
 - Nautilus, xdg-desktop-portal-gtk, GNOME Virtual File System
 - NetworkManager, wpa_supplicant
 - nftables
-- Nix
+- Nix, NixOS
 - nix-index
 - nix-ld
 - Nocturne
@@ -117,7 +117,7 @@ My NixOS Configuration
 - systemd
 - systemd-journald
 - systemd-logind
-- systemd-revolved
+- systemd-revolved, Audit
 - Tailscale
 - Tor
 - udev

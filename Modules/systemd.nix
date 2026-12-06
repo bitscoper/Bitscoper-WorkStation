@@ -33,13 +33,6 @@
           withPolkit = config.security.polkit.enable;
         }
       );
-
-      settings = {
-        Manager = {
-          DefaultIOAccounting = true;
-          DefaultIPAccounting = true;
-        };
-      };
     };
   };
 }

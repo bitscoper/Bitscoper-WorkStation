@@ -23,7 +23,12 @@
     environment = {
       stub-ld.enable = true;
 
-      systemPackages = config.programs.nix-ld.libraries;
+      systemPackages =
+        with pkgs;
+        [
+          steam-run-free
+        ]
+        ++ config.programs.nix-ld.libraries;
     };
   };
 }

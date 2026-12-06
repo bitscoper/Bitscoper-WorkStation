@@ -7,28 +7,24 @@
 }:
 {
   config = {
-    services.logind = {
-      settings = {
-        Login = {
-          killUserProcesses = true;
+    services.logind.settings.Login = {
+      killUserProcesses = true;
 
-          lidSwitch = pkgs.lib.optionals config.services.upower.ignoreLid "ignore";
-          lidSwitchDocked = pkgs.lib.optionals config.services.upower.ignoreLid "ignore";
-          lidSwitchExternalPower = pkgs.lib.optionals config.services.upower.ignoreLid "ignore";
+      lidSwitch = pkgs.lib.optionals config.services.upower.ignoreLid "ignore";
+      lidSwitchDocked = pkgs.lib.optionals config.services.upower.ignoreLid "ignore";
+      lidSwitchExternalPower = pkgs.lib.optionals config.services.upower.ignoreLid "ignore";
 
-          powerKey = "poweroff";
-          powerKeyLongPress = "poweroff";
+      powerKey = "poweroff";
+      powerKeyLongPress = "poweroff";
 
-          rebootKey = "reboot";
-          rebootKeyLongPress = "reboot";
+      rebootKey = "reboot";
+      rebootKeyLongPress = "reboot";
 
-          suspendKey = "suspend";
-          suspendKeyLongPress = "suspend";
+      suspendKey = "suspend";
+      suspendKeyLongPress = "suspend";
 
-          hibernateKey = "hibernate";
-          hibernateKeyLongPress = "hibernate";
-        };
-      };
+      hibernateKey = "hibernate";
+      hibernateKeyLongPress = "hibernate";
     };
   };
 }

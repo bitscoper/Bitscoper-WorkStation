@@ -88,6 +88,7 @@ in
           llvm_22
           msitools
           ninja
+          pana
           pkg-config
           rubyPackages.cocoapods
           scrcpy

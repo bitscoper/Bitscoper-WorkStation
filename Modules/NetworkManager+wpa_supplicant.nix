@@ -46,7 +46,6 @@
         };
 
         dhcp = "internal";
-        dns = "systemd-resolved";
 
         logLevel = "WARN";
       };
