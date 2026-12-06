@@ -39,19 +39,5 @@
 
       timesyncd.enable = !config.services.chrony.enable;
     };
-
-    home-manager.sharedModules = [
-      {
-        _class = "homeManager";
-
-        programs.mcp.servers = {
-          mcp-server-time = {
-            enabled = true;
-
-            command = "${pkgs.mcp-server-time}/bin/mcp-server-time";
-          };
-        };
-      }
-    ];
   };
 }

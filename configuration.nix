@@ -1,6 +1,6 @@
 # By Abdullah As-Sadeed
 
-# Under Development
+# Under Separation
 
 {
   config,
@@ -11,10 +11,6 @@
   ...
 }:
 let
-  wallpaperFile = builtins.fetchurl {
-    url = "https://raw.githubusercontent.com/Shavanced/ame-quattro/refs/heads/main/backgrounds/21330483-catppuccin-mocha.png";
-  };
-
   designFactor = 8.0;
   transitionDuration = 400; # 400 Milliseconds
 in
@@ -22,11 +18,7 @@ in
   _class = "nixos";
 
   _module.args = {
-    inherit
-      designFactor
-      transitionDuration
-      wallpaperFile
-      ;
+    inherit designFactor transitionDuration;
   };
 
   imports = [
@@ -51,6 +43,7 @@ in
     ./Modules/D-Bus.nix
     ./Modules/dconf.nix
     ./Modules/direnv.nix
+    ./Modules/Documentation.nix
     ./Modules/Evince.nix
     ./Modules/Exhibit.nix
     ./Modules/Fastfetch.nix
@@ -63,6 +56,7 @@ in
     ./Modules/fprintd.nix
     ./Modules/fwupd.nix
     ./Modules/Git.nix
+    ./Modules/GitHub.nix
     ./Modules/GNOME_Keyring.nix
     ./Modules/GNU_Bash+Ghost.nix
     ./Modules/GNU_GRand_Unified_Bootloader.nix
@@ -85,11 +79,13 @@ in
     ./Modules/Kubernetes+etcd+flannel+containerd.nix
     ./Modules/LibreOffice.nix
     ./Modules/libvirt.nix
+    ./Modules/Linux.nix
     ./Modules/LocalSend.nix
     ./Modules/logrotate.nix
     ./Modules/Loupe.nix
     ./Modules/Lutris+GameMode.nix
     ./Modules/MariaDB.nix
+    ./Modules/Model_Context_Protocol_Servers.nix
     ./Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System.nix.nix
     ./Modules/NetworkManager+wpa_supplicant.nix
     ./Modules/nftables.nix
@@ -97,11 +93,11 @@ in
     ./Modules/nix-ld.nix
     ./Modules/Nix.nix
     ./Modules/Nocturne.nix
+    ./Modules/Non-Volatile_Memory_Express.nix
     ./Modules/nwg-bar.nix
     ./Modules/nwg-drawer.nix
     ./Modules/Ollama.nix
     ./Modules/Open_Broadcaster_Software_Studio.nix
-    ./Modules/OpenCode.nix
     ./Modules/OpenDM.nix
     ./Modules/OpenSSH.nix
     ./Modules/PAM_Mount.nix
@@ -120,6 +116,7 @@ in
     ./Modules/Rofi.nix
     ./Modules/rtl-sdr.nix
     ./Modules/Simple_Desktop_Display_Manager.nix
+    ./Modules/Small_Computer_System_Interface.nix
     ./Modules/smartd.nix
     ./Modules/Starship.nix
     ./Modules/Sudo.nix
@@ -127,6 +124,9 @@ in
     ./Modules/sysctl.nix
     ./Modules/SysD_Manager.nix
     ./Modules/Syshud.nix
+    ./Modules/systemd-journald.nix
+    ./Modules/systemd-logind.nix
+    ./Modules/systemd-resolved.nix
     ./Modules/systemd.nix
     ./Modules/Tailscale.nix
     ./Modules/Tor.nix
@@ -134,6 +134,7 @@ in
     ./Modules/udiskie.nix
     ./Modules/UDisks2.nix
     ./Modules/Ungoogled_Chromium.nix
+    ./Modules/Universal_Serial_Bus.nix
     ./Modules/Universal_Wayland_Session_Manager.nix
     ./Modules/UPower.nix
     ./Modules/Ventoy.nix
@@ -186,33 +187,14 @@ in
   };
 
   boot = {
-    kernel = {
-      enable = true;
-    };
-
-    kernelPackages = pkgs.linuxPackages_zen;
-
     extraModulePackages = with config.boot.kernelPackages; [
       # openafs # FIXME: Build Failure
-      # zfs_2_4 # BUG: Marked as Broken
+      # zfs_unstable # BUG: Marked as Broken
       apfs
       bcachefs
-      cpupower
-      mm-tools
-      systemd
-      tmon
-      turbostat
     ];
 
     hardwareScan = true;
-
-    kernelModules = [
-      "ahci" # lsmod | grep ahci
-      "nvme" # lsmod | grep nvme
-      "sd_mod" # lsmod | grep sd_mod
-      "usbhid" # lsmod | grep usbhid
-      "xhci_pci" # lsmod | grep xhci_pci
-    ];
 
     kernelParams = [
       "boot.shell_on_fail"
@@ -223,33 +205,18 @@ in
       enable = true;
 
       kernelModules = config.boot.kernelModules;
-      availableKernelModules = [
-        "usb_storage" # lsmod | grep usb_storage
-      ];
 
       network.enable = true;
     };
 
-    tmp = {
-      cleanOnBoot = true;
-    };
-
-    kexec.enable = true;
+    tmp.cleanOnBoot = true;
   };
 
-  powerManagement = {
-    enable = true;
-
-    scsiLinkPolicy = "max_performance";
-  };
+  powerManagement.enable = true;
 
   hardware = {
     enableAllFirmware = config.nixpkgs.config.allowUnfree;
     enableRedistributableFirmware = true;
-    firmware = with pkgs; [
-      linux-firmware
-    ];
-
     firmwareCompression = "zstd";
 
     graphics = {
@@ -258,23 +225,20 @@ in
     };
   };
 
-  systemd.tmpfiles.rules = [
-    "L+ /lib/modules/ - - - - /run/current-system/kernel-modules/lib/modules/"
-  ];
-
   security = {
     allowSimultaneousMultithreading = true;
     forcePageTableIsolation = true;
 
     tpm2.enable = true;
 
-    lockKernelModules = false;
+    enableWrappers = true;
 
     pam = {
       services = builtins.listToAttrs (
         map
           (name: {
             inherit name;
+
             value = {
               unixAuth = true;
               fprintAuth = true;
@@ -315,8 +279,6 @@ in
           ]
       ); # ls /etc/pam.d/
     };
-
-    enableWrappers = true;
   };
 
   networking = {
@@ -330,8 +292,6 @@ in
   services.accounts-daemon.enable = true;
 
   programs = {
-    usbtop.enable = true;
-
     nano.enable = false;
 
     partition-manager = {
@@ -355,8 +315,6 @@ in
         # python314Packages.pymobiledevice3 # BUG: Marked as Broken
         # reiser4progs # BUG: Marked as Broken
         acl
-        act
-        actionlint
         addlicense
         aegisub
         aide
@@ -404,7 +362,6 @@ in
         cloc
         cloneit
         cloudflared
-        codeowners
         codevis
         colorgrind
         compsize
@@ -440,6 +397,7 @@ in
         dot2tex
         dvb-apps
         e2fsprogs
+        e2tools
         efibootmgr
         efivar
         egypt
@@ -474,16 +432,7 @@ in
         gcr_4
         genealogos-cli
         gerbolyze
-        gh
-        gh-contribs
-        gh-skyline
-        gh2md
-        ghatm
-        ghrepo-stats
         gimp-with-plugins
-        github-backup
-        github-changelog-generator
-        github-distributed-owners
         glab
         glib
         glib-networking
@@ -510,7 +459,6 @@ in
         gzip
         halftone
         hashes
-        hdparm
         heaptrack
         hfsprogs
         hfsutils
@@ -535,10 +483,6 @@ in
         jxrlib
         karlender
         kdiff3
-        kernel-hardening-checker
-        kernelshark
-        kexec-tools
-        kmod
         kotlin
         krapslog
         krename
@@ -569,7 +513,6 @@ in
         lorem
         lsb-release
         lsof
-        lsscsi
         luminance
         lvm2
         lynis
@@ -578,7 +521,6 @@ in
         lzham
         macchanger
         mailcap
-        markitdown
         mergerfs
         mesa-demos
         metadata-cleaner
@@ -597,11 +539,9 @@ in
         nixoscope
         noaa-apt
         normcap
-        ntfs2btrfs
         ntfs3g
         ntfsprogs-plus
         nurl
-        nvme-cli
         oha
         openafs
         openai-whisper
@@ -656,13 +596,13 @@ in
         sherlock
         sleuthkit
         smag
-        sof-tools
         songrec
         soundconverter
         spectre-meltdown-checker # sudo spectre-meltdown-checker
         speedtest
         spytrap-adb
         sqlite-analyzer
+        sqlite-interactive
         squashfuse
         srain
         sslscan
@@ -670,7 +610,6 @@ in
         stellarium
         strace
         strace-analyzer
-        streamlit
         subfinder
         svt-av1
         switcheroo
@@ -700,7 +639,6 @@ in
         updog
         upnp-router-control
         upscayl
-        usbutils
         util-linux
         valgrind
         valuta
@@ -721,9 +659,11 @@ in
         whois
         wildcard
         windowtolayer
+        woeusb-ng
         wvkbd # wvkbd-mobintl
         xar
         xeol
+        xfs-undelete
         xfsdump
         xfsprogs
         xfstests
@@ -734,7 +674,6 @@ in
         zenmap
         zfs
         zip
-        zizmor
 
         (cutter.withPlugins (plugins: [
           plugins.rz-ghidra
@@ -875,37 +814,6 @@ in
     enableDebugInfo = false;
   };
 
-  documentation = {
-    enable = true;
-
-    dev.enable = true;
-    doc.enable = true;
-    info.enable = true;
-
-    man = {
-      enable = true;
-
-      man-db = {
-        enable = true;
-        package = pkgs.man-db;
-      };
-
-      cache = {
-        enable = true;
-        generateAtRuntime = true;
-      };
-    };
-
-    nixos = {
-      enable = true;
-
-      includeAllModules = true;
-      checkRedirects = true;
-
-      options.warningsAreErrors = false;
-    };
-  };
-
   users = {
     enforceIdUniqueness = true;
     mutableUsers = true;
@@ -969,90 +877,11 @@ in
 
         services.poweralertd.enable = true;
 
-        programs = {
-          mcp = {
-            enable = true;
-
-            servers = {
-              codebase-memory-mcp = {
-                enabled = true;
-
-                command = "${pkgs.codebase-memory-mcp}/bin/codebase-memory-mcp";
-              };
-
-              context-mode = {
-                enabled = true;
-
-                command = "${pkgs.context-mode}/bin/context-mode";
-              };
-
-              crw-mcp = {
-                enabled = true;
-
-                command = "${pkgs.fastcrw}/bin/crw-mcp";
-              };
-
-              markitdown-mcp = {
-                enabled = true;
-
-                command = "${pkgs.markitdown-mcp}/bin/markitdown-mcp";
-              };
-
-              mcp-nixos = {
-                enabled = true;
-
-                command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
-              };
-
-              mcp-server-fetch = {
-                enabled = true;
-
-                command = "${pkgs.mcp-server-fetch}/bin/mcp-server-fetch";
-              };
-
-              mcp-server-sequential-thinking = {
-                enabled = true;
-
-                command = "${pkgs.mcp-server-sequential-thinking}/bin/mcp-server-sequential-thinking";
-              };
-
-              open-websearch = {
-                enabled = true;
-
-                command = "${pkgs.open-websearch}/bin/open-websearch";
-                env = {
-                  MODE = "stdio";
-                  DEFAULT_SEARCH_ENGINE = "duckduckgo";
-                };
-              };
-            };
-          };
-
-          man = {
-            enable = config.documentation.man.enable;
-            package = config.documentation.man.man-db.package;
-            man-db.enable = config.documentation.man.man-db.enable;
-
-            generateCaches = config.documentation.man.cache.enable;
-          };
-
-          info = {
-            enable = config.documentation.info.enable;
-            package = pkgs.texinfoInteractive;
-          };
-        };
-
         catppuccin.hyprtoolkit = {
           enable = config.catppuccin.enable;
 
           flavor = config.catppuccin.flavor;
           accent = config.catppuccin.accent;
-        };
-
-        manual = {
-          manpages.enable = true;
-          html.enable = true;
-          json.enable = false; # Not Needed
         };
       }
     ];

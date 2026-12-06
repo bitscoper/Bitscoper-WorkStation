@@ -1,12 +1,28 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   pkgs,
-  wallpaperFile,
   ...
 }:
 {
+  options = {
+    customOptions.pathOfWallpaperFile = pkgs.lib.mkOption {
+      type = pkgs.lib.types.str;
+      internal = false;
+      visible = true;
+      readOnly = false;
+      description = "Path of Wallpaper File";
+      default = "";
+      example = "";
+    };
+  };
+
   config = {
+    customOptions.pathOfWallpaperFile = builtins.fetchurl {
+      url = "https://raw.githubusercontent.com/Shavanced/ame-quattro/refs/heads/main/backgrounds/21330483-catppuccin-mocha.png";
+    };
+
     home-manager.sharedModules = [
       {
         _class = "homeManager";
@@ -23,7 +39,7 @@
             wallpaper = {
               monitor = "";
               recursive = true;
-              path = wallpaperFile;
+              path = config.customOptions.pathOfWallpaperFile;
               fit_mode = "cover";
             };
           };

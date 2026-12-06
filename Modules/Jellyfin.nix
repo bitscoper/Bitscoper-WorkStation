@@ -52,9 +52,6 @@
         type = "vaapi";
       };
 
-      user = "jellyfin";
-      group = "jellyfin";
-
       openFirewall = true;
     };
 

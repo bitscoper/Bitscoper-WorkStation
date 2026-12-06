@@ -135,20 +135,6 @@
 
             policies = config.programs.firefox.policies;
           };
-
-          mcp.servers = {
-            firefox-devtools-mcp = {
-              enabled = true;
-
-              command = "${pkgs.firefox-devtools-mcp}/bin/firefox-devtools-mcp";
-              args = [
-                "--firefox-path"
-                "${pkgs.firefox-devedition}/bin/firefox-devedition"
-                "--tool-preset"
-                "developer"
-              ];
-            };
-          };
         };
 
         catppuccin.firefox.enable = false; # Manually Done Instead

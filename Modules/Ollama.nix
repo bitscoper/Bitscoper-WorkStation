@@ -10,10 +10,15 @@
       enable = true;
       package = pkgs.ollama-cpu;
 
-      syncModels = false;
+      syncModels = true;
+      loadModels = [
+        "jersobh/jeff-2b-decision:latest"
+        "nemotron-3.5-bolt:e4b-q8_0"
+      ];
 
       host = "0.0.0.0";
       port = 11434;
+
       openFirewall = true;
     };
 

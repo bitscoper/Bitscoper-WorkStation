@@ -15,7 +15,9 @@
     environment.systemPackages = with pkgs; [
       btrfs-assistant
       btrfs-heatmap
+      btrfs-list
       btrfs-progs
+      ntfs2btrfs
     ];
   };
 }

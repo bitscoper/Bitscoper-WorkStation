@@ -4,7 +4,6 @@
   config,
   designFactor,
   pkgs,
-  wallpaperFile,
   ...
 }:
 {
@@ -45,7 +44,7 @@
       flavor = config.catppuccin.flavor;
       accent = config.catppuccin.accent;
 
-      background = wallpaperFile;
+      background = config.customOptions.pathOfWallpaperFile;
 
       font = config.customOptions.namesOfPreferredFonts.sansSerif;
       fontSize = pkgs.lib.toString (builtins.floor (designFactor * 1.5));

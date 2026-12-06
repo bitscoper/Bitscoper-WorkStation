@@ -8,6 +8,10 @@
 {
   config = {
     boot = {
+      extraModulePackages = with config.boot.kernelPackages; [
+        cpupower
+      ];
+
       kernelParams = [
         "threadirqs"
       ];
@@ -171,6 +175,7 @@
       millisecond
       pwvucontrol
       rt-tests
+      sof-tools
     ];
 
     programs.dconf.profiles.user.databases = [

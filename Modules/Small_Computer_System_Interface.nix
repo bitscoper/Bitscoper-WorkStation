@@ -1,0 +1,21 @@
+# By Abdullah As-Sadeed
+
+{
+  pkgs,
+  ...
+}:
+{
+  config = {
+    boot.kernelModules = [
+      "ahci" # lsmod | grep ahci
+      "sd_mod" # lsmod | grep sd_mod
+    ];
+
+    powerManagement.scsiLinkPolicy = "max_performance";
+
+    environment.systemPackages = with pkgs; [
+      hdparm
+      lsscsi
+    ];
+  };
+}

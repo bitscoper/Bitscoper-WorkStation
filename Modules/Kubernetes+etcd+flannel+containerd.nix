@@ -426,14 +426,6 @@ in
               preset = "dark";
             };
           };
-
-          mcp.servers = {
-            mcp-k8s-go = {
-              enabled = true;
-
-              command = "${pkgs.mcp-k8s-go}/bin/mcp-k8s-go";
-            };
-          };
         };
 
         home = {

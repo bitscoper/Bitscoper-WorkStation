@@ -14,16 +14,6 @@
       "fs.protected_symlinks" = 1;
       "fs.suid_dumpable" = 0;
 
-      "kernel.core_uses_pid" = 1;
-      "kernel.ctrl-alt-del" = 0;
-      "kernel.dmesg_restrict" = 1;
-      "kernel.kptr_restrict" = 2;
-      "kernel.perf_event_paranoid" = 3;
-      "kernel.randomize_va_space" = 2;
-      "kernel.sysrq" = 0;
-      "kernel.unprivileged_bpf_disabled" = 1;
-      "kernel.yama.ptrace_scope" = 2;
-
       "net.core.default_qdisc" = "fq";
       "net.ipv4.conf.all.accept_redirects" = 0;
       "net.ipv4.conf.all.accept_source_route" = 0;

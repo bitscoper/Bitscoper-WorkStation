@@ -40,17 +40,5 @@
       gource
       ugit
     ];
-
-    home-manager.sharedModules = [
-      {
-        _class = "homeManager";
-
-        programs.mcp.servers.mcp-server-git = {
-          enabled = true;
-
-          command = "${pkgs.mcp-server-git}/bin/mcp-server-git";
-        };
-      }
-    ];
   };
 }

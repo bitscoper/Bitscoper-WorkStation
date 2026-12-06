@@ -8,6 +8,7 @@
   config = {
     environment.systemPackages = with pkgs; [
       cyclonedx-python
+      streamlit
 
       (
         (python315FreeThreading.override {

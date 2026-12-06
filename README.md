@@ -10,7 +10,7 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (117)
+### Modules (126)
 
 - Advanced Configuration and Power Interface
 - AppImage
@@ -33,6 +33,7 @@ My NixOS Configuration
 - D-Bus
 - dconf
 - direnv
+- Documentation
 - Evince
 - Exhibit
 - Fastfetch
@@ -45,6 +46,7 @@ My NixOS Configuration
 - fprintd
 - fwupd
 - Git
+- GitHub
 - GNOME Keyring
 - GNU Bash, Ghost
 - GNU GRand Unified Bootloader
@@ -67,11 +69,13 @@ My NixOS Configuration
 - Kubernetes, etcd, flannel, containerd
 - LibreOffice
 - libvirt
+- Linux
 - LocalSend
 - logrotate
 - Loupe
 - Lutris, GameMode
 - MariaDB
+- Model Context Protocol Servers
 - Nautilus, xdg-desktop-portal-gtk, GNOME Virtual File System
 - NetworkManager, wpa_supplicant
 - nftables
@@ -79,11 +83,11 @@ My NixOS Configuration
 - nix-index
 - nix-ld
 - Nocturne
+- Non-Volatile Memory Express
 - nwg-bar
 - nwg-drawer
 - Ollama
 - Open Broadcaster Software Studio
-- OpenCode
 - OpenDM
 - OpenSSH
 - PAM Mount
@@ -102,6 +106,7 @@ My NixOS Configuration
 - Rofi
 - rtl-sdr
 - Simple Desktop Display Manager
+- Small Computer System Interface
 - smartd
 - Starship
 - Sudo
@@ -110,12 +115,16 @@ My NixOS Configuration
 - SysD Manager
 - Syshud
 - systemd
+- systemd-journald
+- systemd-logind
+- systemd-revolved
 - Tailscale
 - Tor
 - udev
 - udiskie
 - UDisks2
 - Ungoogled Chromium
+- Universal Serial Bus
 - Universal Wayland Session Manager
 - UPower
 - Ventoy

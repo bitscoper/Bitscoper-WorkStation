@@ -4,7 +4,6 @@
   config,
   designFactor,
   pkgs,
-  wallpaperFile,
   ...
 }:
 {
@@ -52,7 +51,7 @@
             background = [
               {
                 monitor = ""; # "" = All
-                path = wallpaperFile;
+                path = config.customOptions.pathOfWallpaperFile;
               }
             ];
 

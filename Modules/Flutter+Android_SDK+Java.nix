@@ -78,14 +78,15 @@ in
         [
           aapt
           android-tools
+          clang_22
           clang-analyzer
           clang-tools
-          clang_22
           cmake-format
           cmake-lint
           flutter
           lld_22
           llvm_22
+          msitools
           ninja
           pkg-config
           rubyPackages.cocoapods
