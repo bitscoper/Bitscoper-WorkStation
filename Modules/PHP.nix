@@ -87,9 +87,7 @@
             extraConfig = config.services.phpfpm.phpOptions;
           };
 
-      settings = {
-        log_level = "warning";
-      };
+      settings.log_level = "warning";
 
       phpOptions = ''
         default_charset = "UTF-8"

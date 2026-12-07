@@ -26,13 +26,11 @@
 
       showBanner = true;
 
-      settings = {
-        WebService = {
-          AllowUnencrypted = false;
+      settings.WebService = {
+        AllowUnencrypted = false;
 
-          LoginTo = true;
-          AllowMultiHost = true;
-        };
+        LoginTo = true;
+        AllowMultiHost = true;
       };
 
       openFirewall = true;

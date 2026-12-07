@@ -22,9 +22,7 @@
             }
           );
 
-          settings = {
-            no-embed-thumbnail = true;
-          };
+          settings.no-embed-thumbnail = true;
         };
       }
     ];

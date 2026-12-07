@@ -140,9 +140,7 @@
                   xray = true;
                 };
 
-                glow = {
-                  enabled = false;
-                };
+                glow.enabled = false;
               };
 
               animations = {
@@ -184,17 +182,11 @@
                   natural_scroll = true;
                 };
 
-                touchdevice = {
-                  enabled = true;
-                };
+                touchdevice.enabled = true;
 
-                tablet = {
-                  left_handed = false;
-                };
+                tablet.left_handed = false;
 
-                virtualkeyboard = {
-                  release_pressed_on_close = true;
-                };
+                virtualkeyboard.release_pressed_on_close = true;
               };
 
               gestures = {
@@ -274,9 +266,7 @@
                 font_family = config.customOptions.namesOfPreferredFonts.sansSerif;
               };
 
-              layers = {
-                layers_hog_keyboard_focus = true;
-              };
+              layers.layers_hog_keyboard_focus = true;
 
               binds = {
                 allow_workspace_cycles = false;
@@ -311,9 +301,7 @@
                 no_donation_nag = false;
               };
 
-              quirks = {
-                prefer_hdr = 0; # 0 = Off
-              };
+              quirks.prefer_hdr = 0; # 0 = Off
 
               dwindle = {
                 force_split = 0; # 0 = Split Follows Mouse

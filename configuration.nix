@@ -189,7 +189,7 @@ in
 
       kernelModules = config.boot.kernelModules;
 
-      network.enable = true;
+      network.enable = false;
     };
 
     tmp.cleanOnBoot = true;
@@ -271,8 +271,6 @@ in
     hostName = "bitscoper-workstation";
     fqdn = "${config.networking.hostName}.${config.networking.domain}";
   };
-
-  services.accounts-daemon.enable = true;
 
   programs = {
     nano.enable = false;

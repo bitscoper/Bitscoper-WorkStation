@@ -16,9 +16,7 @@
         "rd.systemd.show_status=true"
       ];
 
-      initrd.systemd = {
-        package = config.systemd.package;
-      };
+      initrd.systemd.package = config.systemd.package;
     };
 
     systemd = {

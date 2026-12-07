@@ -51,9 +51,7 @@
           config = {
             backend = "QtAgg";
 
-            axes = {
-              grid = true;
-            };
+            axes.grid = true;
           };
         };
       }

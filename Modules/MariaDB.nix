@@ -18,13 +18,11 @@
         }
       );
 
-      settings = {
-        mysqld = {
-          bind-address = "*";
-          port = 3306;
+      settings.mysqld = {
+        bind-address = "*";
+        port = 3306;
 
-          sql_mode = "";
-        };
+        sql_mode = "";
       };
 
       initialScript = pkgs.writeText "mariadbInitialScript.sql" ''

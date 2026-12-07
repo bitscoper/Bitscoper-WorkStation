@@ -1,7 +1,6 @@
 # By Abdullah As-Sadeed
 
 {
-  pkgs,
   ...
 }:
 {

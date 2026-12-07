@@ -68,35 +68,52 @@
       ];
     };
 
-    systemd.tmpfiles.rules = [
-      "d /var/lib/swtpm-localca 0750 tss root -"
-    ];
+    security.wrappers.spice-client-glib-usb-acl-helper.source = "${pkgs.spice-gtk}/bin/spice-client-glib-usb-acl-helper";
 
     networking.firewall.trustedInterfaces = [
       "virbr0"
     ];
 
-    security.wrappers = {
-      spice-client-glib-usb-acl-helper = {
-        source = "${pkgs.spice-gtk}/bin/spice-client-glib-usb-acl-helper";
+    systemd.tmpfiles.rules = [
+      "d /var/lib/swtpm-localca 0750 tss root -"
+    ];
+
+    systemd = {
+      services = {
+        libvirt-guests.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+        libvirtd.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+      };
+
+      sockets = {
+        libvirtd.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+        virtlockd.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+        virtlogd.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
       };
     };
 
-    environment.systemPackages =
-      with pkgs;
-      [
-        field-monitor
-        gtk-vnc
-        guestfs-tools
-        libguestfs-with-appliance
-        libvirt-glib
-        qemu-user
-        qemu-utils
-        spice-glib
-        spice-gtk
-        virt-v2v
-      ]
-      ++ config.virtualisation.libvirtd.qemu.vhostUserPackages;
+    environment = {
+      systemPackages =
+        with pkgs;
+        [
+          field-monitor
+          gtk-vnc
+          guestfs-tools
+          libguestfs-with-appliance
+          libvirt-glib
+          qemu-user
+          qemu-utils
+          spice-glib
+          spice-gtk
+          virt-v2v
+        ]
+        ++ config.virtualisation.libvirtd.qemu.vhostUserPackages;
+
+      shellAliases = {
+        start_libvirt = "sudo systemctl start libvirtd.service libvirt-guests.service";
+
+        stop_libvirt = "sudo systemctl stop libvirt-guests.service virt-guest-shutdown.target libvirtd.service libvirtd.socket libvirtd-ro.socket libvirtd-admin.socket virtlogd.service virtlogd.socket virtlockd.service virtlockd.socket";
+      };
+    };
 
     programs = {
       virt-manager = {

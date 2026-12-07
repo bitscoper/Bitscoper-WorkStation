@@ -76,11 +76,7 @@
           kvantum = {
             enable = true;
 
-            settings = {
-              General = {
-                theme = "catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}";
-              };
-            };
+            settings.General.theme = "catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}";
           };
         };
 
@@ -110,9 +106,7 @@
         hyprland-qt-support
       ];
 
-      sessionVariables = {
-        QT_QPA_PLATFORM = "wayland";
-      };
+      sessionVariables.QT_QPA_PLATFORM = "wayland";
     };
   };
 }

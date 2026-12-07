@@ -21,347 +21,344 @@
 
           mutableExtensionsDir = true;
 
-          profiles = {
-            default = {
-              extensions = [
-                pkgs.vscode-extensions."13xforever".language-x86-64-assembly
+          profiles.default = {
+            extensions = [
+              pkgs.vscode-extensions."13xforever".language-x86-64-assembly
+            ]
+            ++ (with pkgs.vscode-extensions; [
+              aaron-bond.better-comments
+              adpyke.codesnap
+              adzero.vscode-sievehighlight
+              albymor.increment-selection
+              alefragnani.bookmarks
+              alexisvt.flutter-snippets
+              anweber.vscode-httpyac
+              bradgashler.htmltagwrap
+              chanhx.crabviz
+              codezombiech.gitignore
+              coolbear.systemd-unit-file
+              cweijan.vscode-database-client2
+              davidanson.vscode-markdownlint
+              davidlday.languagetool-linter
+              dbaeumer.vscode-eslint
+              dendron.adjust-heading-level
+              docker.docker
+              dotenv.dotenv-vscode
+              ecmel.vscode-html-css
+              editorconfig.editorconfig
+              esbenp.prettier-vscode
+              fabiospampinato.vscode-open-in-github
+              foxundermoon.shell-format
+              gitlab.gitlab-workflow
+              grapecity.gc-excelviewer
+              gruntfuggly.todo-tree
+              hars.cppsnippets
+              hbenl.vscode-test-explorer
+              humao.rest-client
+              ibm.output-colorizer
+              iciclesoft.workspacesort
+              iliazeus.vscode-ansi
+              inferrinizzard.prettier-sql-vscode
+              james-yu.latex-workshop
+              jbockle.jbockle-format-files
+              jellyedwards.gitsweep
+              jnoortheen.nix-ide
+              jock.svg
+              lokalise.i18n-ally
+              ltex-plus.vscode-ltex-plus
+              mads-hartmann.bash-ide-vscode
+              mathiasfrohlich.kotlin
+              mechatroner.rainbow-csv
+              mhutchie.git-graph
+              mishkinf.goto-next-previous-member
+              mkhl.direnv
+              moshfeu.compare-folders
+              ms-kubernetes-tools.vscode-kubernetes-tools
+              njpwerner.autodocstring
+              oderwat.indent-rainbow
+              pflannery.vscode-versionlens
+              platformio.platformio-vscode-ide
+              quicktype.quicktype
+              rioj7.commandonallfiles
+              ryu1kn.partial-diff
+              saoudrizwan.claude-dev
+              shardulm94.trailing-spaces
+              spywhere.guides
+              stylelint.vscode-stylelint
+              tailscale.vscode-tailscale
+              tamasfe.even-better-toml
+              tecosaur.latex-utilities
+              timonwong.shellcheck
+              tyriar.sort-lines
+              usernamehw.errorlens
+              vincaslt.highlight-matching-tag
+              vscjava.vscode-gradle
+              wmaurer.change-case
+              xdebug.php-debug
+              yy0931.vscode-sqlite3-editor
+              yzane.markdown-pdf
+              zainchen.json
+              zhwu95.riscv
+            ])
+
+            ++ (with pkgs.vscode-extensions.bierner; [
+              color-info
+              docs-view
+              emojisense
+              github-markdown-preview
+              markdown-checkbox
+              markdown-emoji
+              markdown-mermaid
+              markdown-preview-github-styles
+            ])
+
+            ++ (with pkgs.vscode-extensions.catppuccin; [
+              catppuccin-vsc
+              catppuccin-vsc-icons
+            ])
+
+            ++ (with pkgs.vscode-extensions.dart-code; [
+              dart-code
+              flutter
+            ])
+
+            ++ (with pkgs.vscode-extensions.formulahendry; [
+              auto-close-tag
+              auto-rename-tag
+            ])
+
+            ++ (with pkgs.vscode-extensions.github; [
+              vscode-github-actions
+              vscode-pull-request-github
+            ])
+
+            ++ (with pkgs.vscode-extensions.graphql; [
+              vscode-graphql
+              vscode-graphql-syntax
+            ])
+
+            ++ (with pkgs.vscode-extensions.ms-python; [
+              black-formatter
+              debugpy
+              isort
+              pylint
+              python
+              vscode-pylance
+              vscode-python-envs
+            ])
+
+            ++ (with pkgs.vscode-extensions.ms-vscode; [
+              cmake-tools
+              hexeditor
+              live-server
+              makefile-tools
+              powershell
+              test-adapter-converter
+            ])
+
+            ++ (with pkgs.vscode-extensions.ms-vscode-remote; [
+              remote-ssh
+              remote-ssh-edit
+            ])
+
+            ++ (with pkgs.vscode-extensions.redhat; [
+              vscode-xml
+              vscode-yaml
+            ])
+
+            ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
+              {
+                name = "arb-editor";
+                publisher = "Google";
+                version = "0.3.0";
+                sha256 = "sha256-kIUIwA7YsKu9RD6lAVV2rs+HSnuLhjxcUCjQ8SPJSnc=";
+              }
+
+              {
+                name = "github-local-actions";
+                publisher = "SanjulaGanepola";
+                version = "1.2.5";
+                sha256 = "sha256-gc3iOB/ibu4YBRdeyE6nmG72RbAsV0WIhiD8x2HNCfY=";
+              }
+
+              {
+                name = "pubspec-assist";
+                publisher = "jeroen-meijer";
+                version = "2.4.1";
+                sha256 = "sha256-2M7pk2GfwwCcUyvhM20zsscSKphTY7TsPLWX5gRIgGM=";
+              }
+
+              {
+                name = "unique-lines";
+                publisher = "bibhasdn";
+                version = "1.0.0";
+                sha256 = "sha256-W0ZpZ6+vjkfNfOtekx5NWOFTyxfWAiB0XYcIwHabFPQ=";
+              }
+
+              {
+                name = "vscode-serial-monitor";
+                publisher = "ms-vscode";
+                version = "0.13.251128001";
+                sha256 = "sha256-eTQcLyF6DMvzDByKLw2KR8PrjVwejsOU60Hew7IOmY8=";
+              }
+
+              {
+                name = "vscode-sort-json";
+                publisher = "richie5um2";
+                version = "1.20.0";
+                sha256 = "sha256-Jobx5Pf4SYQVR2I4207RSSP9I85qtVY6/2Nvs/Vvi/0=";
+              }
+            ]
+            ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
+              with pkgs.vscode-extensions;
+              [
+                ms-vscode.cpptools
               ]
-              ++ (with pkgs.vscode-extensions; [
-                aaron-bond.better-comments
-                adpyke.codesnap
-                adzero.vscode-sievehighlight
-                albymor.increment-selection
-                alefragnani.bookmarks
-                alexisvt.flutter-snippets
-                anweber.vscode-httpyac
-                bradgashler.htmltagwrap
-                chanhx.crabviz
-                codezombiech.gitignore
-                coolbear.systemd-unit-file
-                cweijan.vscode-database-client2
-                davidanson.vscode-markdownlint
-                davidlday.languagetool-linter
-                dbaeumer.vscode-eslint
-                dendron.adjust-heading-level
-                docker.docker
-                dotenv.dotenv-vscode
-                ecmel.vscode-html-css
-                editorconfig.editorconfig
-                esbenp.prettier-vscode
-                fabiospampinato.vscode-open-in-github
-                foxundermoon.shell-format
-                gitlab.gitlab-workflow
-                grapecity.gc-excelviewer
-                gruntfuggly.todo-tree
-                hars.cppsnippets
-                hbenl.vscode-test-explorer
-                humao.rest-client
-                ibm.output-colorizer
-                iciclesoft.workspacesort
-                iliazeus.vscode-ansi
-                inferrinizzard.prettier-sql-vscode
-                james-yu.latex-workshop
-                jbockle.jbockle-format-files
-                jellyedwards.gitsweep
-                jnoortheen.nix-ide
-                jock.svg
-                lokalise.i18n-ally
-                ltex-plus.vscode-ltex-plus
-                mads-hartmann.bash-ide-vscode
-                mathiasfrohlich.kotlin
-                mechatroner.rainbow-csv
-                mhutchie.git-graph
-                mishkinf.goto-next-previous-member
-                mkhl.direnv
-                moshfeu.compare-folders
-                ms-kubernetes-tools.vscode-kubernetes-tools
-                njpwerner.autodocstring
-                oderwat.indent-rainbow
-                pflannery.vscode-versionlens
-                platformio.platformio-vscode-ide
-                quicktype.quicktype
-                rioj7.commandonallfiles
-                ryu1kn.partial-diff
-                saoudrizwan.claude-dev
-                shardulm94.trailing-spaces
-                spywhere.guides
-                stylelint.vscode-stylelint
-                tailscale.vscode-tailscale
-                tamasfe.even-better-toml
-                tecosaur.latex-utilities
-                timonwong.shellcheck
-                tyriar.sort-lines
-                usernamehw.errorlens
-                vincaslt.highlight-matching-tag
-                vscjava.vscode-gradle
-                wmaurer.change-case
-                xdebug.php-debug
-                yy0931.vscode-sqlite3-editor
-                yzane.markdown-pdf
-                zainchen.json
-                zhwu95.riscv
-              ])
+            );
 
-              ++ (with pkgs.vscode-extensions.bierner; [
-                color-info
-                docs-view
-                emojisense
-                github-markdown-preview
-                markdown-checkbox
-                markdown-emoji
-                markdown-footnotes
-                markdown-mermaid
-                markdown-preview-github-styles
-              ])
+            enableUpdateCheck = true;
+            enableExtensionUpdateCheck = true;
 
-              ++ (with pkgs.vscode-extensions.catppuccin; [
-                catppuccin-vsc
-                catppuccin-vsc-icons
-              ])
+            enableMcpIntegration = config.home-manager.users.normal.programs.mcp.enable;
 
-              ++ (with pkgs.vscode-extensions.dart-code; [
-                dart-code
-                flutter
-              ])
+            mutableUserSettings = true;
+            userSettings = {
+              "dart.flutterGenerateLocalizationsOnSave" = "all";
+              "dart.flutterHotReloadOnSave" = "all";
+              "dart.hotReloadOnSave" = "all";
+              "dart.openDevTools" = "always";
+              "dart.previewFlutterUiGuides" = true;
+              "dart.previewHotReloadOnSaveWatcher" = true;
 
-              ++ (with pkgs.vscode-extensions.formulahendry; [
-                auto-close-tag
-                auto-rename-tag
-              ])
+              "database-client.telemetry.usesOnlineServices" = false;
 
-              ++ (with pkgs.vscode-extensions.github; [
-                vscode-github-actions
-                vscode-pull-request-github
-              ])
+              "debug.console.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
 
-              ++ (with pkgs.vscode-extensions.graphql; [
-                vscode-graphql
-                vscode-graphql-syntax
-              ])
+              "debugpy.showPythonInlineValues" = true;
 
-              ++ (with pkgs.vscode-extensions.ms-python; [
-                black-formatter
-                debugpy
-                isort
-                pylint
-                python
-                vscode-pylance
-                vscode-python-envs
-              ])
+              "diffEditor.wordWrap" = "on";
 
-              ++ (with pkgs.vscode-extensions.ms-vscode; [
-                cmake-tools
-                hexeditor
-                live-server
-                makefile-tools
-                powershell
-                test-adapter-converter
-              ])
+              "direnv.restart.automatic" = true;
 
-              ++ (with pkgs.vscode-extensions.ms-vscode-remote; [
-                remote-ssh
-                remote-ssh-edit
-              ])
+              "docker.lsp.telemetry" = "off";
 
-              ++ (with pkgs.vscode-extensions.redhat; [
-                vscode-xml
-                vscode-yaml
-              ])
+              "chat.editor.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+              "chat.editor.wordWrap" = "on";
+              "chat.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
+              "chat.viewProgressBadge.enabled" = true;
 
-              ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
-                {
-                  name = "arb-editor";
-                  publisher = "Google";
-                  version = "0.3.0";
-                  sha256 = "sha256-kIUIwA7YsKu9RD6lAVV2rs+HSnuLhjxcUCjQ8SPJSnc=";
-                }
+              "editor.codeLensFontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+              "editor.cursorBlinking" = "phase";
+              "editor.cursorSmoothCaretAnimation" = "on";
+              "editor.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+              "editor.formatOnSave" = true;
+              "editor.inertialScroll" = true;
+              "editor.inlayHints.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+              "editor.inlineSuggest.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+              "editor.linkedEditing" = true;
+              "editor.renderWhitespace" = "all";
+              "editor.smoothScrolling" = true;
+              "editor.wordWrap" = "on";
+              "editor.wordWrapIndicator" = true;
 
-                {
-                  name = "github-local-actions";
-                  publisher = "SanjulaGanepola";
-                  version = "1.2.5";
-                  sha256 = "sha256-gc3iOB/ibu4YBRdeyE6nmG72RbAsV0WIhiD8x2HNCfY=";
-                }
+              "errorLens.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
+              "errorLens.gutterIconSet" = "defaultOutline";
 
-                {
-                  name = "pubspec-assist";
-                  publisher = "jeroen-meijer";
-                  version = "2.4.1";
-                  sha256 = "sha256-2M7pk2GfwwCcUyvhM20zsscSKphTY7TsPLWX5gRIgGM=";
-                }
+              "git.allowForcePush" = true;
+              "git.alwaysShowStagedChangesResourceGroup" = true;
+              "git.alwaysSignOff" = true;
+              "git.autofetch" = "all";
+              "git.autoStash" = true;
+              "git.blame.editorDecoration.enabled" = true;
+              "git.detectWorktrees" = true;
+              "git.diagnosticsCommitHook.enabled" = true;
+              "git.enableCommitSigning" = true;
+              "git.fetchOnPull" = true;
+              "git.inputValidation" = true;
+              "git.openRepositoryInParentFolders" = "always";
+              "git.pruneOnFetch" = true;
+              "git.pullBeforeCheckout" = true;
+              "git.rememberPostCommitCommand" = true;
+              "git.replaceTagsWhenPull" = true;
+              "git.showPushSuccessNotification" = true;
+              "git.supportCancellation" = true;
+              "git.terminalGitEditor" = true;
+              "git.timeline.showUncommitted" = true;
 
-                {
-                  name = "unique-lines";
-                  publisher = "bibhasdn";
-                  version = "1.0.0";
-                  sha256 = "sha256-W0ZpZ6+vjkfNfOtekx5NWOFTyxfWAiB0XYcIwHabFPQ=";
-                }
+              "github.gitProtocol" = "ssh";
 
-                {
-                  name = "vscode-serial-monitor";
-                  publisher = "ms-vscode";
-                  version = "0.13.251128001";
-                  sha256 = "sha256-eTQcLyF6DMvzDByKLw2KR8PrjVwejsOU60Hew7IOmY8=";
-                }
+              "githubIssues.alwaysPromptForNewIssueRepo" = true;
 
-                {
-                  name = "vscode-sort-json";
-                  publisher = "richie5um2";
-                  version = "1.20.0";
-                  sha256 = "sha256-Jobx5Pf4SYQVR2I4207RSSP9I85qtVY6/2Nvs/Vvi/0=";
-                }
-              ]
-              ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
-                with pkgs.vscode-extensions;
-                [
-                  ms-vscode.cpptools
-                ]
-              );
+              "gradle.showStoppedDaemons" = true;
 
-              enableUpdateCheck = true;
-              enableExtensionUpdateCheck = true;
+              "isort.check" = true;
 
-              enableMcpIntegration = config.home-manager.users.normal.programs.mcp.enable;
+              "latex-workshop.showContextMenu" = true;
 
-              mutableUserSettings = true;
-              userSettings = {
-                "dart.flutterGenerateLocalizationsOnSave" = "all";
-                "dart.flutterHotReloadOnSave" = "all";
-                "dart.hotReloadOnSave" = "all";
-                "dart.openDevTools" = "always";
-                "dart.previewFlutterUiGuides" = true;
-                "dart.previewHotReloadOnSaveWatcher" = true;
+              "makefile.alwaysPostConfigure" = true;
+              "makefile.alwaysPreConfigure" = true;
 
-                "database-client.telemetry.usesOnlineServices" = false;
+              "markdown-checkboxes.label" = true;
 
-                "debug.console.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+              "markdown.preview.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
 
-                "debugpy.showPythonInlineValues" = true;
+              "nix.enableLanguageServer" = true;
+              "nix.formatterPath" = "nixfmt";
+              "nix.serverPath" = "nixd";
 
-                "diffEditor.wordWrap" = "on";
+              "notebook.formatOnSave.enabled" = true;
+              "notebook.markup.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
+              "notebook.output.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+              "notebook.output.wordWrap" = true;
 
-                "direnv.restart.automatic" = true;
+              "partialDiff.enableTelemetry" = false;
 
-                "docker.lsp.telemetry" = "off";
+              "platformio-ide.activateProjectOnTextEditorChange" = true;
+              "platformio-ide.autoPreloadEnvTasks" = true;
 
-                "chat.editor.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
-                "chat.editor.wordWrap" = "on";
-                "chat.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
-                "chat.viewProgressBadge.enabled" = true;
+              "python.analysis.formatOnTypeStyle" = "black";
 
-                "editor.codeLensFontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
-                "editor.cursorBlinking" = "phase";
-                "editor.cursorSmoothCaretAnimation" = "on";
-                "editor.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
-                "editor.formatOnSave" = true;
-                "editor.inertialScroll" = true;
-                "editor.inlayHints.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
-                "editor.inlineSuggest.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
-                "editor.linkedEditing" = true;
-                "editor.renderWhitespace" = "all";
-                "editor.smoothScrolling" = true;
-                "editor.wordWrap" = "on";
-                "editor.wordWrapIndicator" = true;
+              "redhat.telemetry.enabled" = false;
 
-                "errorLens.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
-                "errorLens.gutterIconSet" = "defaultOutline";
+              "rest-client.enableTelemetry" = false;
+              "rest-client.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
 
-                "git.allowForcePush" = true;
-                "git.alwaysShowStagedChangesResourceGroup" = true;
-                "git.alwaysSignOff" = true;
-                "git.autofetch" = "all";
-                "git.autoStash" = true;
-                "git.blame.editorDecoration.enabled" = true;
-                "git.detectWorktrees" = true;
-                "git.diagnosticsCommitHook.enabled" = true;
-                "git.enableCommitSigning" = true;
-                "git.fetchOnPull" = true;
-                "git.inputValidation" = true;
-                "git.openRepositoryInParentFolders" = "always";
-                "git.pruneOnFetch" = true;
-                "git.pullBeforeCheckout" = true;
-                "git.rememberPostCommitCommand" = true;
-                "git.replaceTagsWhenPull" = true;
-                "git.showPushSuccessNotification" = true;
-                "git.supportCancellation" = true;
-                "git.terminalGitEditor" = true;
-                "git.timeline.showUncommitted" = true;
+              "scm.graph.badges" = "all";
+              "scm.inputFontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
+              "scm.providerCountBadge" = "visible";
 
-                "github.gitProtocol" = "ssh";
+              "todo-tree.general.showActivityBarBadge" = true;
 
-                "githubIssues.alwaysPromptForNewIssueRepo" = true;
+              "telemetry.feedback.enabled" = false;
 
-                "gradle.showStoppedDaemons" = true;
+              "terminal.external.linuxExec" = config.customOptions.nameOfExecutableOfTerminalEmulator;
+              "terminal.integrated.cursorStyle" = "line";
+              "terminal.integrated.enableImages" = true;
+              "terminal.integrated.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
+              "terminal.integrated.gpuAcceleration" = "on";
+              "terminal.integrated.smoothScrolling" = true;
 
-                "isort.check" = true;
+              "vscode-kubernetes.log-viewer.autorun" = true;
+              "vscode-kubernetes.log-viewer.wrap" = true;
 
-                "latex-workshop.showContextMenu" = true;
+              "window.menuBarVisibility" = "visible";
 
-                "makefile.alwaysPostConfigure" = true;
-                "makefile.alwaysPreConfigure" = true;
-
-                "markdown-checkboxes.label" = true;
-
-                "markdown.preview.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
-
-                "nix.enableLanguageServer" = true;
-                "nix.formatterPath" = "nixfmt";
-                "nix.serverPath" = "nixd";
-
-                "notebook.formatOnSave.enabled" = true;
-                "notebook.markup.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
-                "notebook.output.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
-                "notebook.output.wordWrap" = true;
-
-                "partialDiff.enableTelemetry" = false;
-
-                "platformio-ide.activateProjectOnTextEditorChange" = true;
-                "platformio-ide.autoPreloadEnvTasks" = true;
-
-                "python.analysis.formatOnTypeStyle" = "black";
-
-                "redhat.telemetry.enabled" = false;
-
-                "rest-client.enableTelemetry" = false;
-                "rest-client.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
-
-                "scm.graph.badges" = "all";
-                "scm.inputFontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
-                "scm.providerCountBadge" = "visible";
-
-                "todo-tree.general.showActivityBarBadge" = true;
-
-                "telemetry.feedback.enabled" = false;
-
-                "terminal.external.linuxExec" = config.customOptions.nameOfExecutableOfTerminalEmulator;
-                "terminal.integrated.cursorStyle" = "line";
-                "terminal.integrated.enableImages" = true;
-                "terminal.integrated.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
-                "terminal.integrated.gpuAcceleration" = "on";
-                "terminal.integrated.smoothScrolling" = true;
-
-                "vscode-kubernetes.log-viewer.autorun" = true;
-                "vscode-kubernetes.log-viewer.wrap" = true;
-
-                "window.menuBarVisibility" = "visible";
-
-                "workbench.activityBar.experimental.fontFamily" =
-                  config.customOptions.namesOfPreferredFonts.sansSerif;
-                "workbench.bottomPane.experimental.fontFamily" =
-                  config.customOptions.namesOfPreferredFonts.sansSerif;
-                "workbench.colorTheme" = "Catppuccin Mocha";
-                "workbench.editor.wrapTabs" = true;
-                "workbench.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
-                "workbench.experimental.modernUI" = true;
-                "workbench.iconTheme" = "catppuccin-mocha";
-                "workbench.preferredDarkColorTheme" = "Catppuccin Mocha";
-                "workbench.reduceMotion" = "off";
-                "workbench.sideBar.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
-                "workbench.startupEditor" = "none";
-                "workbench.statusBar.experimental.fontFamily" =
-                  config.customOptions.namesOfPreferredFonts.sansSerif;
-                "workbench.tabs.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
-              };
+              "workbench.activityBar.experimental.fontFamily" =
+                config.customOptions.namesOfPreferredFonts.sansSerif;
+              "workbench.bottomPane.experimental.fontFamily" =
+                config.customOptions.namesOfPreferredFonts.sansSerif;
+              "workbench.colorTheme" = "Catppuccin Mocha";
+              "workbench.editor.wrapTabs" = true;
+              "workbench.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
+              "workbench.experimental.modernUI" = true;
+              "workbench.iconTheme" = "catppuccin-mocha";
+              "workbench.preferredDarkColorTheme" = "Catppuccin Mocha";
+              "workbench.reduceMotion" = "off";
+              "workbench.sideBar.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
+              "workbench.startupEditor" = "none";
+              "workbench.statusBar.experimental.fontFamily" =
+                config.customOptions.namesOfPreferredFonts.sansSerif;
+              "workbench.tabs.experimental.fontFamily" = config.customOptions.namesOfPreferredFonts.sansSerif;
             };
           };
         };
@@ -379,20 +376,18 @@
       }
     ];
 
-    environment = {
-      systemPackages = with pkgs; [
-        editorconfig-checker
-        mermaid-cli
-        nixd
-        nixfmt
-        prettier
-        ripgrep
-        shellcheck
-        shfmt
-        sql-formatter
-        stylelint
-      ];
-    };
+    environment.systemPackages = with pkgs; [
+      editorconfig-checker
+      mermaid-cli
+      nixd
+      nixfmt
+      prettier
+      ripgrep
+      shellcheck
+      shfmt
+      sql-formatter
+      stylelint
+    ];
 
     xdg.mime.defaultApplications = {
       "application/gml+xml" = "codium.desktop";

@@ -19,20 +19,14 @@
 
       powerOnBoot = true;
 
-      input = {
-        General = {
-          IdleTimeout = 0; # 0 = Disabled
-          LEAutoSecurity = true;
-          ClassicBondedOnly = true;
-          UserspaceHID = true;
-        };
+      input.General = {
+        IdleTimeout = 0; # 0 = Disabled
+        LEAutoSecurity = true;
+        ClassicBondedOnly = true;
+        UserspaceHID = true;
       };
 
-      network = {
-        General = {
-          DisableSecurity = false;
-        };
-      };
+      network.General.DisableSecurity = false;
 
       settings = {
         General = {
@@ -68,26 +62,18 @@
           ReconnectIntervals = "1, 2, 4, 8, 16, 32, 64";
         };
 
-        GATT = {
-          Cache = "always";
-        };
+        GATT.Cache = "always";
 
-        CSIS = {
-          Encryption = true;
-        };
+        CSIS.Encryption = true;
 
         AVRCP = {
           VolumeCategory = true;
           VolumeWithoutTarget = false;
         };
 
-        AVDTP = {
-          SessionMode = "ertm";
-        };
+        AVDTP.SessionMode = "ertm";
 
-        AdvMon = {
-          RSSISamplingPeriod = "0x00";
-        };
+        AdvMon.RSSISamplingPeriod = "0x00";
       };
     };
 

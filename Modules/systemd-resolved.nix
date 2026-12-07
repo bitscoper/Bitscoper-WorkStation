@@ -9,17 +9,11 @@
   config = {
     networking = {
       nameservers = pkgs.lib.mkForce [
-        # https://developers.cloudflare.com/1.1.1.1/setup/#1111-for-families
-        "1.1.1.3#family.cloudflare-dns.com"
-        "2606:4700:4700::1113#family.cloudflare-dns.com"
-        "1.0.0.3#family.cloudflare-dns.com"
-        "2606:4700:4700::1003#family.cloudflare-dns.com"
-
-        # https://cleanbrowsing.org/setup
-        "185.228.168.168#family-filter-dns.cleanbrowsing.org"
-        "2a0d:2a00:1::#family-filter-dns.cleanbrowsing.org"
-        "185.228.169.168#family-filter-dns.cleanbrowsing.org"
-        "2a0d:2a00:2::#family-filter-dns.cleanbrowsing.org"
+        # https://adguard-dns.io/en/public-dns.html
+        "94.140.14.15#family.adguard-dns.com"
+        "2a10:50c0::bad1:ff#family.adguard-dns.com"
+        "94.140.15.16#family.adguard-dns.com"
+        "2a10:50c0::bad2:ff#family.adguard-dns.com"
       ];
 
       networkmanager.dns = "systemd-resolved";
@@ -77,7 +71,7 @@
         MulticastDNS = false;
 
         DNS = pkgs.lib.mkForce config.networking.nameservers;
-        FallbackDNS = pkgs.lib.mkForce config.networking.nameservers;
+        FallbackDNS = pkgs.lib.mkForce [ ];
 
         Domains = [
           "~."
@@ -98,8 +92,43 @@
       fi
     '';
 
+    programs.firefox.policies = {
+      DNSOverHTTPS = {
+        Enabled = false;
+        Locked = true;
+      };
+
+      Preferences = {
+        "network.dns.disablePrefetch" = {
+          Value = true;
+          Status = "locked";
+        };
+
+        "network.dns.disablePrefetchFromHTTPS" = {
+          Value = true;
+          Status = "locked";
+        };
+      };
+
+      Proxy = {
+        Mode = "none";
+        Locked = true;
+      };
+    };
+
+    home-manager.sharedModules = [
+      {
+        _class = "homeManager";
+
+        programs.chromium.commandLineArgs = [
+          "--disable-async-dns"
+          "--disable-features=DnsOverHttps"
+        ];
+      }
+    ];
+
     environment.systemPackages = with pkgs; [
-      dig
+      knot-dns # kdig
     ];
   };
 }

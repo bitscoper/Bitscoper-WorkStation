@@ -25,9 +25,7 @@
         autoNumlock = false;
         autoLogin.relogin = false;
 
-        settings = {
-          Wayland.SessionDir = "/etc/xdg/wayland-sessions/";
-        };
+        settings.Wayland.SessionDir = "/etc/xdg/wayland-sessions/";
       };
 
       defaultSession = "hyprland-uwsm";

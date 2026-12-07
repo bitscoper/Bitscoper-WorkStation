@@ -23,10 +23,18 @@
     };
 
     systemd.services.ollama.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
+    systemd.services.ollama-model-loader.wantedBy = pkgs.lib.mkForce [ ]; # No Automatic Start
 
-    environment.systemPackages = with pkgs; [
-      llmfit
-      newelle
-    ];
+    environment = {
+      systemPackages = with pkgs; [
+        llmfit
+        newelle
+      ];
+
+      shellAliases = {
+        start_ollama = "sudo systemctl start ollama.service ollama-model-loader.service";
+        stop_ollama = "sudo systemctl stop ollama.service ollama-model-loader.service";
+      };
+    };
   };
 }
