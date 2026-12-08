@@ -1,6 +1,7 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   pkgs,
   ...
 }:
@@ -38,11 +39,14 @@
       "L+ /lib/modules/ - - - - /run/current-system/kernel-modules/lib/modules/"
     ];
 
-    environment.systemPackages = with pkgs; [
-      kernel-hardening-checker
-      kernelshark
-      kexec-tools
-      kmod
-    ];
+    environment.systemPackages =
+      with pkgs;
+      [
+        kernel-hardening-checker
+        kernelshark
+        kexec-tools
+        kmod
+      ]
+      ++ config.boot.extraModulePackages;
   };
 }

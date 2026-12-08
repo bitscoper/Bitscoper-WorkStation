@@ -3,14 +3,15 @@
 # Under Development
 
 {
-  lib,
+  config,
+  pkgs,
   ...
 }:
 {
   options = {
     customOptions.passwords = {
-      password_1 = lib.mkOption {
-        type = lib.types.str;
+      password_1 = pkgs.lib.mkOption {
+        type = pkgs.lib.types.str;
         internal = false;
         visible = true;
         readOnly = false;
@@ -19,8 +20,8 @@
         example = "";
       };
 
-      password_2 = lib.mkOption {
-        type = lib.types.str;
+      password_2 = pkgs.lib.mkOption {
+        type = pkgs.lib.types.str;
         internal = false;
         visible = true;
         readOnly = false;
@@ -32,23 +33,30 @@
   };
 
   config = {
-    customOptions = {
-      lutris.hardwareSpecificPaths = {
-        directoryOfLutrisPrefixes = "/home/normal/Games/Lutris_Prefixes";
-        directoryOfInstalledGameFiles = "/run/media/normal/Common/Installed_Game_Files/Common";
+    networking = {
+      domain = "local";
+      hostName = "bitscoper-workstation";
+    };
+
+    users.users = {
+      root.openssh.authorizedKeys.keys = pkgs.lib.mkForce [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPyCljgFK8Gt5g6yUM/qhSzTn4l5OSC4yy6caTv9Qriq openpgp:0x60AD3C2E"
+      ];
+
+      normal = {
+        description = "Abdullah As-Sadeed";
+
+        openssh.authorizedKeys.keys = pkgs.lib.mkForce config.users.users.root.openssh.authorizedKeys.keys;
       };
+    };
+
+    customOptions = {
+      lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes = "/home/normal/Games/Lutris_Prefixes";
 
       passwords = {
         password_1 = "*****************";
         password_2 = "*****************";
       };
-    };
-
-    environment.sessionVariables = {
-      STEAM_COMPAT_MOUNTS = "/tmp:/run/current-system/sw/share/nix-ld/lib/";
-
-      MESA_SHADER_CACHE_DIR = "/tmp/";
-      __GL_SHADER_DISK_CACHE_PATH = "/tmp/";
     };
   };
 }

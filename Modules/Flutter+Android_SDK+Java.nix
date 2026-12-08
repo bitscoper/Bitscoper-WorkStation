@@ -77,7 +77,6 @@ in
         with pkgs;
         [
           aapt
-          android-tools
           clang_22
           clang-analyzer
           clang-tools

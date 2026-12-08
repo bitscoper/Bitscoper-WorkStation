@@ -13,6 +13,8 @@
 
     powerManagement.scsiLinkPolicy = "max_performance";
 
+    hardware.block.scheduler."sd[a-z]" = "none";
+
     environment.systemPackages = with pkgs; [
       hdparm
       lsscsi

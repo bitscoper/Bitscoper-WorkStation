@@ -49,7 +49,6 @@
               esbenp.prettier-vscode
               fabiospampinato.vscode-open-in-github
               foxundermoon.shell-format
-              gitlab.gitlab-workflow
               grapecity.gc-excelviewer
               gruntfuggly.todo-tree
               hars.cppsnippets
@@ -376,11 +375,16 @@
       }
     ];
 
+    services.udev.packages = with pkgs; [
+      platformio-core
+    ];
+
     environment.systemPackages = with pkgs; [
       editorconfig-checker
       mermaid-cli
       nixd
       nixfmt
+      platformio
       prettier
       ripgrep
       shellcheck
@@ -400,5 +404,12 @@
 
       "text/*" = "codium.desktop";
     };
+
+    users.users.normal.extraGroups = [
+      "dialout"
+      "plugdev"
+      "tty"
+      "uucp"
+    ];
   };
 }

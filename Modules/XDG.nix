@@ -63,6 +63,7 @@
     ];
 
     environment.systemPackages = with pkgs; [
+      door-knocker
       xdg-user-dirs
       xdg-user-dirs-gtk
       xdg-utils

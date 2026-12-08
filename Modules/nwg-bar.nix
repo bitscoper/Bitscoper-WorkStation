@@ -94,6 +94,7 @@
     ];
 
     environment.systemPackages = with pkgs; [
+      hyprshutdown
       nwg-bar
     ];
 

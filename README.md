@@ -10,13 +10,12 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (126)
+### Modules (129)
 
 - Advanced Configuration and Power Interface
 - AppImage
 - Avahi
 - bat
-- Block I/O Scheduler
 - BlueZ
 - Boot Graphics Resource Table
 - brightnessctl
@@ -44,6 +43,7 @@ My NixOS Configuration
 - Flutter, Android SDK, Java
 - Fonts
 - fprintd
+- FUSE
 - fwupd
 - Git
 - GitHub
@@ -79,9 +79,9 @@ My NixOS Configuration
 - Nautilus, xdg-desktop-portal-gtk, GNOME Virtual File System
 - NetworkManager, wpa_supplicant
 - nftables
-- Nix, NixOS
 - nix-index
 - nix-ld
+- Nix, NixOS
 - Nocturne
 - Non-Volatile Memory Express
 - nwg-bar
@@ -119,6 +119,7 @@ My NixOS Configuration
 - systemd-logind
 - systemd-revolved, Audit
 - Tailscale
+- TLS Certificate Files
 - Tor
 - udev
 - udiskie
@@ -127,27 +128,29 @@ My NixOS Configuration
 - Universal Serial Bus
 - Universal Wayland Session Manager
 - UPower
+- Users
 - Ventoy
 - Virtual Console
 - vivid
 - VSCodium
 - Waybar
 - Waydroid
+- Wayland
 - Wayscriber
 - WayVNC
 - Wireshark
 - XDG
 - yt-dlp
 
-### Hardware Specific Modules (3)
+### Hardware Specific Modules (4)
 
 - ASUS VivoBook X415EA
 - Fantech EOS Lite GP15L Multi-Platform Gamepad
 - SDDPNQD-512G-1102
+- WDS1TB2G0A-00
 
-### Other Modules (2)
+### Other Module (1)
 
-- TLS Certificate Files
 - User Preferences
 
 ## Run

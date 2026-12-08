@@ -26,11 +26,9 @@ in
     ./Modules/AppImage.nix
     ./Modules/Avahi.nix
     ./Modules/bat.nix
-    ./Modules/Block_IO_Scheduler.nix
     ./Modules/BlueZ.nix
     ./Modules/Boot_Graphics_Resource_Table.nix
     ./Modules/brightnessctl.nix
-    ./Modules/Btrfs.nix
     ./Modules/Catppuccin.nix
     ./Modules/chrony.nix
     ./Modules/Cine.nix
@@ -50,10 +48,12 @@ in
     ./Modules/Fcitx_5+OpenBangla_Keyboard.nix
     ./Modules/fdroidcl.nix
     ./Modules/FFmpeg.nix
+    ./Modules/File_Systems.nix
     ./Modules/Firefox.nix
     ./Modules/Flutter+Android_SDK+Java.nix
     ./Modules/Fonts.nix
     ./Modules/fprintd.nix
+    ./Modules/FUSE.nix
     ./Modules/fwupd.nix
     ./Modules/Git.nix
     ./Modules/GitHub.nix
@@ -129,6 +129,7 @@ in
     ./Modules/systemd-resolved.nix
     ./Modules/systemd.nix
     ./Modules/Tailscale.nix
+    ./Modules/TLS_Certificate_Files.nix
     ./Modules/Tor.nix
     ./Modules/udev.nix
     ./Modules/udiskie.nix
@@ -137,23 +138,24 @@ in
     ./Modules/Universal_Serial_Bus.nix
     ./Modules/Universal_Wayland_Session_Manager.nix
     ./Modules/UPower.nix
+    ./Modules/Users.nix
     ./Modules/Ventoy.nix
     ./Modules/Virtual_Console.nix
     ./Modules/vivid.nix
     ./Modules/VSCodium.nix
     ./Modules/Waybar.nix
     ./Modules/Waydroid.nix
+    ./Modules/Wayland.nix
     ./Modules/Wayscriber.nix
     ./Modules/WayVNC.nix
     ./Modules/Wireshark.nix
     ./Modules/XDG.nix
     ./Modules/yt-dlp.nix
 
-    ./TLS_Certificate_Files.nix
-
     ./Hardware_Specific_Modules/ASUS_VivoBook_X415EA.nix
     ./Hardware_Specific_Modules/Fantech_EOS_Lite_GP15L_Multi-Platform_Gamepad.nix
     ./Hardware_Specific_Modules/SDDPNQD-512G-1102.nix
+    ./Hardware_Specific_Modules/WDS1TB2G0A-00.nix
 
     ./User_Preferences.nix
   ];
@@ -167,16 +169,7 @@ in
     })
   ];
 
-  appstream.enable = true;
-
   boot = {
-    extraModulePackages = with config.boot.kernelPackages; [
-      # openafs # FIXME: Build Failure
-      # zfs_unstable # BUG: Marked as Broken
-      apfs
-      bcachefs
-    ];
-
     hardwareScan = true;
 
     kernelParams = [
@@ -191,8 +184,6 @@ in
 
       network.enable = false;
     };
-
-    tmp.cleanOnBoot = true;
   };
 
   powerManagement.enable = true;
@@ -205,6 +196,14 @@ in
     graphics = {
       enable = true;
       enable32Bit = true;
+    };
+
+    block = {
+      defaultScheduler = "none";
+      defaultSchedulerRotational = "bfq";
+      defaultSchedulerExclude = "loop[0-9]*";
+
+      scheduler."mmcblk[0-9]*" = "bfq";
     };
   };
 
@@ -267,8 +266,6 @@ in
   networking = {
     enableIPv6 = true;
 
-    domain = "local";
-    hostName = "bitscoper-workstation";
     fqdn = "${config.networking.hostName}.${config.networking.domain}";
   };
 
@@ -294,7 +291,6 @@ in
       [
         # darling-dmg # BUG: Marked as Broken
         # python314Packages.pymobiledevice3 # BUG: Marked as Broken
-        # reiser4progs # BUG: Marked as Broken
         acl
         addlicense
         aegisub
@@ -303,15 +299,8 @@ in
         android-backup-extractor
         angryipscanner
         ansilove
-        apfs-fuse
-        apfsprogs
         apkeep
         apkleaks
-        archivemount
-        arduino-cli
-        arduino-core
-        arduino-ide
-        arduino-ota
         arj
         ascii-draw
         asciinema
@@ -323,12 +312,9 @@ in
         avrdude
         backgroundremover
         bada-bib
-        bcachefs-tools
         binary
-        bindfs
         blanket
         bleachbit
-        btfs
         bzip3
         calligraphy
         cartero
@@ -337,7 +323,6 @@ in
         censor
         certbot-full
         certdump
-        chunkfs
         clapgrep
         clinfo
         cloc
@@ -351,15 +336,12 @@ in
         coreutils-full
         coulomb
         cpio
-        cramfsprogs
         crlfuzz
         crow-translate
-        cryptsetup
         cve-bin-tool
         cyclonedx-cli
         daemon
         darktable
-        davfs2
         dbeaver-bin # To Use the GTK Theme: Window > Preferences > "User Interface" > Appearance > Uncheck "Enable theming"
         ddrescue
         ddrescueview
@@ -367,31 +349,21 @@ in
         delineate
         desktop-file-utils
         dippi
-        dislocker
-        disorderfs
         dmg2img
         dmidecode
         dnsrecon
-        door-knocker
-        dosfstools
         dot2tex
         dvb-apps
-        e2fsprogs
-        e2tools
         efibootmgr
         efivar
         egypt
         elf-dissector
         eloquent
         emblem
-        envfs
-        erofs-utils
         esptool
         etherape
-        exfatprogs
         exiftool
         extract-dtb
-        f2fs-tools
         fastlane
         fdk_aac
         fdt-viewer
@@ -404,8 +376,6 @@ in
         flawz
         freerouting
         fritzing
-        fuse-overlayfs
-        fuse3
         gawd
         gawk
         gcc
@@ -425,11 +395,9 @@ in
         gnumake
         gnused
         gnutar
-        go-mtpfs
         go2tv
         goldendict-ng
         google-lighthouse
-        gphoto2fs
         gpu-viewer
         graphviz
         grpc_cli
@@ -440,30 +408,22 @@ in
         halftone
         hashes
         heaptrack
-        hfsprogs
-        hfsutils
         hieroglyphic
         horizon-eda
         hstsparser
-        httpdirfs
         hw-probe
         hyprmag
-        hyprshutdown
-        hyprtoolkit
-        ifuse
         imagemagickBig
         inetutils
         inkscape-with-extensions
         inotify-tools
         interception-tools
         iplookup-gtk
-        jfsutils
         jmol
         jq
         jxrlib
         karlender
         kdiff3
-        kotlin
         krapslog
         krename
         krita
@@ -500,7 +460,6 @@ in
         lzham
         macchanger
         mailcap
-        mergerfs
         mesa-demos
         metadata-cleaner
         metronome
@@ -509,18 +468,13 @@ in
         monkeys-audio
         morphosis
         mousam
-        mp3fs
         mtools
         mtr-gui # mtr --gtk
         nethogs
         newsflash
-        nilfs-utils
         normcap
-        ntfs3g
-        ntfsprogs-plus
         nurl
         oha
-        openafs
         openai-whisper
         openapv
         opencore-amr
@@ -539,7 +493,6 @@ in
         pev
         picard
         picard-tools
-        platformio
         play
         poop # POOP = Performance Optimizer Observation Platform
         powershell
@@ -578,7 +531,6 @@ in
         spytrap-adb
         sqlite-analyzer
         sqlite-interactive
-        squashfuse
         srain
         sslscan
         stellarium
@@ -603,7 +555,6 @@ in
         trufflehog
         tsukae
         turnon
-        udftools
         unarc
         undollar
         unhide-gui
@@ -621,31 +572,22 @@ in
         wafw00f
         wayback_machine_downloader
         wayback-machine-archiver
-        waycheck
-        wayland-utils
         webfont-bundler
-        webp-pixbuf-loader
         websocat
-        wev
         whatfiles
         which
         whois
         wildcard
-        windowtolayer
         woeusb-ng
         wvkbd # wvkbd-mobintl
         xar
         xeol
-        xfs-undelete
-        xfsdump
-        xfsprogs
-        xfstests
         xoscope
         xvidcore
         xz
+        yaffshiv
         yuview
         zenmap
-        zfs
         zip
 
         (cutter.withPlugins (plugins: [
@@ -754,7 +696,6 @@ in
         config.hardware.firmware
       ]
 
-      ++ config.boot.extraModulePackages
       ++ config.hardware.graphics.extraPackages
       ++ config.hardware.graphics.extraPackages32
 
@@ -767,96 +708,15 @@ in
         ]
       );
 
-    pathsToLink = [
-      "/share/applications"
-    ];
-
-    sessionVariables = {
-      EGL_PLATFORM = "wayland";
-      GDK_BACKEND = "wayland";
-      SDL_VIDEODRIVER = "wayland";
-      ANKI_WAYLAND = 1;
-      _JAVA_AWT_WM_NONREPARENTING = "1";
-    };
-
     enableDebugInfo = false;
   };
 
-  users = {
-    enforceIdUniqueness = true;
-    mutableUsers = true;
-    manageLingering = true;
-
-    motd = "Welcome to ${config.networking.fqdn}";
-
-    users = {
-      root = {
-        enable = true;
-
-        isSystemUser = true;
-        isNormalUser = false;
-
-        createHome = true;
-        homeMode = "700";
-
-        linger = true;
-      };
-
-      normal = {
-        enable = true;
-
-        isSystemUser = false;
-        isNormalUser = true;
-
-        createHome = true;
-        homeMode = "700";
-
-        uid = 1000;
-        name = "normal";
-        description = "Abdullah As-Sadeed"; # Full Name
-
-        extraGroups = [
-          "adm"
-          "cdrom"
-          "dialout"
-          "disk"
-          "input"
-          "lp"
-          "plugdev"
-          "render"
-          "tty"
-          "users"
-          "uucp"
-          "video"
-          "wheel"
-        ];
-
-        linger = true;
-
-        useDefaultShell = true;
-      };
-    };
-  };
-
-  home-manager = {
-    sharedModules = [
-      {
-        _class = "homeManager";
-
-        services.poweralertd.enable = true;
-
-        catppuccin.hyprtoolkit = {
-          enable = config.catppuccin.enable;
-
-          flavor = config.catppuccin.flavor;
-          accent = config.catppuccin.accent;
-        };
-      }
-    ];
-
-    users = {
-      # root = { };
-      normal = { };
-    };
-  };
+  users.users.normal.extraGroups = [
+    "adm"
+    "cdrom"
+    "disk"
+    "input"
+    "render"
+    "video"
+  ];
 }

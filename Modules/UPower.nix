@@ -21,5 +21,13 @@
 
       ignoreLid = true;
     };
+
+    home-manager.sharedModules = [
+      {
+        _class = "homeManager";
+
+        services.poweralertd.enable = true;
+      }
+    ];
   };
 }

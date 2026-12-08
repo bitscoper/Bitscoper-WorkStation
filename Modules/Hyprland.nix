@@ -641,11 +641,20 @@
           }; # xdg-desktop-portal-hyprland
         };
 
-        catppuccin.hyprland = {
-          enable = config.programs.hyprland.enable;
+        catppuccin = {
+          hyprland = {
+            enable = config.programs.hyprland.enable;
 
-          flavor = config.catppuccin.flavor;
-          accent = config.catppuccin.accent;
+            flavor = config.catppuccin.flavor;
+            accent = config.catppuccin.accent;
+          };
+
+          hyprtoolkit = {
+            enable = config.catppuccin.enable;
+
+            flavor = config.catppuccin.flavor;
+            accent = config.catppuccin.accent;
+          };
         };
       }
     ];

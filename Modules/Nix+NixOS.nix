@@ -63,6 +63,8 @@ in
       allowUnfree = true;
     };
 
+    appstream.enable = true;
+
     programs.nh = {
       enable = true;
       package = pkgs.nh;
@@ -100,6 +102,10 @@ in
         nixoscope
         nixpkgs-reviewFull
         vulnix
+      ];
+
+      pathsToLink = [
+        "/share/applications"
       ];
 
       shellAliases = {

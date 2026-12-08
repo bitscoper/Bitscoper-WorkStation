@@ -2,7 +2,6 @@
 
 {
   config,
-  pkgs,
   ...
 }:
 {
@@ -13,12 +12,7 @@
       "udev.log_priority=err"
     ];
 
-    services.udev = {
-      enable = true;
-      packages = with pkgs; [
-        libmtp.out
-      ];
-    };
+    services.udev.enable = true;
 
     environment.systemPackages = config.services.udev.packages;
   };
