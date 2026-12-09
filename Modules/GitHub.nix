@@ -9,6 +9,7 @@
     environment.systemPackages = with pkgs; [
       act
       actionlint
+      cloneit
       codeowners
       gh
       gh-contribs

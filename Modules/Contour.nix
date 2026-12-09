@@ -48,9 +48,13 @@
       }) # Blends the Hardcoded Border Color of Active Pane with the Background Color (Base of Catppuccin Mocha) to Hide
     ];
 
-    environment.systemPackages = with pkgs; [
-      contour
-    ];
+    environment = {
+      enableAllTerminfo = true;
+
+      systemPackages = with pkgs; [
+        contour
+      ];
+    };
 
     home-manager.sharedModules = [
       {

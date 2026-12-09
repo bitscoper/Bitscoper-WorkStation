@@ -90,6 +90,9 @@ in
     };
 
     environment = {
+      homeBinInPath = true;
+      localBinInPath = true;
+
       systemPackages = with pkgs; [
         fh
         flake-checker
@@ -101,6 +104,8 @@ in
         nix-query-tree-viewer
         nixoscope
         nixpkgs-reviewFull
+        nurl
+        sbomnix
         vulnix
       ];
 

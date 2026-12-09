@@ -10,10 +10,11 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (129)
+### Modules (131)
 
 - Advanced Configuration and Power Interface
 - AppImage
+- Archive Managers
 - Avahi
 - bat
 - BlueZ
@@ -26,6 +27,7 @@ My NixOS Configuration
 - cliphist
 - Cockpit
 - Contour
+- Coreutils
 - CPU-X
 - Cursors
 - Curtail
@@ -33,7 +35,6 @@ My NixOS Configuration
 - dconf
 - direnv
 - Documentation
-- Evince
 - Exhibit
 - Fastfetch
 - Fcitx 5, OpenBangla Keyboard
@@ -52,6 +53,7 @@ My NixOS Configuration
 - GNU GRand Unified Bootloader
 - GnuPG
 - GPSd
+- Graphics
 - GTK
 - Hardinfo2
 - Home Manager
@@ -91,7 +93,7 @@ My NixOS Configuration
 - OpenDM
 - OpenSSH
 - PAM Mount
-- PeaZip
+- Papers
 - PHP
 - PipeWire
 - Playerctl

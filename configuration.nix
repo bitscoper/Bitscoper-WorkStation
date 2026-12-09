@@ -24,6 +24,7 @@ in
   imports = [
     ./Modules/Advanced_Configuration_and_Power_Interface.nix
     ./Modules/AppImage.nix
+    ./Modules/Archive_Managers.nix
     ./Modules/Avahi.nix
     ./Modules/bat.nix
     ./Modules/BlueZ.nix
@@ -35,6 +36,7 @@ in
     ./Modules/cliphist.nix
     ./Modules/Cockpit.nix
     ./Modules/Contour.nix
+    ./Modules/Coreutils.nix
     ./Modules/CPU-X.nix
     ./Modules/Cursors.nix
     ./Modules/Curtail.nix
@@ -42,7 +44,6 @@ in
     ./Modules/dconf.nix
     ./Modules/direnv.nix
     ./Modules/Documentation.nix
-    ./Modules/Evince.nix
     ./Modules/Exhibit.nix
     ./Modules/Fastfetch.nix
     ./Modules/Fcitx_5+OpenBangla_Keyboard.nix
@@ -62,6 +63,7 @@ in
     ./Modules/GNU_GRand_Unified_Bootloader.nix
     ./Modules/GnuPG.nix
     ./Modules/GPSd.nix
+    ./Modules/Graphics.nix
     ./Modules/GTK.nix
     ./Modules/Hardinfo2.nix
     ./Modules/Home_Manager.nix
@@ -101,7 +103,7 @@ in
     ./Modules/OpenDM.nix
     ./Modules/OpenSSH.nix
     ./Modules/PAM_Mount.nix
-    ./Modules/PeaZip.nix
+    ./Modules/Papers.nix
     ./Modules/PHP.nix
     ./Modules/PipeWire.nix
     ./Modules/Playerctl.nix
@@ -160,15 +162,6 @@ in
     ./User_Preferences.nix
   ];
 
-  nixpkgs.overlays = [
-    (final: previous: {
-      coreutils-full = previous.coreutils-full.override {
-        aclSupport = true;
-        withOpenssl = true;
-      };
-    })
-  ];
-
   boot = {
     hardwareScan = true;
 
@@ -192,11 +185,6 @@ in
     enableAllFirmware = config.nixpkgs.config.allowUnfree;
     enableRedistributableFirmware = true;
     firmwareCompression = "zstd";
-
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
 
     block = {
       defaultScheduler = "none";
@@ -281,11 +269,6 @@ in
   };
 
   environment = {
-    enableAllTerminfo = true;
-
-    homeBinInPath = true;
-    localBinInPath = true;
-
     systemPackages =
       with pkgs;
       [
@@ -296,12 +279,10 @@ in
         aegisub
         aide
         aircrack-ng
-        android-backup-extractor
         angryipscanner
         ansilove
         apkeep
         apkleaks
-        arj
         ascii-draw
         asciinema
         asciinema-agg
@@ -315,27 +296,20 @@ in
         binary
         blanket
         bleachbit
-        bzip3
         calligraphy
         cartero
         cavasik
-        celt
         censor
         certbot-full
         certdump
         clapgrep
-        clinfo
         cloc
-        cloneit
         cloudflared
         codevis
         colorgrind
-        compsize
         concessio
         constrict
-        coreutils-full
         coulomb
-        cpio
         crlfuzz
         crow-translate
         cve-bin-tool
@@ -345,11 +319,9 @@ in
         dbeaver-bin # To Use the GTK Theme: Window > Preferences > "User Interface" > Appearance > Uncheck "Enable theming"
         ddrescue
         ddrescueview
-        dduper
         delineate
         desktop-file-utils
         dippi
-        dmg2img
         dmidecode
         dnsrecon
         dot2tex
@@ -363,9 +335,7 @@ in
         esptool
         etherape
         exiftool
-        extract-dtb
         fastlane
-        fdk_aac
         fdt-viewer
         fdupes
         file
@@ -394,17 +364,14 @@ in
         gnugrep
         gnumake
         gnused
-        gnutar
         go2tv
         goldendict-ng
         google-lighthouse
-        gpu-viewer
         graphviz
         grpc_cli
         gtk-frdp
         gtkhash
         gucharmap
-        gzip
         halftone
         hashes
         heaptrack
@@ -421,7 +388,6 @@ in
         iplookup-gtk
         jmol
         jq
-        jxrlib
         karlender
         kdiff3
         krapslog
@@ -432,20 +398,9 @@ in
         labplot
         lenspect
         letterpress
-        lha
-        libaom
-        libde265
-        libfreeaptx
-        libilbc
         libimobiledevice
-        liblc3
         libnotify
-        libogg
-        libopus
         libsixel
-        libultrahdr
-        libva-utils
-        libvpx
         linux-exploit-suggester
         livecaptions
         logtop
@@ -453,19 +408,15 @@ in
         lsb-release
         lsof
         luminance
-        lvm2
         lynis
         lyto
         lyx
-        lzham
         macchanger
         mailcap
-        mesa-demos
         metadata-cleaner
         metronome
         mfcuk
         mfoc
-        monkeys-audio
         morphosis
         mousam
         mtools
@@ -473,13 +424,8 @@ in
         nethogs
         newsflash
         normcap
-        nurl
         oha
         openai-whisper
-        openapv
-        opencore-amr
-        openh264
-        openjpeg
         openssl
         otree
         packet
@@ -487,7 +433,6 @@ in
         paper-clip
         parallel-full
         patchelf
-        pbzx
         pciutils
         pdfarranger
         pev
@@ -498,7 +443,6 @@ in
         powershell
         procps
         profile-cleaner
-        progress
         protocol
         proton-vpn
         psmisc
@@ -510,15 +454,11 @@ in
         rdap
         rp-pppoe
         rpi-imager
-        rpmextract
         runme
-        sbc
         sbom2dot
-        sbomnix
         schroedinger
         scorecard
         seer # seergdb
-        selectdefaultapplication
         semver-tool
         share-preview
         sherlock
@@ -537,7 +477,6 @@ in
         strace
         strace-analyzer
         subfinder
-        svt-av1
         switcheroo
         syft
         symlinks
@@ -555,12 +494,10 @@ in
         trufflehog
         tsukae
         turnon
-        unarc
         undollar
         unhide-gui
         universal-android-debloater # uad-ng
         unix-privesc-check
-        unzip
         updog
         upnp-router-control
         upscayl
@@ -568,7 +505,6 @@ in
         valgrind
         valuta
         video2x
-        vorbis-tools
         wafw00f
         wayback_machine_downloader
         wayback-machine-archiver
@@ -580,15 +516,11 @@ in
         wildcard
         woeusb-ng
         wvkbd # wvkbd-mobintl
-        xar
         xeol
         xoscope
-        xvidcore
-        xz
         yaffshiv
         yuview
         zenmap
-        zip
 
         (cutter.withPlugins (plugins: [
           plugins.rz-ghidra
@@ -618,10 +550,6 @@ in
           pulseaudioSupport = config.services.pipewire.pulse.enable;
           useGtk = true;
           useQt = false;
-        })
-
-        (p7zip.override {
-          enableUnfree = config.nixpkgs.config.allowUnfree; # Includes RAR
         })
 
         (testdisk-qt.override {
@@ -692,19 +620,10 @@ in
         xxd
       ])
 
-      ++ [
-        config.hardware.firmware
-      ]
-
-      ++ config.hardware.graphics.extraPackages
-      ++ config.hardware.graphics.extraPackages32
-
       ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
         with pkgs;
         [
           megasync # Open Source
-          rar
-          unrar
         ]
       );
 
@@ -716,7 +635,5 @@ in
     "cdrom"
     "disk"
     "input"
-    "render"
-    "video"
   ];
 }

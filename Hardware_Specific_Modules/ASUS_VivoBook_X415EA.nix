@@ -21,7 +21,7 @@
         readOnly = false;
         description = "Width of Screen";
         default = 1920;
-        example = 1080;
+        example = 1920;
       };
 
       height = pkgs.lib.mkOption {
@@ -30,8 +30,8 @@
         visible = true;
         readOnly = false;
         description = "Height of Screen";
-        default = "1080";
-        example = "1080";
+        default = 1080;
+        example = 1080;
       };
     };
   };
@@ -145,3 +145,8 @@
     };
   };
 }
+
+# brightnessctl --device='asus::kbd_backlight' set 0
+# brightnessctl --device='asus::kbd_backlight' set 1
+# brightnessctl --device='asus::kbd_backlight' set 2
+# brightnessctl --device='asus::kbd_backlight' set 3

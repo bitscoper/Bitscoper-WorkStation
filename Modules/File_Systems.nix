@@ -25,9 +25,11 @@
       btrfs-assistant
       btrfs-heatmap
       btrfs-progs
+      compsize
       cramfsprogs
       cramfsswap
       cryptsetup
+      dduper
       dosfstools
       e2fsprogs
       e2tools
@@ -39,6 +41,7 @@
       hfsprogs
       hfsutils
       jfsutils
+      lvm2
       nilfs-utils
       ntfs2btrfs
       ntfs3g
