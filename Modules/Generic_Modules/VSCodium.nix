@@ -335,6 +335,7 @@
               "terminal.integrated.enableImages" = true;
               "terminal.integrated.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
               "terminal.integrated.gpuAcceleration" = "on";
+              "terminal.integrated.initialHint" = false;
               "terminal.integrated.smoothScrolling" = true;
 
               "vscode-kubernetes.log-viewer.autorun" = true;

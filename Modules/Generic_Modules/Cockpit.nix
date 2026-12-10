@@ -38,10 +38,19 @@
 
     security.pam.services.cockpit = {
       unixAuth = true;
+      fprintAuth = false;
 
       allowNullPassword = pkgs.lib.mkForce false;
       logFailures = true;
       nodelay = false;
+
+      enableGnomeKeyring = config.services.gnome.gnome-keyring.enable;
+
+      gnupg = {
+        enable = config.home-manager.users.normal.programs.gpg.enable;
+        storeOnly = false;
+        noAutostart = false;
+      };
 
       showMotd = true;
     };

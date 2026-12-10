@@ -1,11 +1,24 @@
 # By Abdullah As-Sadeed
 
+# Non-Volatile Firmwares and Host-Loaded Firmwares
+
 {
+  config,
   pkgs,
   ...
 }:
 {
   config = {
+    hardware = {
+      enableAllFirmware = config.nixpkgs.config.allowUnfree;
+      enableRedistributableFirmware = true;
+      firmwareCompression = "zstd";
+
+      firmware = with pkgs; [
+        linux-firmware
+      ];
+    };
+
     services.fwupd = {
       enable = true;
       package = (
@@ -21,6 +34,7 @@
       systemPackages = with pkgs; [
         fwupd-efi
         gnome-firmware
+        uefi-firmware-parser
       ];
 
       shellAliases = {

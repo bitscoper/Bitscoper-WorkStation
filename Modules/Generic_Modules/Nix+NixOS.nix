@@ -49,7 +49,6 @@ in
       optimise.automatic = false; # Will be Done Manually Instead
 
       daemon.enable = true;
-      daemonCPUSchedPolicy = "batch";
       daemonIOSchedClass = "best-effort";
 
       firewall.enable = false;
@@ -93,6 +92,12 @@ in
       homeBinInPath = true;
       localBinInPath = true;
 
+      enableDebugInfo = false;
+
+      pathsToLink = [
+        "/share/applications"
+      ];
+
       systemPackages = with pkgs; [
         fh
         flake-checker
@@ -107,10 +112,6 @@ in
         nurl
         sbomnix
         vulnix
-      ];
-
-      pathsToLink = [
-        "/share/applications"
       ];
 
       shellAliases = {

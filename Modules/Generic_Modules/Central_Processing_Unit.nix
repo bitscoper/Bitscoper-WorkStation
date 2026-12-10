@@ -1,0 +1,33 @@
+# By Abdullah As-Sadeed
+
+{
+  config,
+  pkgs,
+  ...
+}:
+{
+  config = {
+    boot = {
+      extraModulePackages = with config.boot.kernelPackages; [
+        cpupower
+      ];
+
+      kernelParams = [
+        "mitigations=auto"
+      ];
+    };
+
+    security = {
+      allowSimultaneousMultithreading = true;
+      forcePageTableIsolation = true;
+    };
+
+    powerManagement.cpuFreqGovernor = "performance";
+
+    nix.daemonCPUSchedPolicy = "batch";
+
+    environment.systemPackages = with pkgs; [
+      spectre-meltdown-checker # sudo spectre-meltdown-checker
+    ];
+  };
+}

@@ -8,18 +8,12 @@
 {
   config = {
     boot = {
-      extraModulePackages = with config.boot.kernelPackages; [
-        cpupower
-      ];
-
       kernelParams = [
         "threadirqs"
       ];
 
       kernel.sysctl."vm.swappiness" = 10;
     };
-
-    powerManagement.cpuFreqGovernor = "performance";
 
     hardware.firmware = with pkgs; [
       alsa-firmware

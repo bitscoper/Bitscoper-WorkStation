@@ -11,11 +11,12 @@
       wireless = {
         enable = true;
 
+        enableHardening = true;
+
         allowAuxiliaryImperativeNetworks = true;
         dbusControlled = config.services.dbus.enable;
         userControlled = true;
 
-        enableHardening = true;
         fallbackToWPA2 = false;
 
         scanOnLowSignal = true;

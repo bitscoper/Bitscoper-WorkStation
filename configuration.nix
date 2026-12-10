@@ -22,170 +22,162 @@ in
   };
 
   imports = [
-    ./Modules/Advanced_Configuration_and_Power_Interface.nix
-    ./Modules/AppImage.nix
-    ./Modules/Archive_Managers.nix
-    ./Modules/Avahi.nix
-    ./Modules/bat.nix
-    ./Modules/BlueZ.nix
-    ./Modules/Boot_Graphics_Resource_Table.nix
-    ./Modules/brightnessctl.nix
-    ./Modules/Catppuccin.nix
-    ./Modules/chrony.nix
-    ./Modules/Cine.nix
-    ./Modules/cliphist.nix
-    ./Modules/Cockpit.nix
-    ./Modules/Contour.nix
-    ./Modules/Coreutils.nix
-    ./Modules/CPU-X.nix
-    ./Modules/Cursors.nix
-    ./Modules/Curtail.nix
-    ./Modules/D-Bus.nix
-    ./Modules/dconf.nix
-    ./Modules/direnv.nix
-    ./Modules/Documentation.nix
-    ./Modules/Exhibit.nix
-    ./Modules/Fastfetch.nix
-    ./Modules/Fcitx_5+OpenBangla_Keyboard.nix
-    ./Modules/fdroidcl.nix
-    ./Modules/FFmpeg.nix
-    ./Modules/File_Systems.nix
-    ./Modules/Firefox.nix
-    ./Modules/Flutter+Android_SDK+Java.nix
-    ./Modules/Fonts.nix
-    ./Modules/fprintd.nix
-    ./Modules/FUSE.nix
-    ./Modules/fwupd.nix
-    ./Modules/Git.nix
-    ./Modules/GitHub.nix
-    ./Modules/GNOME_Keyring.nix
-    ./Modules/GNU_Bash+Ghost.nix
-    ./Modules/GNU_GRand_Unified_Bootloader.nix
-    ./Modules/GnuPG.nix
-    ./Modules/GPSd.nix
-    ./Modules/Graphics.nix
-    ./Modules/GTK.nix
-    ./Modules/Hardinfo2.nix
-    ./Modules/Home_Manager.nix
-    ./Modules/hypridle.nix
-    ./Modules/Hyprland.nix
-    ./Modules/hyprlock.nix
-    ./Modules/hyprpaper.nix
-    ./Modules/Hyprshot.nix
-    ./Modules/i18n.nix
-    ./Modules/I2C.nix
-    ./Modules/Icecast.nix
-    ./Modules/ImHex.nix
-    ./Modules/Jellyfin.nix
-    ./Modules/KeePassXC.nix
-    ./Modules/Kubernetes+etcd+flannel+containerd.nix
-    ./Modules/LibreOffice.nix
-    ./Modules/libvirt.nix
-    ./Modules/Linux.nix
-    ./Modules/LocalSend.nix
-    ./Modules/logrotate.nix
-    ./Modules/Loupe.nix
-    ./Modules/Lutris+GameMode.nix
-    ./Modules/MariaDB.nix
-    ./Modules/Model_Context_Protocol_Servers.nix
-    ./Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System.nix.nix
-    ./Modules/NetworkManager+wpa_supplicant.nix
-    ./Modules/nftables.nix
-    ./Modules/nix-index.nix
-    ./Modules/nix-ld.nix
-    ./Modules/Nix+NixOS.nix
-    ./Modules/Nocturne.nix
-    ./Modules/Non-Volatile_Memory_Express.nix
-    ./Modules/nwg-bar.nix
-    ./Modules/nwg-drawer.nix
-    ./Modules/Ollama.nix
-    ./Modules/Open_Broadcaster_Software_Studio.nix
-    ./Modules/OpenDM.nix
-    ./Modules/OpenSSH.nix
-    ./Modules/PAM_Mount.nix
-    ./Modules/Papers.nix
-    ./Modules/PHP.nix
-    ./Modules/PipeWire.nix
-    ./Modules/Playerctl.nix
-    ./Modules/Plymouth.nix
-    ./Modules/Podman+Ghostunnel.nix
-    ./Modules/polkit.nix
-    ./Modules/PostgreSQL.nix
-    ./Modules/Python.nix
-    ./Modules/qBittorrent.nix
-    ./Modules/Qt.nix
-    ./Modules/Resources.nix
-    ./Modules/Rofi.nix
-    ./Modules/rtl-sdr.nix
-    ./Modules/Simple_Desktop_Display_Manager.nix
-    ./Modules/Small_Computer_System_Interface.nix
-    ./Modules/smartd.nix
-    ./Modules/Starship.nix
-    ./Modules/Sudo.nix
-    ./Modules/SwayNotificationCenter.nix
-    ./Modules/sysctl.nix
-    ./Modules/SysD_Manager.nix
-    ./Modules/Syshud.nix
-    ./Modules/systemd-journald+Audit.nix
-    ./Modules/systemd-logind.nix
-    ./Modules/systemd-resolved.nix
-    ./Modules/systemd.nix
-    ./Modules/Tailscale.nix
-    ./Modules/TLS_Certificate_Files.nix
-    ./Modules/Tor.nix
-    ./Modules/udev.nix
-    ./Modules/udiskie.nix
-    ./Modules/UDisks2.nix
-    ./Modules/Ungoogled_Chromium.nix
-    ./Modules/Universal_Serial_Bus.nix
-    ./Modules/Universal_Wayland_Session_Manager.nix
-    ./Modules/UPower.nix
-    ./Modules/Users.nix
-    ./Modules/Ventoy.nix
-    ./Modules/Virtual_Console.nix
-    ./Modules/vivid.nix
-    ./Modules/VSCodium.nix
-    ./Modules/Waybar.nix
-    ./Modules/Waydroid.nix
-    ./Modules/Wayland.nix
-    ./Modules/Wayscriber.nix
-    ./Modules/WayVNC.nix
-    ./Modules/Wireshark.nix
-    ./Modules/XDG.nix
-    ./Modules/yt-dlp.nix
+    ./Modules/Generic_Modules/Advanced_Configuration_and_Power_Interface.nix
+    ./Modules/Generic_Modules/AppImage.nix
+    ./Modules/Generic_Modules/Archive_Managers.nix
+    ./Modules/Generic_Modules/Avahi.nix
+    ./Modules/Generic_Modules/bat.nix
+    ./Modules/Generic_Modules/BlueZ.nix
+    ./Modules/Generic_Modules/Boot_Graphics_Resource_Table.nix
+    ./Modules/Generic_Modules/brightnessctl.nix
+    ./Modules/Generic_Modules/Catppuccin.nix
+    ./Modules/Generic_Modules/Central_Processing_Unit.nix
+    ./Modules/Generic_Modules/chrony.nix
+    ./Modules/Generic_Modules/Cine.nix
+    ./Modules/Generic_Modules/cliphist.nix
+    ./Modules/Generic_Modules/Cockpit.nix
+    ./Modules/Generic_Modules/Contour.nix
+    ./Modules/Generic_Modules/Coreutils.nix
+    ./Modules/Generic_Modules/CPU-X.nix
+    ./Modules/Generic_Modules/Cursors.nix
+    ./Modules/Generic_Modules/Curtail.nix
+    ./Modules/Generic_Modules/D-Bus.nix
+    ./Modules/Generic_Modules/dconf.nix
+    ./Modules/Generic_Modules/direnv.nix
+    ./Modules/Generic_Modules/Documentation.nix
+    ./Modules/Generic_Modules/Exhibit.nix
+    ./Modules/Generic_Modules/Fastfetch.nix
+    ./Modules/Generic_Modules/Fcitx_5+OpenBangla_Keyboard.nix
+    ./Modules/Generic_Modules/fdroidcl.nix
+    ./Modules/Generic_Modules/FFmpeg.nix
+    ./Modules/Generic_Modules/File_Systems.nix
+    ./Modules/Generic_Modules/Firefox.nix
+    ./Modules/Generic_Modules/Firmwares.nix
+    ./Modules/Generic_Modules/Flutter+Android_SDK+Java.nix
+    ./Modules/Generic_Modules/Fonts.nix
+    ./Modules/Generic_Modules/fprintd.nix
+    ./Modules/Generic_Modules/FUSE.nix
+    ./Modules/Generic_Modules/Git.nix
+    ./Modules/Generic_Modules/GitHub.nix
+    ./Modules/Generic_Modules/GNOME_Keyring.nix
+    ./Modules/Generic_Modules/GNU_Bash+Ghost.nix
+    ./Modules/Generic_Modules/GNU_GRand_Unified_Bootloader.nix
+    ./Modules/Generic_Modules/GNU_nano.nix
+    ./Modules/Generic_Modules/GnuPG.nix
+    ./Modules/Generic_Modules/GPSd.nix
+    ./Modules/Generic_Modules/Graphics.nix
+    ./Modules/Generic_Modules/GTK.nix
+    ./Modules/Generic_Modules/Hardinfo2.nix
+    ./Modules/Generic_Modules/Home_Manager.nix
+    ./Modules/Generic_Modules/hypridle.nix
+    ./Modules/Generic_Modules/Hyprland.nix
+    ./Modules/Generic_Modules/hyprlock.nix
+    ./Modules/Generic_Modules/hyprpaper.nix
+    ./Modules/Generic_Modules/Hyprshot.nix
+    ./Modules/Generic_Modules/i18n.nix
+    ./Modules/Generic_Modules/I2C.nix
+    ./Modules/Generic_Modules/Icecast.nix
+    ./Modules/Generic_Modules/ImHex.nix
+    ./Modules/Generic_Modules/Jellyfin.nix
+    ./Modules/Generic_Modules/KeePassXC.nix
+    ./Modules/Generic_Modules/Kernel.nix
+    ./Modules/Generic_Modules/Kubernetes+etcd+flannel+containerd.nix
+    ./Modules/Generic_Modules/LibreOffice.nix
+    ./Modules/Generic_Modules/libvirt.nix
+    ./Modules/Generic_Modules/LocalSend.nix
+    ./Modules/Generic_Modules/logrotate.nix
+    ./Modules/Generic_Modules/Loupe.nix
+    ./Modules/Generic_Modules/Lutris+GameMode.nix
+    ./Modules/Generic_Modules/MariaDB.nix
+    ./Modules/Generic_Modules/Model_Context_Protocol_Servers.nix
+    ./Modules/Generic_Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System.nix.nix
+    ./Modules/Generic_Modules/NetworkManager+wpa_supplicant.nix
+    ./Modules/Generic_Modules/nftables.nix
+    ./Modules/Generic_Modules/nix-index.nix
+    ./Modules/Generic_Modules/nix-ld.nix
+    ./Modules/Generic_Modules/Nix+NixOS.nix
+    ./Modules/Generic_Modules/Nocturne.nix
+    ./Modules/Generic_Modules/Non-Volatile_Memory_Express.nix
+    ./Modules/Generic_Modules/nwg-bar.nix
+    ./Modules/Generic_Modules/nwg-drawer.nix
+    ./Modules/Generic_Modules/Ollama.nix
+    ./Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix
+    ./Modules/Generic_Modules/OpenDM.nix
+    ./Modules/Generic_Modules/OpenSSH.nix
+    ./Modules/Generic_Modules/PAM_Mount.nix
+    ./Modules/Generic_Modules/Papers.nix
+    ./Modules/Generic_Modules/PHP.nix
+    ./Modules/Generic_Modules/PipeWire.nix
+    ./Modules/Generic_Modules/Playerctl.nix
+    ./Modules/Generic_Modules/Plymouth.nix
+    ./Modules/Generic_Modules/Podman+Ghostunnel.nix
+    ./Modules/Generic_Modules/polkit.nix
+    ./Modules/Generic_Modules/PostgreSQL.nix
+    ./Modules/Generic_Modules/Python.nix
+    ./Modules/Generic_Modules/qBittorrent.nix
+    ./Modules/Generic_Modules/Qt.nix
+    ./Modules/Generic_Modules/Resources.nix
+    ./Modules/Generic_Modules/Rofi.nix
+    ./Modules/Generic_Modules/rtl-sdr.nix
+    ./Modules/Generic_Modules/Simple_Desktop_Display_Manager.nix
+    ./Modules/Generic_Modules/Small_Computer_System_Interface.nix
+    ./Modules/Generic_Modules/smartd.nix
+    ./Modules/Generic_Modules/Starship.nix
+    ./Modules/Generic_Modules/Sudo.nix
+    ./Modules/Generic_Modules/SwayNotificationCenter.nix
+    ./Modules/Generic_Modules/sysctl.nix
+    ./Modules/Generic_Modules/SysD_Manager.nix
+    ./Modules/Generic_Modules/Syshud.nix
+    ./Modules/Generic_Modules/systemd-journald+Audit.nix
+    ./Modules/Generic_Modules/systemd-logind.nix
+    ./Modules/Generic_Modules/systemd-resolved.nix
+    ./Modules/Generic_Modules/systemd.nix
+    ./Modules/Generic_Modules/Tailscale.nix
+    ./Modules/Generic_Modules/TLS_Certificate_Files.nix
+    ./Modules/Generic_Modules/Tor.nix
+    ./Modules/Generic_Modules/Trusted_Platform_Module.nix
+    ./Modules/Generic_Modules/udev.nix
+    ./Modules/Generic_Modules/udiskie.nix
+    ./Modules/Generic_Modules/UDisks2.nix
+    ./Modules/Generic_Modules/Ungoogled_Chromium.nix
+    ./Modules/Generic_Modules/Universal_Serial_Bus.nix
+    ./Modules/Generic_Modules/Universal_Wayland_Session_Manager.nix
+    ./Modules/Generic_Modules/UPower.nix
+    ./Modules/Generic_Modules/Users.nix
+    ./Modules/Generic_Modules/Ventoy.nix
+    ./Modules/Generic_Modules/Virtual_Console.nix
+    ./Modules/Generic_Modules/vivid.nix
+    ./Modules/Generic_Modules/VSCodium.nix
+    ./Modules/Generic_Modules/Waybar.nix
+    ./Modules/Generic_Modules/Waydroid.nix
+    ./Modules/Generic_Modules/Wayland.nix
+    ./Modules/Generic_Modules/Wayscriber.nix
+    ./Modules/Generic_Modules/WayVNC.nix
+    ./Modules/Generic_Modules/Wireshark.nix
+    ./Modules/Generic_Modules/XDG.nix
+    ./Modules/Generic_Modules/yt-dlp.nix
 
-    ./Hardware_Specific_Modules/ASUS_VivoBook_X415EA.nix
-    ./Hardware_Specific_Modules/Fantech_EOS_Lite_GP15L_Multi-Platform_Gamepad.nix
-    ./Hardware_Specific_Modules/SDDPNQD-512G-1102.nix
-    ./Hardware_Specific_Modules/WDS1TB2G0A-00.nix
+    ./Modules/Hardware_Specific_Modules/ASUS_VivoBook_X415EA.nix
+    ./Modules/Hardware_Specific_Modules/Fantech_EOS_Lite_GP15L_Multi-Platform_Gamepad.nix
+    ./Modules/Hardware_Specific_Modules/SDDPNQD-512G-1102.nix
+    ./Modules/Hardware_Specific_Modules/WDS1TB2G0A-00.nix
 
-    ./User_Preferences.nix
+    ./Modules/Other_Packages.nix
+
+    ./Modules/User_Preferences.nix
   ];
 
-  boot = {
-    hardwareScan = true;
+  boot.initrd = {
+    enable = true;
 
-    kernelParams = [
-      "boot.shell_on_fail"
-      "mitigations=auto"
-    ];
+    kernelModules = config.boot.kernelModules;
 
-    initrd = {
-      enable = true;
-
-      kernelModules = config.boot.kernelModules;
-
-      network.enable = false;
-    };
+    network.enable = false;
   };
 
   powerManagement.enable = true;
 
   hardware = {
-    enableAllFirmware = config.nixpkgs.config.allowUnfree;
-    enableRedistributableFirmware = true;
-    firmwareCompression = "zstd";
-
     block = {
       defaultScheduler = "none";
       defaultSchedulerRotational = "bfq";
@@ -195,61 +187,7 @@ in
     };
   };
 
-  security = {
-    allowSimultaneousMultithreading = true;
-    forcePageTableIsolation = true;
-
-    tpm2.enable = true;
-
-    enableWrappers = true;
-
-    pam = {
-      services = builtins.listToAttrs (
-        map
-          (name: {
-            inherit name;
-
-            value = {
-              unixAuth = true;
-              fprintAuth = true;
-
-              rules.auth = {
-                unix = {
-                  modulePath = "${pkgs.pam}/lib/security/pam_unix.so";
-                  control = "sufficient";
-                  order = 1;
-                };
-
-                fprintd = {
-                  modulePath = "${config.services.fprintd.package}/lib/security/pam_fprintd.so";
-                  control = "sufficient";
-                  order = 2;
-                };
-              };
-
-              allowNullPassword = pkgs.lib.mkForce false;
-              logFailures = true;
-              nodelay = false;
-
-              enableGnomeKeyring = config.services.gnome.gnome-keyring.enable;
-
-              gnupg = {
-                enable = config.home-manager.users.normal.programs.gpg.enable;
-                storeOnly = false;
-                noAutostart = false;
-              };
-
-              showMotd = true;
-            };
-          })
-          [
-            "login"
-            "su"
-            "vlock"
-          ]
-      ); # ls /etc/pam.d/
-    };
-  };
+  security.enableWrappers = true;
 
   networking = {
     enableIPv6 = true;
@@ -258,376 +196,12 @@ in
   };
 
   programs = {
-    nano.enable = false;
-
     partition-manager = {
       enable = true;
       package = pkgs.kdePackages.partitionmanager;
     };
 
     k3b.enable = true;
-  };
-
-  environment = {
-    systemPackages =
-      with pkgs;
-      [
-        # darling-dmg # BUG: Marked as Broken
-        # python314Packages.pymobiledevice3 # BUG: Marked as Broken
-        acl
-        addlicense
-        aegisub
-        aide
-        aircrack-ng
-        angryipscanner
-        ansilove
-        apkeep
-        apkleaks
-        ascii-draw
-        asciinema
-        asciinema-agg
-        asciiquarium-transparent
-        asnmap
-        audio-sharing
-        avbroot
-        avrdude
-        backgroundremover
-        bada-bib
-        binary
-        blanket
-        bleachbit
-        calligraphy
-        cartero
-        cavasik
-        censor
-        certbot-full
-        certdump
-        clapgrep
-        cloc
-        cloudflared
-        codevis
-        colorgrind
-        concessio
-        constrict
-        coulomb
-        crlfuzz
-        crow-translate
-        cve-bin-tool
-        cyclonedx-cli
-        daemon
-        darktable
-        dbeaver-bin # To Use the GTK Theme: Window > Preferences > "User Interface" > Appearance > Uncheck "Enable theming"
-        ddrescue
-        ddrescueview
-        delineate
-        desktop-file-utils
-        dippi
-        dmidecode
-        dnsrecon
-        dot2tex
-        dvb-apps
-        efibootmgr
-        efivar
-        egypt
-        elf-dissector
-        eloquent
-        emblem
-        esptool
-        etherape
-        exiftool
-        fastlane
-        fdt-viewer
-        fdupes
-        file
-        fileinfo
-        filen-desktop
-        findutils
-        flare-floss
-        flawz
-        freerouting
-        fritzing
-        gawd
-        gawk
-        gcc
-        gcr_4
-        genealogos-cli
-        gerbolyze
-        gimp-with-plugins
-        glab
-        glib
-        glib-networking
-        glibc
-        gnome-characters
-        gnome-frog
-        gnome-multi-writer
-        gnucash
-        gnugrep
-        gnumake
-        gnused
-        go2tv
-        goldendict-ng
-        google-lighthouse
-        graphviz
-        grpc_cli
-        gtk-frdp
-        gtkhash
-        gucharmap
-        halftone
-        hashes
-        heaptrack
-        hieroglyphic
-        horizon-eda
-        hstsparser
-        hw-probe
-        hyprmag
-        imagemagickBig
-        inetutils
-        inkscape-with-extensions
-        inotify-tools
-        interception-tools
-        iplookup-gtk
-        jmol
-        jq
-        karlender
-        kdiff3
-        krapslog
-        krename
-        krita
-        krita-plugin-gmic
-        kronometer
-        labplot
-        lenspect
-        letterpress
-        libimobiledevice
-        libnotify
-        libsixel
-        linux-exploit-suggester
-        livecaptions
-        logtop
-        lorem
-        lsb-release
-        lsof
-        luminance
-        lynis
-        lyto
-        lyx
-        macchanger
-        mailcap
-        metadata-cleaner
-        metronome
-        mfcuk
-        mfoc
-        morphosis
-        mousam
-        mtools
-        mtr-gui # mtr --gtk
-        nethogs
-        newsflash
-        normcap
-        oha
-        openai-whisper
-        openssl
-        otree
-        packet
-        paleta
-        paper-clip
-        parallel-full
-        patchelf
-        pciutils
-        pdfarranger
-        pev
-        picard
-        picard-tools
-        play
-        poop # POOP = Performance Optimizer Observation Platform
-        powershell
-        procps
-        profile-cleaner
-        protocol
-        proton-vpn
-        psmisc
-        qalculate-gtk
-        qdirstat
-        qr-backup
-        qtrvsim
-        raider
-        rdap
-        rp-pppoe
-        rpi-imager
-        runme
-        sbom2dot
-        schroedinger
-        scorecard
-        seer # seergdb
-        semver-tool
-        share-preview
-        sherlock
-        sleuthkit
-        smag
-        songrec
-        soundconverter
-        spectre-meltdown-checker # sudo spectre-meltdown-checker
-        speedtest
-        spytrap-adb
-        sqlite-analyzer
-        sqlite-interactive
-        srain
-        sslscan
-        stellarium
-        strace
-        strace-analyzer
-        subfinder
-        switcheroo
-        syft
-        symlinks
-        tauno-monitor
-        telegraph
-        teleprompter
-        terminaltexteffects
-        texliveFull
-        time
-        tpm2-tools
-        traitor
-        tree
-        treegen
-        trueseeing
-        trufflehog
-        tsukae
-        turnon
-        undollar
-        unhide-gui
-        universal-android-debloater # uad-ng
-        unix-privesc-check
-        updog
-        upnp-router-control
-        upscayl
-        util-linux
-        valgrind
-        valuta
-        video2x
-        wafw00f
-        wayback_machine_downloader
-        wayback-machine-archiver
-        webfont-bundler
-        websocat
-        whatfiles
-        which
-        whois
-        wildcard
-        woeusb-ng
-        wvkbd # wvkbd-mobintl
-        xeol
-        xoscope
-        yaffshiv
-        yuview
-        zenmap
-
-        (cutter.withPlugins (plugins: [
-          plugins.rz-ghidra
-        ]))
-
-        (curlFull.override {
-          brotliSupport = true;
-          c-aresSupport = true;
-          gnutlsSupport = false;
-          gsaslSupport = true;
-          gssSupport = true;
-          http2Support = true;
-          http3Support = true;
-          httpsigSupport = true;
-          idnSupport = true;
-          ldapSupport = true;
-          opensslSupport = true;
-          pslSupport = true;
-          rustlsSupport = false;
-          scpSupport = true;
-          websocketSupport = true;
-          zlibSupport = true;
-          zstdSupport = true;
-        })
-
-        (guvcview.override {
-          pulseaudioSupport = config.services.pipewire.pulse.enable;
-          useGtk = true;
-          useQt = false;
-        })
-
-        (testdisk-qt.override {
-          enableExtFs = true;
-          enableNtfs = true;
-        }) # qphotorec
-
-        (wget.override {
-          withLibpsl = true;
-          withOpenssl = true;
-        })
-
-        (zint-qt.override {
-          withGUI = true;
-        })
-      ]
-
-      ++ (with pkgs.kdePackages; [
-        kalgebra
-        kalzium
-        kcachegrind
-        kcolorchooser
-        kdenlive
-        kdf
-        kmahjongg
-        kmouth
-        kontrast
-        kshisen
-        ktimer
-        kwave
-      ])
-
-      ++ (with pkgs.linphonePackages; [
-        bc-decaf
-        bc-ispell
-        bc-soci
-        bc-zxing-cpp
-        bctoolbox
-        bcunit
-        belcard
-        belle-sip
-        belr
-        bzrtp
-        liblinphone
-        lime
-        linphone-desktop
-        mediastreamer2
-        msopenh264
-        ortp
-      ])
-
-      ++ (with pkgs.unixtools; [
-        arp
-        column
-        fdisk
-        fsck
-        getopt
-        ifconfig
-        net-tools
-        ping
-        procps
-        script
-        util-linux
-        wall
-        watch
-        whereis
-        write
-        xxd
-      ])
-
-      ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
-        with pkgs;
-        [
-          megasync # Open Source
-        ]
-      );
-
-    enableDebugInfo = false;
   };
 
   users.users.normal.extraGroups = [

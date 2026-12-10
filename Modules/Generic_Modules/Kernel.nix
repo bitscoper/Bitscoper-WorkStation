@@ -26,14 +26,15 @@
 
       kernelPackages = pkgs.linuxPackages_zen;
 
-      kexec.enable = true;
+      hardwareScan = true;
+
+      kexec.enable = false;
     };
 
-    hardware.firmware = with pkgs; [
-      linux-firmware
-    ];
-
-    security.lockKernelModules = false;
+    security = {
+      protectKernelImage = true;
+      lockKernelModules = false;
+    };
 
     systemd.tmpfiles.rules = [
       "L+ /lib/modules/ - - - - /run/current-system/kernel-modules/lib/modules/"
@@ -44,7 +45,6 @@
       [
         kernel-hardening-checker
         kernelshark
-        kexec-tools
         kmod
       ]
       ++ config.boot.extraModulePackages;

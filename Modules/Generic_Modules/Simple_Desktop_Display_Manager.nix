@@ -61,7 +61,6 @@
     security.pam.services.sddm = {
       unixAuth = true;
       fprintAuth = true;
-
       rules.auth = {
         unix = {
           modulePath = "${pkgs.pam}/lib/security/pam_unix.so";

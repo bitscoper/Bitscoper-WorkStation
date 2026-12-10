@@ -10,7 +10,9 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (131)
+### Modules (140)
+
+#### Generic Modules (134)
 
 - Advanced Configuration and Power Interface
 - AppImage
@@ -20,8 +22,8 @@ My NixOS Configuration
 - BlueZ
 - Boot Graphics Resource Table
 - brightnessctl
-- Btrfs
 - Catppuccin
+- Central Processing Unit
 - chrony
 - Cine
 - cliphist
@@ -40,17 +42,19 @@ My NixOS Configuration
 - Fcitx 5, OpenBangla Keyboard
 - fdroidcl
 - FFmpeg
+- File Systems
 - Firefox
+- Firmwares
 - Flutter, Android SDK, Java
 - Fonts
 - fprintd
 - FUSE
-- fwupd
 - Git
 - GitHub
 - GNOME Keyring
 - GNU Bash, Ghost
 - GNU GRand Unified Bootloader
+- GNU nano
 - GnuPG
 - GPSd
 - Graphics
@@ -68,10 +72,10 @@ My NixOS Configuration
 - ImHex
 - Jellyfin
 - KeePassXC
+- Kernel
 - Kubernetes, etcd, flannel, containerd
 - LibreOffice
 - libvirt
-- Linux
 - LocalSend
 - logrotate
 - Loupe
@@ -117,12 +121,13 @@ My NixOS Configuration
 - SysD Manager
 - Syshud
 - systemd
-- systemd-journald
+- systemd-journald, Audit
 - systemd-logind
-- systemd-revolved, Audit
+- systemd-resolved
 - Tailscale
 - TLS Certificate Files
 - Tor
+- Trusted Platform Module
 - udev
 - udiskie
 - UDisks2
@@ -144,15 +149,16 @@ My NixOS Configuration
 - XDG
 - yt-dlp
 
-### Hardware Specific Modules (4)
+#### Hardware Specific Modules (4)
 
 - ASUS VivoBook X415EA
 - Fantech EOS Lite GP15L Multi-Platform Gamepad
 - SDDPNQD-512G-1102
 - WDS1TB2G0A-00
 
-### Other Module (1)
+#### Other Module (2)
 
+- Other Packages
 - User Preferences
 
 ## Run

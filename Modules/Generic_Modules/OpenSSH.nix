@@ -52,6 +52,7 @@
 
     security.pam.services.sshd = {
       unixAuth = true;
+      fprintAuth = false;
 
       allowNullPassword = pkgs.lib.mkForce false;
       logFailures = true;
