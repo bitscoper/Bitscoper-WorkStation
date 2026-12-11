@@ -1,10 +1,6 @@
 # By Abdullah As-Sadeed
 
-# ASUS VivoBook X415EA 1.0 with the ELAN7001 SPI Touch Fingerprint Sensor and the 04F3:3128 I²C Touchpad
-
-# for device in /sys/class/hidraw/hidraw*; do echo "== $device =="; readlink -f "$device/device"; cat "$device/device/uevent" 2>/dev/null || true; done
-
-# cat /sys/firmware/acpi/platform_profile_choices
+# ASUS VivoBook X415EA 1.0 Featuring the eFSA80SC 80x80 Press Fingerprint Sensor (Sensor ID 14 / 0x0E), Requiring 270 Degree Left Rotation (3), Interfaced as ELAN7001 via SPI Alongside the 04F3:3128 I2C Touchpad
 
 {
   config,
@@ -59,7 +55,7 @@
         options kvm_intel emulate_invalid_guest_state=0
         options kvm_intel nested=1
         options snd-hda-intel model=alc256-asus-aio
-        options spidev bufsiz=16642
+        options spidev bufsiz=32768
       '';
 
       kernelParams = [
@@ -122,12 +118,7 @@
         debug = config.environment.enableDebugInfo;
       };
 
-      fprintd = {
-        tod = {
-          enable = false;
-          driver = pkgs.emptyDirectory;
-        };
-      };
+      fprintd.tod.enable = false;
     };
 
     environment = {
@@ -137,6 +128,11 @@
 
         unbind_internal_keyboard = "echo -n i8042 | sudo tee /sys/bus/platform/drivers/i8042/unbind > /dev/null";
         bind_internal_keyboard = "echo -n i8042 | sudo tee /sys/bus/platform/drivers/i8042/bind > /dev/null";
+
+        set_internal_keyboard_backlight_to_low = "brightnessctl --device='asus::kbd_backlight' set 1";
+        set_internal_keyboard_backlight_to_medium = "brightnessctl --device='asus::kbd_backlight' set 2";
+        set_internal_keyboard_backlight_to_high = "brightnessctl --device='asus::kbd_backlight' set 3";
+        off_internal_keyboard_backlight = "brightnessctl --device='asus::kbd_backlight' set 0";
       };
 
       systemPackages = with pkgs; [
@@ -145,8 +141,3 @@
     };
   };
 }
-
-# brightnessctl --device='asus::kbd_backlight' set 0
-# brightnessctl --device='asus::kbd_backlight' set 1
-# brightnessctl --device='asus::kbd_backlight' set 2
-# brightnessctl --device='asus::kbd_backlight' set 3

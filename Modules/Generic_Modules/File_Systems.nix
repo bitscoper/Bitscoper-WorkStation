@@ -7,14 +7,12 @@
 }:
 {
   config = {
-    boot = {
-      extraModulePackages = with config.boot.kernelPackages; [
-        # openafs # FIXME: Build Failure
-        # zfs_unstable # BUG: Marked as Broken
-        apfs
-        bcachefs
-      ];
-    };
+    boot.extraModulePackages = with config.boot.kernelPackages; [
+      # openafs # FIXME: Build Failure
+      # zfs_unstable # BUG: Marked as Broken
+      apfs
+      bcachefs
+    ];
 
     services.fstrim.enable = false; # Will be Done Manually Instead
 

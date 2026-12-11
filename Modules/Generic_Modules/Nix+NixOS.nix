@@ -106,6 +106,9 @@ in
         nix-forecast
         nix-health
         nix-info
+        nix-prefetch
+        nix-prefetch-git
+        nix-prefetch-github
         nix-query-tree-viewer
         nixoscope
         nixpkgs-reviewFull

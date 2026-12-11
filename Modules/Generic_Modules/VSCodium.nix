@@ -63,6 +63,7 @@
               jellyedwards.gitsweep
               jnoortheen.nix-ide
               jock.svg
+              llvm-org.lldb-vscode
               lokalise.i18n-ally
               ltex-plus.vscode-ltex-plus
               mads-hartmann.bash-ide-vscode
@@ -93,6 +94,7 @@
               vincaslt.highlight-matching-tag
               vscjava.vscode-gradle
               wmaurer.change-case
+              xaver.clang-format
               xdebug.php-debug
               yy0931.vscode-sqlite3-editor
               yzane.markdown-pdf
@@ -134,6 +136,11 @@
             ++ (with pkgs.vscode-extensions.graphql; [
               vscode-graphql
               vscode-graphql-syntax
+            ])
+
+            ++ (with pkgs.vscode-extensions.llvm-vs-code-extensions; [
+              lldb-dap
+              vscode-clangd
             ])
 
             ++ (with pkgs.vscode-extensions.ms-python; [
@@ -333,6 +340,7 @@
               "terminal.external.linuxExec" = config.customOptions.nameOfExecutableOfTerminalEmulator;
               "terminal.integrated.cursorStyle" = "line";
               "terminal.integrated.enableImages" = true;
+              "terminal.integrated.enablePersistentSessions" = false;
               "terminal.integrated.fontFamily" = config.customOptions.namesOfPreferredFonts.monospace;
               "terminal.integrated.gpuAcceleration" = "on";
               "terminal.integrated.initialHint" = false;
@@ -380,19 +388,27 @@
       platformio-core
     ];
 
-    environment.systemPackages = with pkgs; [
-      editorconfig-checker
-      mermaid-cli
-      nixd
-      nixfmt
-      platformio
-      prettier
-      ripgrep
-      shellcheck
-      shfmt
-      sql-formatter
-      stylelint
-    ];
+    environment.systemPackages =
+      with pkgs;
+      [
+        editorconfig-checker
+        gcc
+        kotlin
+        mermaid-cli
+        nixd
+        nixfmt
+        platformio
+        prettier
+        ripgrep
+        shellcheck
+        shfmt
+        sql-formatter
+        stylelint
+      ]
+      ++ (with pkgs.texlivePackages; [
+        latexindent
+        latexmk
+      ]);
 
     xdg.mime.defaultApplications = {
       "application/gml+xml" = "codium.desktop";

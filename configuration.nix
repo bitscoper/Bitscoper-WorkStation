@@ -36,6 +36,7 @@ in
     ./Modules/Generic_Modules/Cine.nix
     ./Modules/Generic_Modules/cliphist.nix
     ./Modules/Generic_Modules/Cockpit.nix
+    ./Modules/Generic_Modules/Codeberg.nix
     ./Modules/Generic_Modules/Contour.nix
     ./Modules/Generic_Modules/Coreutils.nix
     ./Modules/Generic_Modules/CPU-X.nix
@@ -59,6 +60,7 @@ in
     ./Modules/Generic_Modules/FUSE.nix
     ./Modules/Generic_Modules/Git.nix
     ./Modules/Generic_Modules/GitHub.nix
+    ./Modules/Generic_Modules/GitLab.nix
     ./Modules/Generic_Modules/GNOME_Keyring.nix
     ./Modules/Generic_Modules/GNU_Bash+Ghost.nix
     ./Modules/Generic_Modules/GNU_GRand_Unified_Bootloader.nix
@@ -193,6 +195,7 @@ in
     enableIPv6 = true;
 
     fqdn = "${config.networking.hostName}.${config.networking.domain}";
+    hostId = builtins.substring 0 8 (builtins.hashString "sha256" config.networking.fqdn);
   };
 
   programs = {

@@ -10,9 +10,9 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (140)
+### Modules (142)
 
-#### Generic Modules (134)
+#### Generic Modules (136)
 
 - Advanced Configuration and Power Interface
 - AppImage
@@ -28,6 +28,7 @@ My NixOS Configuration
 - Cine
 - cliphist
 - Cockpit
+- Codeberg
 - Contour
 - Coreutils
 - CPU-X
@@ -51,6 +52,7 @@ My NixOS Configuration
 - FUSE
 - Git
 - GitHub
+- GitLab
 - GNOME Keyring
 - GNU Bash, Ghost
 - GNU GRand Unified Bootloader

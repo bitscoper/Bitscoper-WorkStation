@@ -86,12 +86,9 @@
         fritzing
         gawd
         gawk
-        gcc
-        gcr_4
         genealogos-cli
         gerbolyze
         gimp-with-plugins
-        glab
         glib
         glib-networking
         glibc
@@ -139,6 +136,7 @@
         libimobiledevice
         libnotify
         libsixel
+        linphonePackages.linphone-desktop
         linux-exploit-suggester
         livecaptions
         logtop
@@ -221,7 +219,6 @@
         telegraph
         teleprompter
         terminaltexteffects
-        texliveFull
         time
         traitor
         tree
@@ -316,25 +313,6 @@
         kshisen
         ktimer
         kwave
-      ])
-
-      ++ (with pkgs.linphonePackages; [
-        bc-decaf
-        bc-ispell
-        bc-soci
-        bc-zxing-cpp
-        bctoolbox
-        bcunit
-        belcard
-        belle-sip
-        belr
-        bzrtp
-        liblinphone
-        lime
-        linphone-desktop
-        mediastreamer2
-        msopenh264
-        ortp
       ])
 
       ++ (with pkgs.unixtools; [

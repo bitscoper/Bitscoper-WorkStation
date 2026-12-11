@@ -50,6 +50,39 @@
       };
     };
 
+    home-manager.sharedModules = [
+      {
+        _class = "homeManager";
+
+        services.gpg-agent.sshKeys = [
+          "557E8C1C26F6BB043872421E41E36054CD209324"
+        ];
+
+        programs = {
+          git = {
+            settings.user = {
+              name = config.users.users.normal.description;
+              email = "abdullah_as-sadeed.bd@protonmail.com";
+              signingKey = "0F772ABD2DF96BDA";
+            };
+
+            signing = {
+              key = config.home-manager.users.normal.programs.git.settings.user.signingKey;
+
+              allowedSigners = ''
+                ${config.home-manager.users.normal.programs.git.settings.user.email} namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPyCljgFK8Gt5g6yUM/qhSzTn4l5OSC4yy6caTv9Qriq
+              '';
+            };
+          };
+
+          gh.hosts = {
+            "github.com".user = "bitscoper";
+            "gist.github.com".user = "bitscoper";
+          };
+        };
+      }
+    ];
+
     customOptions = {
       lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes = "/home/normal/Games/Lutris_Prefixes";
 

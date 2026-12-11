@@ -38,6 +38,7 @@
     ];
 
     environment.systemPackages = with pkgs; [
+      gcr_4
       libsecret
     ];
   };
