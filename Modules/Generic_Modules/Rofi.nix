@@ -91,6 +91,8 @@
                 text-color = makeLiteral "@text";
               };
 
+              overlay.background-color = makeLiteral "transparent";
+
               window = {
                 border = makeLiteral "1px";
                 border-radius = makeLiteral "${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px";
@@ -272,14 +274,24 @@
 
         catppuccin.rofi.enable = false; # Manually Done Instead
 
-        wayland.windowManager.hyprland.settings.bind = [
-          {
-            _args = [
-              "SUPER + ALT + RETURN"
-              (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"cmd=$(compgen -c | sort -u | rofi -dmenu -sync -window-title 'Commands' -p 'Commands'); [ -n \\\"$cmd\\\" ] && uwsm-app -- ${config.customOptions.nameOfExecutableOfTerminalEmulator} bash -ic \\\"$cmd; bash -i\\\"\")")
-            ];
-          }
-        ];
+        wayland.windowManager.hyprland.settings = {
+          layer_rule = [
+            {
+              name = "rofi-blur";
+              match.namespace = "(?i).*rofi.*";
+              blur = true;
+            }
+          ];
+
+          bind = [
+            {
+              _args = [
+                "SUPER + ALT + RETURN"
+                (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"cmd=$(compgen -c | sort -u | rofi -dmenu -sync -window-title 'Commands' -p 'Commands'); [ -n \\\"$cmd\\\" ] && uwsm-app -- ${config.customOptions.nameOfExecutableOfTerminalEmulator} bash -ic \\\"$cmd; bash -i\\\"\")")
+              ];
+            }
+          ];
+        };
       }
     ];
   };

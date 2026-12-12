@@ -31,10 +31,7 @@
       kexec.enable = false;
     };
 
-    security = {
-      protectKernelImage = true;
-      lockKernelModules = false;
-    };
+    security.lockKernelModules = false;
 
     systemd.tmpfiles.rules = [
       "L+ /lib/modules/ - - - - /run/current-system/kernel-modules/lib/modules/"

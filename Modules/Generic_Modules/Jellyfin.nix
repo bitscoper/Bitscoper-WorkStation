@@ -64,7 +64,7 @@
         home.activation.permitJellyfin = ''
           set -euo pipefail
 
-          ${pkgs.acl}/bin/setfacl --modify user:jellyfin:--x $HOME
+          ${pkgs.lib.getExe' pkgs.acl "setfacl"} --modify user:jellyfin:--x $HOME
         '';
       }
     ];

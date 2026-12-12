@@ -767,6 +767,14 @@
 
           mode = "prependImport";
         };
+
+        wayland.windowManager.hyprland.settings.layer_rule = [
+          {
+            name = "waybar-blur";
+            match.namespace = "(?i).*waybar.*";
+            blur = true;
+          }
+        ];
       }
     ];
   };

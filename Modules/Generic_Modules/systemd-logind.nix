@@ -7,6 +7,22 @@
 }:
 {
   config = {
+    boot = {
+      kernelParams = [
+        "mem_sleep_default=deep" # cat /sys/power/mem_sleep
+      ];
+
+      zfs.unsafeAllowHibernation = true;
+    };
+
+    security.protectKernelImage = false; # Disabling Allows Hibernation
+
+    systemd.sleep.settings.Sleep = {
+      SuspendState = "mem"; # cat /sys/power/state
+
+      HibernateDelaySec = "5m"; # 5 Minutes # Only For suspend-then-hibernate
+    };
+
     services.logind.settings.Login = {
       killUserProcesses = true;
 
@@ -14,17 +30,17 @@
       lidSwitchDocked = pkgs.lib.optionals config.services.upower.ignoreLid "ignore";
       lidSwitchExternalPower = pkgs.lib.optionals config.services.upower.ignoreLid "ignore";
 
-      powerKey = "poweroff";
-      powerKeyLongPress = "poweroff";
-
-      rebootKey = "reboot";
-      rebootKeyLongPress = "reboot";
-
       suspendKey = "suspend";
       suspendKeyLongPress = "suspend";
 
       hibernateKey = "hibernate";
       hibernateKeyLongPress = "hibernate";
+
+      powerKey = "poweroff";
+      powerKeyLongPress = "poweroff";
+
+      rebootKey = "reboot";
+      rebootKeyLongPress = "reboot";
     };
   };
 }

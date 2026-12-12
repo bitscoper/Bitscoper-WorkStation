@@ -16,8 +16,6 @@
         visible = true;
         readOnly = false;
         description = "Password 1";
-        default = "";
-        example = "";
       };
 
       password_2 = pkgs.lib.mkOption {
@@ -26,8 +24,6 @@
         visible = true;
         readOnly = false;
         description = "Password 2";
-        default = "";
-        example = "";
       };
     };
   };
@@ -54,7 +50,33 @@
       {
         _class = "homeManager";
 
-        services.gpg-agent.sshKeys = [
+        programs.gpg.publicKeys = pkgs.lib.mkForce [
+          {
+            text = ''
+              -----BEGIN PGP PUBLIC KEY BLOCK-----
+
+              mDMEak5TYBYJKwYBBAHaRw8BAQdAYUD+vvk8edxoqLcERbF5mPIXguX6PiWxpWyu
+              ki1e1RO0OUFiZHVsbGFoIEFzLVNhZGVlZCA8YWJkdWxsYWhfYXMtc2FkZWVkLmJk
+              QHByb3Rvbm1haWwuY29tPoiNBBMWCAA1AhkBAp4BApsDFiEEadUcsbwO1TdENwdl
+              D3cqvS35a9oFAmpPRNcECwkIBwIVCAMWAgECF4AACgkQD3cqvS35a9qvrQD6AjaG
+              UM0UU4YK2ntYSRm+5g14NhBXzRrJZMsQJ2yWkkABAIPjg90Am5pKpnjvuOXdStpS
+              CY/lLOk5vwK/fx46bxMAuDgEak5TYBIKKwYBBAGXVQEFAQEHQIg/dvjWgkC3s48A
+              WIr9EBQ4Zi9p6D1GC+nzAMUsCGU8AwEIB4h4BBgWCAAJBYJqTlNgApsMACEJEA93
+              Kr0t+WvaFiEEadUcsbwO1TdENwdlD3cqvS35a9poTAEA4WBCIP0LBxi+71pYWhJM
+              x1ZHeDM0Ts/Tyrdsnwk5o/gA/jHK68ZiebkYHzx5FIA9+h/JBN2uB4Nr+oy8FYqj
+              z2UPuDMEak5YexYJKwYBBAHaRw8BAQdA/IKWOAUrwa3mDrJQz+qFLNOfiXk5ILjL
+              LpxpO/1CuKqIYQQYFggACQWCak5YewKbIAAKCRAPdyq9Lflr2onfAP9Xlckw9xxm
+              Bo7yTcdVBV7w1guoJqLsPFia18aH9ZYBfgEAqMarIxgcXy4qICVBTTyX2fDlGU8d
+              eKaWK+yHGvDYEQE=
+              =wfgC
+              -----END PGP PUBLIC KEY BLOCK-----
+            '';
+
+            trust = 5; # 5 = Ultimate
+          }
+        ];
+
+        services.gpg-agent.sshKeys = pkgs.lib.mkForce [
           "557E8C1C26F6BB043872421E41E36054CD209324"
         ];
 

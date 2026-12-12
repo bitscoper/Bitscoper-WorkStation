@@ -1,18 +1,24 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   pkgs,
   ...
 }:
 {
   config = {
+    services.hypridle = {
+      enable = true;
+      package = pkgs.hypridle;
+    };
+
     home-manager.sharedModules = [
       {
         _class = "homeManager";
 
         services.hypridle = {
-          enable = true;
-          package = pkgs.hypridle;
+          enable = config.services.hypridle.enable;
+          package = config.services.hypridle.package;
 
           settings = {
             general = {
@@ -20,7 +26,9 @@
               ignore_wayland_inhibit = false;
               ignore_dbus_inhibit = false;
 
-              lock_cmd = "pidof hyprlock || uwsm-app -- hyprlock";
+              lock_cmd = "pidof hyprlock || hyprlock";
+
+              before_sleep_cmd = "loginctl lock-session";
             };
 
             listener = [

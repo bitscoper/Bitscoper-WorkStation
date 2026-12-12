@@ -8,13 +8,18 @@
 }:
 {
   config = {
+    programs.hyprlock = {
+      enable = true;
+      package = pkgs.hyprlock;
+    };
+
     home-manager.sharedModules = [
       {
         _class = "homeManager";
 
         programs.hyprlock = {
-          enable = true;
-          package = pkgs.hyprlock;
+          enable = config.programs.hyprlock.enable;
+          package = config.programs.hyprlock.package;
 
           sourceFirst = true;
 

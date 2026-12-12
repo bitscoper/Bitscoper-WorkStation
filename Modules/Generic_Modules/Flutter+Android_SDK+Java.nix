@@ -22,7 +22,7 @@ let
                 chmod u+w "$pkgBase/bin/"
 
                 rm -f "$pkgBase/bin/ninja"
-                ln -s ${pkgs.ninja}/bin/ninja "$pkgBase/bin/ninja"
+                ln -s ${pkgs.lib.getExe pkgs.ninja} "$pkgBase/bin/ninja"
               '';
             };
           })) # Fixes Error

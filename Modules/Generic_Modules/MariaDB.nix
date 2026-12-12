@@ -22,7 +22,7 @@
         bind-address = "*";
         port = 3306;
 
-        sql_mode = "";
+        sql_mode = ""; # Disables Strict Modes and Syntax Validations
       };
 
       initialScript = pkgs.writeText "mariadbInitialScript.sql" ''

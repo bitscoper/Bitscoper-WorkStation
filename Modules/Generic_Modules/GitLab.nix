@@ -18,7 +18,7 @@
 
           git.settings."credential \"https://gitlab.com\"".helper = [
             ""
-            "!${pkgs.glab}/bin/glab auth git-credential"
+            "!${pkgs.lib.getExe pkgs.glab} auth git-credential"
           ];
         };
       }

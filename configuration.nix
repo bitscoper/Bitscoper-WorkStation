@@ -4,9 +4,6 @@
 
 {
   config,
-  lib,
-  modulesPath,
-  options,
   pkgs,
   ...
 }:
@@ -47,6 +44,7 @@ in
     ./Modules/Generic_Modules/direnv.nix
     ./Modules/Generic_Modules/Documentation.nix
     ./Modules/Generic_Modules/Exhibit.nix
+    ./Modules/Generic_Modules/eza.nix
     ./Modules/Generic_Modules/Fastfetch.nix
     ./Modules/Generic_Modules/Fcitx_5+OpenBangla_Keyboard.nix
     ./Modules/Generic_Modules/fdroidcl.nix
@@ -65,7 +63,7 @@ in
     ./Modules/Generic_Modules/GNU_Bash+Ghost.nix
     ./Modules/Generic_Modules/GNU_GRand_Unified_Bootloader.nix
     ./Modules/Generic_Modules/GNU_nano.nix
-    ./Modules/Generic_Modules/GnuPG.nix
+    ./Modules/Generic_Modules/GnuPG+PCSC.nix
     ./Modules/Generic_Modules/GPSd.nix
     ./Modules/Generic_Modules/Graphics.nix
     ./Modules/Generic_Modules/GTK.nix
@@ -79,6 +77,7 @@ in
     ./Modules/Generic_Modules/i18n.nix
     ./Modules/Generic_Modules/I2C.nix
     ./Modules/Generic_Modules/Icecast.nix
+    ./Modules/Generic_Modules/iDevice.nix
     ./Modules/Generic_Modules/ImHex.nix
     ./Modules/Generic_Modules/Jellyfin.nix
     ./Modules/Generic_Modules/KeePassXC.nix
@@ -89,7 +88,7 @@ in
     ./Modules/Generic_Modules/LocalSend.nix
     ./Modules/Generic_Modules/logrotate.nix
     ./Modules/Generic_Modules/Loupe.nix
-    ./Modules/Generic_Modules/Lutris+GameMode.nix
+    ./Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu.nix
     ./Modules/Generic_Modules/MariaDB.nix
     ./Modules/Generic_Modules/Model_Context_Protocol_Servers.nix
     ./Modules/Generic_Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System.nix.nix
@@ -109,7 +108,7 @@ in
     ./Modules/Generic_Modules/PAM_Mount.nix
     ./Modules/Generic_Modules/Papers.nix
     ./Modules/Generic_Modules/PHP.nix
-    ./Modules/Generic_Modules/PipeWire.nix
+    ./Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix
     ./Modules/Generic_Modules/Playerctl.nix
     ./Modules/Generic_Modules/Plymouth.nix
     ./Modules/Generic_Modules/Podman+Ghostunnel.nix
@@ -166,7 +165,7 @@ in
 
     ./Modules/Other_Packages.nix
 
-    ./Modules/User_Preferences.nix
+    ./Modules/User_Variables.nix
   ];
 
   boot.initrd = {

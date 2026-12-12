@@ -10,9 +10,9 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (142)
+### Modules (144)
 
-#### Generic Modules (136)
+#### Generic Modules (138)
 
 - Advanced Configuration and Power Interface
 - AppImage
@@ -39,6 +39,7 @@ My NixOS Configuration
 - direnv
 - Documentation
 - Exhibit
+- eza
 - Fastfetch
 - Fcitx 5, OpenBangla Keyboard
 - fdroidcl
@@ -57,7 +58,7 @@ My NixOS Configuration
 - GNU Bash, Ghost
 - GNU GRand Unified Bootloader
 - GNU nano
-- GnuPG
+- GnuPG, PC/SC
 - GPSd
 - Graphics
 - GTK
@@ -71,6 +72,7 @@ My NixOS Configuration
 - i18n
 - I2C
 - Icecast
+- iDevice
 - ImHex
 - Jellyfin
 - KeePassXC
@@ -81,7 +83,7 @@ My NixOS Configuration
 - LocalSend
 - logrotate
 - Loupe
-- Lutris, GameMode
+- Lutris, GameMode, MangoHud, umu
 - MariaDB
 - Model Context Protocol Servers
 - Nautilus, xdg-desktop-portal-gtk, GNOME Virtual File System
@@ -101,7 +103,7 @@ My NixOS Configuration
 - PAM Mount
 - Papers
 - PHP
-- PipeWire
+- PipeWire, WirePlumber, Easy Effects, Real Time Audio
 - Playerctl
 - Plymouth
 - Podman, Ghostunnel
@@ -161,7 +163,7 @@ My NixOS Configuration
 #### Other Module (2)
 
 - Other Packages
-- User Preferences
+- User Variables
 
 ## Run
 

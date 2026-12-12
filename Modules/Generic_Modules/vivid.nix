@@ -26,7 +26,7 @@
         };
 
         catppuccin.vivid = {
-          enable = config.catppuccin.enable;
+          enable = config.home-manager.users.normal.programs.vivid.enable;
 
           flavor = config.catppuccin.flavor;
         };
@@ -34,7 +34,7 @@
     ];
 
     environment.extraInit = ''
-      export LS_COLORS="$(${config.home-manager.users.normal.programs.vivid.package}/bin/vivid generate ${config.home-manager.users.normal.programs.vivid.activeTheme})"
+      export LS_COLORS="$(${pkgs.lib.getExe config.home-manager.users.normal.programs.vivid.package} generate ${config.home-manager.users.normal.programs.vivid.activeTheme})"
     '';
   };
 }

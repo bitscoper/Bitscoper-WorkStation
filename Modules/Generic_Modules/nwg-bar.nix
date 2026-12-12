@@ -12,20 +12,25 @@
     nixpkgs.overlays = [
       (final: previous: {
         nwg-bar = previous.nwg-bar.overrideAttrs (oldAttributes: {
-          nativeBuildInputs =
-            (oldAttributes.nativeBuildInputs or [
-            ]
-            )
-            ++ (with previous; [
-              python3
-            ]);
-
           postPatch = (oldAttributes.postPatch or "") + ''
-            python3 - <<'PY'
+            ${pkgs.lib.getExe pkgs.python314FreeThreading} - <<'PY'
             from pathlib import Path
 
             path = Path("main.go")
-            lines = path.read_text().splitlines(keepends=True)
+            text = path.read_text()
+
+            target_edge = "layershell.SetAnchor(win, layershell.LAYER_SHELL_EDGE_TOP, true)"
+            replacement_edges = """layershell.SetAnchor(win, layershell.LAYER_SHELL_EDGE_TOP, true)
+            \t\t\tlayershell.SetAnchor(win, layershell.LAYER_SHELL_EDGE_BOTTOM, true)
+            \t\t\tlayershell.SetAnchor(win, layershell.LAYER_SHELL_EDGE_LEFT, true)
+            \t\t\tlayershell.SetAnchor(win, layershell.LAYER_SHELL_EDGE_RIGHT, true)"""
+
+            if target_edge not in text:
+              raise SystemExit(1)
+
+            text = text.replace(target_edge, replacement_edges, 1)
+
+            lines = text.splitlines(keepends=True)
 
             start = next(
               (
@@ -37,7 +42,7 @@
             )
 
             if start is None:
-              raise SystemExit("Could not locate the icon-loading statement in main.go of nwg-bar!")
+              raise SystemExit(1)
 
             end = next(
               (
@@ -49,7 +54,7 @@
             )
 
             if end is None:
-              raise SystemExit("Could not locate SetImage(img) after the icon-loading statement of nwg-bar!")
+              raise SystemExit(1)
 
             indent = lines[start][
               :len(lines[start]) - len(lines[start].lstrip())
@@ -76,7 +81,7 @@
           '';
 
           postInstall = (oldAttributes.postInstall or "") + ''
-            for icon in system-lock-screen.svg system-log-out.svg system-shutdown.svg system-reboot.svg
+            for icon in system-lock-screen.svg system-log-out.svg system-suspend.svg system-suspend-hibernate.svg system-hibernate.svg system-shutdown.svg system-reboot.svg
             do
               file="$out/share/nwg-bar/images/$icon"
 
@@ -90,7 +95,7 @@
             done
           '';
         });
-      }) # Enables currentColor
+      })
     ];
 
     environment.systemPackages = with pkgs; [
@@ -115,12 +120,27 @@
                   "icon": "system-lock-screen-symbolic"
                 },
                 {
-                  "label": "_Exit",
+                  "label": "Log _Out",
                   "exec": "uwsm stop",
                   "icon": "system-log-out-symbolic"
                 },
                 {
-                  "label": "_Shutdown",
+                  "label": "_Suspend",
+                  "exec": "systemctl suspend",
+                  "icon": "system-suspend-symbolic"
+                },
+                {
+                  "label": "Hiber_nap",
+                  "exec": "systemctl suspend-then-hibernate",
+                  "icon": "system-suspend-hibernate-symbolic"
+                },
+                {
+                  "label": "_Hibernate",
+                  "exec": "systemctl hibernate",
+                  "icon": "system-hibernate-symbolic"
+                },
+                {
+                  "label": "_Power Off",
                   "exec": "systemctl -i poweroff",
                   "icon": "system-shutdown-symbolic"
                 },
@@ -174,11 +194,16 @@
                 font-size: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
               }
 
-              window {
+              window,
+              #outer-box {
+                background-color: rgba(0, 0, 0, 0.01);
+                border: none;
+              }
+
+              #inner-box {
                 border: 1px solid @surface2;
                 border-radius: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
-                /* background-color: @base; */
-                background-color: rgba(30, 30, 46, 0.99);
+                background-color: @base;
               }
 
               button {
@@ -222,14 +247,24 @@
           };
         };
 
-        wayland.windowManager.hyprland.settings.bind = [
-          {
-            _args = [
-              "SUPER + L"
-              (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm-app -- nwg-bar -p center -t 'bar.json' -s 'style.css'\")")
-            ];
-          }
-        ];
+        wayland.windowManager.hyprland.settings = {
+          layer_rule = [
+            {
+              name = "nwg-bar-blur";
+              match.namespace = "(?i).*gtk-layer-shell.*";
+              blur = true;
+            }
+          ];
+
+          bind = [
+            {
+              _args = [
+                "SUPER + L"
+                (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm-app -- nwg-bar -f -x -p top -t 'bar.json' -s 'style.css'\")")
+              ];
+            }
+          ];
+        };
       }
     ];
   };

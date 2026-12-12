@@ -11,7 +11,7 @@
     ];
 
     services.udev.extraRules = ''
-      SUBSYSTEM=="backlight", ACTION=="add", KERNEL=="*", MODE="0666" RUN+="${pkgs.coreutils-full}/bin/chmod a+w /sys/class/backlight/%k/brightness"
+      SUBSYSTEM=="backlight", ACTION=="add", KERNEL=="*", MODE="0666" RUN+="${pkgs.lib.getExe' pkgs.coreutils-full "chmod"} a+w /sys/class/backlight/%k/brightness"
     '';
 
     home-manager.sharedModules = [

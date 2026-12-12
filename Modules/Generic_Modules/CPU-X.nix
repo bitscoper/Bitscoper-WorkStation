@@ -9,7 +9,7 @@
   config = {
     environment.systemPackages = with pkgs; [
       (writeShellScriptBin "cpu-x" ''
-        exec sudo -E ${cpu-x}/bin/cpu-x "$@"
+        exec sudo -E ${pkgs.lib.getExe pkgs.cpu-x} "$@"
       '')
     ];
 
@@ -21,7 +21,7 @@
 
         commands = [
           {
-            command = "${pkgs.cpu-x}/bin/cpu-x";
+            command = pkgs.lib.getExe pkgs.cpu-x;
             options = [
               "NOPASSWD"
               "SETENV"
@@ -45,7 +45,7 @@
                 pkgs.runCommand "${key}_from_CPU-X_Desktop_File" { } ''
                   set -euo pipefail
 
-                  ${pkgs.python3}/bin/python3 - << 'EOF' > $out
+                  ${pkgs.lib.getExe pkgs.python314FreeThreading} - << 'EOF' > $out
                   import configparser
 
                   parser = configparser.ConfigParser(strict=False)

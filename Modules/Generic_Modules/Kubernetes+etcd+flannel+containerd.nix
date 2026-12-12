@@ -347,7 +347,7 @@ in
             export KUBECONFIG=${administratorKubeconfig}
 
             ${pkgs.lib.concatMapStringsSep "\n" (file: ''
-              ${config.services.kubernetes.package}/bin/kubectl apply -f ${file}
+              ${pkgs.lib.getExe' config.services.kubernetes.package "kubectl"} apply -f ${file}
             '') bootstrapAddonFiles}
           '';
 

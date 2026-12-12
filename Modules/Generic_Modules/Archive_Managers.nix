@@ -72,8 +72,6 @@
 
             runHook postInstall
           '';
-
-          postInstall = "";
         }))
       ]
       ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (

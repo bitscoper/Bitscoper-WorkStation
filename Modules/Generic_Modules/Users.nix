@@ -44,8 +44,8 @@
     };
 
     home-manager.users = {
-      root = { };
-      normal = { };
+      root = { }; # Enables
+      normal = { }; # Enables
     };
   };
 }

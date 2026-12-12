@@ -23,7 +23,7 @@
 
     environment.systemPackages = with pkgs; [
       (writeShellScriptBin "hardinfo2" ''
-        exec sudo -E ${hardinfo2}/bin/hardinfo2 "$@"
+        exec sudo -E ${pkgs.lib.getExe pkgs.hardinfo2} "$@"
       '')
     ];
 
@@ -35,7 +35,7 @@
 
         commands = [
           {
-            command = "${pkgs.hardinfo2}/bin/hardinfo2";
+            command = pkgs.lib.getExe pkgs.hardinfo2;
             options = [
               "NOPASSWD"
               "SETENV"
@@ -59,7 +59,7 @@
                 pkgs.runCommand "${key}_from_Hardinfo2_Desktop_File" { } ''
                   set -euo pipefail
 
-                  ${pkgs.python3}/bin/python3 - << 'EOF' > $out
+                  ${pkgs.lib.getExe pkgs.python314FreeThreading} - << 'EOF' > $out
                   import configparser
 
                   parser = configparser.ConfigParser(strict=False)

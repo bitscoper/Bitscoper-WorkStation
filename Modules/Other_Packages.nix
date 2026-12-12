@@ -133,7 +133,6 @@
         labplot
         lenspect
         letterpress
-        libimobiledevice
         libnotify
         libsixel
         linphonePackages.linphone-desktop
@@ -153,6 +152,7 @@
         metronome
         mfcuk
         mfoc
+        mokutil
         morphosis
         mousam
         mtools

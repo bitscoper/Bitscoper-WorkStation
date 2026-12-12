@@ -17,28 +17,28 @@
             codebase-memory-mcp = {
               enabled = true;
 
-              command = "${pkgs.codebase-memory-mcp}/bin/codebase-memory-mcp";
+              command = pkgs.lib.getExe pkgs.codebase-memory-mcp;
             };
 
             context-mode = {
               enabled = true;
 
-              command = "${pkgs.context-mode}/bin/context-mode";
+              command = pkgs.lib.getExe pkgs.context-mode;
             };
 
             crw-mcp = {
               enabled = true;
 
-              command = "${pkgs.fastcrw}/bin/crw-mcp";
+              command = pkgs.lib.getExe' pkgs.fastcrw "crw-mcp";
             };
 
             firefox-devtools-mcp = {
               enabled = true;
 
-              command = "${pkgs.firefox-devtools-mcp}/bin/firefox-devtools-mcp";
+              command = pkgs.lib.getExe pkgs.firefox-devtools-mcp;
               args = [
                 "--firefox-path"
-                "${pkgs.firefox-devedition}/bin/firefox-devedition"
+                (pkgs.lib.getExe pkgs.firefox-devedition)
                 "--tool-preset"
                 "developer"
               ];
@@ -47,49 +47,49 @@
             markitdown-mcp = {
               enabled = true;
 
-              command = "${pkgs.markitdown-mcp}/bin/markitdown-mcp";
+              command = pkgs.lib.getExe pkgs.markitdown-mcp;
             };
 
             mcp-k8s-go = {
               enabled = true;
 
-              command = "${pkgs.mcp-k8s-go}/bin/mcp-k8s-go";
+              command = pkgs.lib.getExe pkgs.mcp-k8s-go;
             };
 
             mcp-nixos = {
               enabled = true;
 
-              command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
+              command = pkgs.lib.getExe pkgs.mcp-nixos;
             };
 
             mcp-server-fetch = {
               enabled = true;
 
-              command = "${pkgs.mcp-server-fetch}/bin/mcp-server-fetch";
+              command = pkgs.lib.getExe pkgs.mcp-server-fetch;
             };
 
             mcp-server-git = {
               enabled = true;
 
-              command = "${pkgs.mcp-server-git}/bin/mcp-server-git";
+              command = pkgs.lib.getExe pkgs.mcp-server-git;
             };
 
             mcp-server-sequential-thinking = {
               enabled = true;
 
-              command = "${pkgs.mcp-server-sequential-thinking}/bin/mcp-server-sequential-thinking";
+              command = pkgs.lib.getExe pkgs.mcp-server-sequential-thinking;
             };
 
             mcp-server-time = {
               enabled = true;
 
-              command = "${pkgs.mcp-server-time}/bin/mcp-server-time";
+              command = pkgs.lib.getExe pkgs.mcp-server-time;
             };
 
             open-websearch = {
               enabled = true;
 
-              command = "${pkgs.open-websearch}/bin/open-websearch";
+              command = pkgs.lib.getExe pkgs.open-websearch;
               env = {
                 MODE = "stdio";
                 DEFAULT_SEARCH_ENGINE = "duckduckgo";

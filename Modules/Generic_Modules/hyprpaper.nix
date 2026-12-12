@@ -13,8 +13,6 @@
       visible = true;
       readOnly = false;
       description = "Path of Wallpaper File";
-      default = "";
-      example = "";
     };
   };
 

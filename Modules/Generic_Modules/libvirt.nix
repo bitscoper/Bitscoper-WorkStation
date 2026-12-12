@@ -68,7 +68,7 @@
       ];
     };
 
-    security.wrappers.spice-client-glib-usb-acl-helper.source = "${pkgs.spice-gtk}/bin/spice-client-glib-usb-acl-helper";
+    security.wrappers.spice-client-glib-usb-acl-helper.source = pkgs.lib.getExe' pkgs.spice-gtk "spice-client-glib-usb-acl-helper";
 
     networking.firewall.trustedInterfaces = [
       "virbr0"

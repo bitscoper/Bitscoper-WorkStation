@@ -21,11 +21,11 @@
           package = config.programs.wayvnc.package;
 
           settings = {
-            address = "0.0.0.0"; # Not to be Allowed through Firewall
+            address = "0.0.0.0";
             port = 5901;
           };
 
-          autoStart = false; # No Automatic Start
+          autoStart = false;
         };
       }
     ];

@@ -40,10 +40,10 @@ let
         IP.2 = ::1
         EOF
 
-        ${pkgs.openssl}/bin/openssl ecparam -name prime256v1 -genkey -noout -out "$out/Private.key"
-        # ${pkgs.openssl}/bin/openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out "$out/Private.key"
+        ${pkgs.lib.getExe pkgs.openssl} ecparam -name prime256v1 -genkey -noout -out "$out/Private.key"
+        # ${pkgs.lib.getExe pkgs.openssl} genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out "$out/Private.key"
 
-        ${pkgs.openssl}/bin/openssl req -new -x509 -sha256 -key "$out/Private.key" -out "$out/Certificate.crt" -days 365 -config OpenSSL.cnf
+        ${pkgs.lib.getExe pkgs.openssl} req -new -x509 -sha256 -key "$out/Private.key" -out "$out/Certificate.crt" -days 365 -config OpenSSL.cnf
 
         cat "$out/Private.key" "$out/Certificate.crt" > "$out/Concatenated.pem"
 
@@ -59,8 +59,6 @@ in
         visible = true;
         readOnly = false;
         description = "CA Certificate";
-        default = "";
-        example = "";
       };
 
       certificate = pkgs.lib.mkOption {
@@ -69,8 +67,6 @@ in
         visible = true;
         readOnly = false;
         description = "Certificate";
-        default = "";
-        example = "";
       };
 
       privateKey = pkgs.lib.mkOption {
@@ -79,8 +75,6 @@ in
         visible = true;
         readOnly = false;
         description = "Private Key";
-        default = "";
-        example = "";
       };
 
       concatenated = pkgs.lib.mkOption {
@@ -89,8 +83,6 @@ in
         visible = true;
         readOnly = false;
         description = "Concatenated";
-        default = "";
-        example = "";
       };
     };
   };

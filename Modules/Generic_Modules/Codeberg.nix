@@ -18,7 +18,7 @@
 
           git.settings."credential \"https://codeberg.org\"".helper = [
             ""
-            "${pkgs.git-credential-oauth}/bin/git-credential-oauth"
+            (pkgs.lib.getExe pkgs.git-credential-oauth)
           ];
         };
       }

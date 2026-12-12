@@ -14,8 +14,6 @@
       visible = true;
       readOnly = false;
       description = "Commands on Start of Hyprland";
-      default = { };
-      example = { };
     };
   };
 
@@ -31,7 +29,6 @@
             wrapRuntimeDeps = true;
           }
         );
-        portalPackage = pkgs.xdg-desktop-portal-hyprland;
 
         withUWSM = true;
         xwayland.enable = false;
@@ -136,8 +133,14 @@
                   popups = true;
                   input_methods = true;
 
-                  ignore_opacity = false;
-                  xray = true;
+                  xray = false;
+                  ignore_opacity = true;
+
+                  brightness = 1.0;
+                  contrast = 1.0;
+                  size = 1;
+                  passes = 2;
+                  noise = 0.0;
                 };
 
                 glow.enabled = false;

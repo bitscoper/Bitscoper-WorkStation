@@ -62,6 +62,8 @@
       }
     ];
 
+    programs.hyprland.portalPackage = pkgs.xdg-desktop-portal-hyprland;
+
     environment.systemPackages = with pkgs; [
       door-knocker
       selectdefaultapplication

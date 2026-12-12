@@ -82,12 +82,12 @@
     system.activationScripts.makeNetworkmanagerIgnoreAutoDns = ''
       set -euo pipefail
 
-      if ${config.networking.networkmanager.package}/bin/nmcli general status >/dev/null 2>&1; then
+      if ${pkgs.lib.getExe' config.networking.networkmanager.package "nmcli"} general status >/dev/null 2>&1; then
         while IFS= read -r uuid; do
           [ -n "$uuid" ] || continue
-          ${config.networking.networkmanager.package}/bin/nmcli connection modify uuid "$uuid" ipv4.ignore-auto-dns yes ipv6.ignore-auto-dns yes
+          ${pkgs.lib.getExe' config.networking.networkmanager.package "nmcli"} connection modify uuid "$uuid" ipv4.ignore-auto-dns yes ipv6.ignore-auto-dns yes
         done < <(
-          ${config.networking.networkmanager.package}/bin/nmcli -t -f UUID connection show
+          ${pkgs.lib.getExe' config.networking.networkmanager.package "nmcli"} -t -f UUID connection show
         )
       fi
     '';

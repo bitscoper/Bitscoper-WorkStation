@@ -34,12 +34,6 @@
           }
         );
 
-        # extraLadspaPackages = with pkgs; [
-        # ];
-
-        # extraLv2Packages = with pkgs; [
-        # ];
-
         systemWide = false;
 
         audio.enable = true;

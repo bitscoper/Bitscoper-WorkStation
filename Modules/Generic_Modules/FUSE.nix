@@ -37,7 +37,6 @@
         go-mtpfs
         gphoto2fs
         httpdirfs
-        ifuse
         mergerfs
         mp3fs
         squashfuse

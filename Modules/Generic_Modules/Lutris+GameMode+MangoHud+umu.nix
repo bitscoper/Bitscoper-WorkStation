@@ -18,8 +18,6 @@ in
           visible = true;
           readOnly = false;
           description = "Directory of Lutris Prefixes";
-          default = "";
-          example = "";
         };
 
         directoryOfInstalledGameFiles = pkgs.lib.mkOption {
@@ -28,8 +26,6 @@ in
           visible = true;
           readOnly = false;
           description = "Directory of Installed Game Files";
-          default = "";
-          example = "";
         };
       };
 
@@ -40,51 +36,35 @@ in
               name = pkgs.lib.mkOption {
                 type = pkgs.lib.types.str;
                 description = "Name of Game";
-                default = "";
-                example = "";
               };
               lutrisSlug = pkgs.lib.mkOption {
                 type = pkgs.lib.types.str;
                 description = "Lutris Slug of Game";
-                default = "";
-                example = "";
               };
               nameOfLutrisConfigurationFile = pkgs.lib.mkOption {
                 type = pkgs.lib.types.str;
                 description = "Name of Lutris Configuration File of Game";
-                default = "";
-                example = "";
               };
 
               environmentVariables = pkgs.lib.mkOption {
                 type = pkgs.lib.types.attrsOf pkgs.lib.types.str;
                 description = "Environment Variables For Game";
-                default = { };
-                example = { };
               };
               pathOfLutrisPrefix = pkgs.lib.mkOption {
                 type = pkgs.lib.types.str;
                 description = "Path of Lutris Prefix of Game";
-                default = "";
-                example = "";
               };
               workingDirectory = pkgs.lib.mkOption {
                 type = pkgs.lib.types.str;
                 description = "Working Directory of Game";
-                default = "";
-                example = "";
               };
               pathOfExecutable = pkgs.lib.mkOption {
                 type = pkgs.lib.types.str;
                 description = "Path of Executable of Game";
-                default = "";
-                example = "";
               };
               arguments = pkgs.lib.mkOption {
                 type = pkgs.lib.types.str;
                 description = "Arguments to Executable of Game";
-                default = "";
-                example = "";
               };
             };
           }
@@ -93,33 +73,6 @@ in
         visible = true;
         readOnly = false;
         description = "Games";
-        default = [
-        ];
-        example = [
-          {
-            name = "";
-            lutrisSlug = "";
-            nameOfLutrisConfigurationFile = "";
-
-            environmentVariables = { };
-            pathOfLutrisPrefix = "";
-            workingDirectory = "";
-            pathOfExecutable = "";
-            arguments = "";
-          }
-
-          {
-            name = "";
-            lutrisSlug = "";
-            nameOfLutrisConfigurationFile = "";
-
-            environmentVariables = { };
-            pathOfLutrisPrefix = "";
-            workingDirectory = "";
-            pathOfExecutable = "";
-            arguments = "";
-          }
-        ];
       };
     };
   };
@@ -151,7 +104,7 @@ in
 
     systemd = {
       tmpfiles.rules = [
-        "L+ /usr/bin/umu-run - - - - ${pkgs.umu-launcher}/bin/umu-run"
+        "L+ /usr/bin/umu-run - - - - ${pkgs.lib.getExe pkgs.umu-launcher}"
       ];
 
       settings.Manager.DefaultLimitNOFILE = 524288; # Esync
@@ -374,8 +327,7 @@ in
               mkdir -p "$(dirname "$target")"
               rm -f "$target"
 
-              ${pkgs.sqlite}/bin/sqlite3 "$target" <<'SQL'
-
+              ${pkgs.lib.getExe pkgs.sqlite} "$target" <<'SQL'
               PRAGMA foreign_keys=OFF;
 
               BEGIN TRANSACTION;
@@ -455,9 +407,9 @@ in
               export PATH="${pkgs.coreutils-full}/bin:${pkgs.gnused}/bin:${pkgs.gnugrep}/bin:${pkgs.nix}/bin:''${PATH:-}"
 
               LUTRIS="${config.home-manager.users.normal.programs.lutris.package}"
-              WRAPPER="${config.home-manager.users.normal.programs.lutris.package}/bin/lutris"
+              WRAPPER="${pkgs.lib.getExe config.home-manager.users.normal.programs.lutris.package}"
 
-              PYTHON="${pkgs.python3Packages.python.interpreter}"
+              PYTHON="${pkgs.python314Packages.python.interpreter}"
 
               if [[ ! -x "$WRAPPER" ]]; then
                 exit 1
@@ -669,6 +621,7 @@ in
         pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Battlefield_4/";
         workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Battlefield_4/";
         pathOfExecutable = "${workingDirectory}bf4.exe";
+        arguments = "";
       }
 
       rec {
@@ -679,6 +632,7 @@ in
         pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Battlefield_Bad_Company_2/";
         workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Battlefield_Bad_Company_2/";
         pathOfExecutable = "${workingDirectory}BFBC2Game.exe";
+        arguments = "";
       }
 
       rec {
@@ -689,6 +643,7 @@ in
         pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Call_of_Duty_2/";
         workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Call_of_Duty_2/";
         pathOfExecutable = "${workingDirectory}CoD2SP_s.exe";
+        arguments = "";
       }
 
       rec {
@@ -699,6 +654,7 @@ in
         pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Call_of_Duty_4_Modern_Warfare/";
         workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Call_of_Duty_4_Modern_Warfare/";
         pathOfExecutable = "${workingDirectory}iw3sp.exe";
+        arguments = "";
       }
 
       rec {
@@ -709,6 +665,7 @@ in
         pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Call_of_Duty_Modern_Warfare_2/";
         workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Call_of_Duty_Modern_Warfare_2/";
         pathOfExecutable = "${workingDirectory}iw4sp.exe";
+        arguments = "";
       }
 
       rec {
@@ -719,6 +676,7 @@ in
         pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Call_of_Duty_World_at_War/";
         workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Call_of_Duty_World_at_War/";
         pathOfExecutable = "${workingDirectory}CoDWaW.exe";
+        arguments = "";
       }
 
       rec {
@@ -729,6 +687,7 @@ in
         pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Need_for_Speed_Hot_Pursuit/";
         workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Need_for_Speed_Hot_Pursuit/";
         pathOfExecutable = "${workingDirectory}NFS11.exe";
+        arguments = "";
       }
 
       rec {
@@ -739,6 +698,7 @@ in
         pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Titanfall_2/";
         workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Titanfall_2/";
         pathOfExecutable = "${workingDirectory}Titanfall2.exe";
+        arguments = "";
       }
     ];
   };
