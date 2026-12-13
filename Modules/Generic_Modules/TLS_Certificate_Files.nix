@@ -14,7 +14,7 @@ let
       ''
         set -euo pipefail
 
-        mkdir -p "$out"
+        mkdir --parents "$out"
 
         cat > OpenSSL.cnf <<EOF
         [req]

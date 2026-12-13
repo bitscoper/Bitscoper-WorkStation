@@ -101,7 +101,7 @@ in
           zenity
 
           (cmake.override {
-            buildDocs = true;
+            buildDocs = config.documentation.enable;
             isMinimalBuild = false;
             useOpenSSL = true;
           })

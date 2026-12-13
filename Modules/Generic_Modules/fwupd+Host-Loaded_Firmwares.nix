@@ -1,7 +1,5 @@
 # By Abdullah As-Sadeed
 
-# Non-Volatile Firmwares and Host-Loaded Firmwares
-
 {
   config,
   pkgs,

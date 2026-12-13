@@ -18,7 +18,7 @@
             (oldAttributes: {
               postInstall = (oldAttributes.postInstall or "") + ''
                 THEME_DIRECTORY=$out/share/plymouth/themes/catppuccin-${config.catppuccin.flavor}
-                mkdir -p $THEME_DIRECTORY
+                mkdir --parents $THEME_DIRECTORY
 
                 cp ${config.customOptions.pathOfThemedBgrtPngFile} $THEME_DIRECTORY/background.png
 

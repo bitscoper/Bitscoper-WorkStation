@@ -18,7 +18,20 @@
 
     networking.hostId = builtins.substring 0 8 (builtins.hashString "sha256" config.networking.fqdn);
 
-    services.fstrim.enable = false; # Will be Done Manually Instead
+    security.pam.mount = {
+      enable = true;
+
+      createMountPoints = true;
+      removeCreatedMountPoints = true;
+    };
+
+    services = {
+      cockpit.plugins = with pkgs; [
+        cockpit-zfs
+      ];
+
+      fstrim.enable = false; # Will be Done Manually Instead
+    };
 
     environment.systemPackages = with pkgs; [
       # reiser4progs # BUG: Marked as Broken

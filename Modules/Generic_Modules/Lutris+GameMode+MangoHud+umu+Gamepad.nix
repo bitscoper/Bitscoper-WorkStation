@@ -261,7 +261,7 @@ in
 
             target="$HOME/.local/share/lutris/lutris.conf"
 
-            mkdir -p "$(dirname "$target")"
+            mkdir --parents "$(dirname "$target")"
             rm -f "$target"
 
             cat << 'EOF' > "$target"
@@ -326,7 +326,7 @@ in
 
               target="$HOME/.local/share/lutris/pga.db"
 
-              mkdir -p "$(dirname "$target")"
+              mkdir --parents "$(dirname "$target")"
               rm -f "$target"
 
               ${pkgs.lib.getExe pkgs.sqlite} "$target" <<'SQL'

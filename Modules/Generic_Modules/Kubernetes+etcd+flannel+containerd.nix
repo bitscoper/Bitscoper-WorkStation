@@ -16,7 +16,7 @@ let
       ''
         set -euo pipefail
 
-        mkdir -p "$out"
+        mkdir --parents "$out"
 
         openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out "$out/Private.key"
 
@@ -46,7 +46,7 @@ let
       ''
         set -euo pipefail
 
-        mkdir -p "$out"
+        mkdir --parents "$out"
 
         openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out "$out/Private.key"
 

@@ -10,6 +10,14 @@
   config = {
     services.logind.settings.Login.KillUserProcesses = true;
 
+    security.pam.mount = {
+      logoutHup = true;
+      logoutTerm = false;
+      logoutKill = false;
+
+      logoutWait = 0;
+    };
+
     users = {
       manageLingering = true;
 

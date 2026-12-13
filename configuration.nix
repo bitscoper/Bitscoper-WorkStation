@@ -11,7 +11,7 @@
     ./Modules/Generic_Modules/Archive_Managers.nix
     ./Modules/Generic_Modules/Avahi.nix
     ./Modules/Generic_Modules/bat.nix
-    ./Modules/Generic_Modules/BlueZ+Blueman.nix
+    ./Modules/Generic_Modules/BlueZ+MPRIS_Proxy+Blueman.nix
     ./Modules/Generic_Modules/Boot_Graphics_Resource_Table.nix
     ./Modules/Generic_Modules/brightnessctl.nix
     ./Modules/Generic_Modules/Catppuccin.nix
@@ -20,7 +20,6 @@
     ./Modules/Generic_Modules/Cine.nix
     ./Modules/Generic_Modules/cliphist.nix
     ./Modules/Generic_Modules/Cockpit.nix
-    ./Modules/Generic_Modules/Codeberg.nix
     ./Modules/Generic_Modules/Contour.nix
     ./Modules/Generic_Modules/Coreutils.nix
     ./Modules/Generic_Modules/CPU-X.nix
@@ -36,30 +35,31 @@
     ./Modules/Generic_Modules/Fcitx_5+OpenBangla_Keyboard.nix
     ./Modules/Generic_Modules/fdroidcl.nix
     ./Modules/Generic_Modules/FFmpeg.nix
-    ./Modules/Generic_Modules/File_Systems+KDE_Partition_Manager.nix
-    ./Modules/Generic_Modules/Firefox.nix
-    ./Modules/Generic_Modules/Firmwares.nix
+    ./Modules/Generic_Modules/File_Systems+PAM_Mount+KDE_Partition_Manager.nix
+    ./Modules/Generic_Modules/Firefox_Developer_Edition.nix
     ./Modules/Generic_Modules/Flutter+Android_SDK+Java.nix
-    ./Modules/Generic_Modules/Fonts.nix
+    ./Modules/Generic_Modules/Fonts+Font_Manager.nix
     ./Modules/Generic_Modules/fprintd.nix
     ./Modules/Generic_Modules/FUSE.nix
+    ./Modules/Generic_Modules/fwupd+Host-Loaded_Firmwares.nix
+    ./Modules/Generic_Modules/Git_Codeberg.nix
+    ./Modules/Generic_Modules/Git_GitHub.nix
+    ./Modules/Generic_Modules/Git_GitLab.nix
     ./Modules/Generic_Modules/Git.nix
-    ./Modules/Generic_Modules/GitHub.nix
-    ./Modules/Generic_Modules/GitLab.nix
     ./Modules/Generic_Modules/GNOME_Keyring.nix
     ./Modules/Generic_Modules/GNU_Bash+Ghost.nix
     ./Modules/Generic_Modules/GNU_GRand_Unified_Bootloader.nix
     ./Modules/Generic_Modules/GNU_nano.nix
-    ./Modules/Generic_Modules/GnuPG+PCSC.nix
+    ./Modules/Generic_Modules/GnuPG+GnuPG_Agent+PCSC.nix
     ./Modules/Generic_Modules/GPSd.nix
     ./Modules/Generic_Modules/Graphics.nix
     ./Modules/Generic_Modules/GTK.nix
     ./Modules/Generic_Modules/Hardinfo2.nix
     ./Modules/Generic_Modules/Home_Manager.nix
     ./Modules/Generic_Modules/hypridle.nix
-    ./Modules/Generic_Modules/Hyprland.nix
+    ./Modules/Generic_Modules/Hyprland+nwg-displays.nix
     ./Modules/Generic_Modules/hyprlock.nix
-    ./Modules/Generic_Modules/hyprpaper.nix
+    ./Modules/Generic_Modules/hyprpaper+Wallpaper_File.nix
     ./Modules/Generic_Modules/Hyprshot.nix
     ./Modules/Generic_Modules/i18n.nix
     ./Modules/Generic_Modules/I2C.nix
@@ -68,23 +68,23 @@
     ./Modules/Generic_Modules/ImHex.nix
     ./Modules/Generic_Modules/Jellyfin.nix
     ./Modules/Generic_Modules/KeePassXC.nix
+    ./Modules/Generic_Modules/Kernel_Virtual_Machine+libvirt+QEMU+SPICE+Virtual_Machine_Manager.nix
     ./Modules/Generic_Modules/Kernel.nix
     ./Modules/Generic_Modules/Kubernetes+etcd+flannel+containerd.nix
     ./Modules/Generic_Modules/LibreOffice.nix
-    ./Modules/Generic_Modules/libvirt.nix
     ./Modules/Generic_Modules/LocalSend.nix
     ./Modules/Generic_Modules/logrotate.nix
     ./Modules/Generic_Modules/Loupe.nix
-    ./Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu.nix
+    ./Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu+Gamepad.nix
     ./Modules/Generic_Modules/MariaDB.nix
     ./Modules/Generic_Modules/Model_Context_Protocol_Servers.nix
-    ./Modules/Generic_Modules/MultiMediaCard.nix
-    ./Modules/Generic_Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System.nix
-    ./Modules/Generic_Modules/NetworkManager+wpa_supplicant.nix
+    ./Modules/Generic_Modules/MultiMediaCard+Fight_Flash_Fraud.nix
+    ./Modules/Generic_Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System+Thumbnailers.nix
+    ./Modules/Generic_Modules/NetworkManager+wpa_supplicant+NetworkManager_Applet.nix
     ./Modules/Generic_Modules/nftables.nix
     ./Modules/Generic_Modules/nix-index.nix
     ./Modules/Generic_Modules/nix-ld.nix
-    ./Modules/Generic_Modules/Nix+NixOS.nix
+    ./Modules/Generic_Modules/Nix+nixpkgs+NixOS.nix
     ./Modules/Generic_Modules/Nocturne.nix
     ./Modules/Generic_Modules/Non-Volatile_Memory_Express.nix
     ./Modules/Generic_Modules/nwg-bar.nix
@@ -93,24 +93,24 @@
     ./Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix
     ./Modules/Generic_Modules/OpenDM.nix
     ./Modules/Generic_Modules/OpenSSH.nix
-    ./Modules/Generic_Modules/PAM_Mount.nix
     ./Modules/Generic_Modules/Papers.nix
     ./Modules/Generic_Modules/PHP.nix
     ./Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix
     ./Modules/Generic_Modules/Playerctl.nix
     ./Modules/Generic_Modules/Plymouth.nix
     ./Modules/Generic_Modules/Podman+Ghostunnel.nix
-    ./Modules/Generic_Modules/polkit.nix
+    ./Modules/Generic_Modules/polkit+Soteria.nix
     ./Modules/Generic_Modules/PostgreSQL.nix
     ./Modules/Generic_Modules/Python.nix
     ./Modules/Generic_Modules/qBittorrent.nix
-    ./Modules/Generic_Modules/Qt.nix
+    ./Modules/Generic_Modules/Qt+qt6ct+qt5ct+Kvantum.nix
     ./Modules/Generic_Modules/Resources.nix
     ./Modules/Generic_Modules/Rofi.nix
     ./Modules/Generic_Modules/rtl-sdr.nix
+    ./Modules/Generic_Modules/Scanner_Access_Now_Easy+ipp-usb.nix
     ./Modules/Generic_Modules/Simple_Desktop_Display_Manager.nix
     ./Modules/Generic_Modules/Small_Computer_System_Interface.nix
-    ./Modules/Generic_Modules/smartd.nix
+    ./Modules/Generic_Modules/smartd+systembus-notify.nix
     ./Modules/Generic_Modules/Starship.nix
     ./Modules/Generic_Modules/Sudo.nix
     ./Modules/Generic_Modules/SwayNotificationCenter.nix
@@ -121,8 +121,8 @@
     ./Modules/Generic_Modules/systemd-resolved.nix
     ./Modules/Generic_Modules/systemd.nix
     ./Modules/Generic_Modules/Tailscale.nix
+    ./Modules/Generic_Modules/The_Onion_Router.nix
     ./Modules/Generic_Modules/TLS_Certificate_Files.nix
-    ./Modules/Generic_Modules/Tor.nix
     ./Modules/Generic_Modules/Trusted_Platform_Module.nix
     ./Modules/Generic_Modules/udev.nix
     ./Modules/Generic_Modules/UDisks2+udiskie.nix
@@ -132,7 +132,7 @@
     ./Modules/Generic_Modules/UPower+systemd-logind+poweralertd.nix
     ./Modules/Generic_Modules/Users.nix
     ./Modules/Generic_Modules/Ventoy.nix
-    ./Modules/Generic_Modules/Virtual_Console.nix
+    ./Modules/Generic_Modules/Virtual_Console+vlock.nix
     ./Modules/Generic_Modules/vivid.nix
     ./Modules/Generic_Modules/VSCodium.nix
     ./Modules/Generic_Modules/Waybar.nix

@@ -18,7 +18,6 @@
       );
       plugins = with pkgs; [
         cockpit-files
-        cockpit-zfs
       ];
 
       port = 9090;
