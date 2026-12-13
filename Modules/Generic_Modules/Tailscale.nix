@@ -5,6 +5,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     services.tailscale = {
       enable = true;

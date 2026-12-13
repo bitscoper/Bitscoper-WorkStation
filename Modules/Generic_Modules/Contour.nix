@@ -2,12 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
-  transitionDuration,
   ...
 }:
 {
+  _class = "nixos";
+
   options = {
     customOptions = {
       nameOfExecutableOfTerminalEmulator = pkgs.lib.mkOption {
@@ -160,8 +160,8 @@
 
                   size_indicator_on_resize: true
                   margins:
-                    horizontal: ${pkgs.lib.toString (builtins.floor designFactor)}
-                    vertical: ${pkgs.lib.toString (builtins.floor designFactor)}
+                    horizontal: ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}
+                    vertical: ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}
                   show_title_bar: true
                   status_line:
                     display: none
@@ -183,7 +183,7 @@
                     shape: bar
                     blinking: true
                   cursor_motion_animation_duration: ${
-                    pkgs.lib.toString (builtins.floor (transitionDuration / 2.0))
+                    pkgs.lib.toString (builtins.floor (config.customOptions.factorOfTransitionDuration / 2.0))
                   }
                   blink_style: smooth
 
@@ -193,7 +193,7 @@
                   momentum_scrolling: true
 
                   screen_transition_style: fade
-                  screen_transition_duration: ${pkgs.lib.toString transitionDuration}
+                  screen_transition_duration: ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}
 
                   link_detection:
                     primary_screen:

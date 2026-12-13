@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     home-manager.sharedModules = [
       {

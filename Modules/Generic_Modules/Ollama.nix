@@ -5,6 +5,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     services.ollama = {
       enable = true;

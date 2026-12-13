@@ -8,6 +8,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   options = {
     customOptions.passwords = {
       password_1 = pkgs.lib.mkOption {

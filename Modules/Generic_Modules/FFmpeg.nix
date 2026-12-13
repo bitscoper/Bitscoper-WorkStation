@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     environment.systemPackages = with pkgs; [
       ffpb

@@ -2,11 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     home-manager.sharedModules = [
       {
@@ -31,7 +32,7 @@
             modes = "run";
 
             font = "${config.customOptions.namesOfPreferredFonts.sansSerif} ${
-              pkgs.lib.toString (builtins.floor (designFactor * 1.5))
+              pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5))
             }";
             show-icons = false; # For dmenu
             icon-theme = config.home-manager.users.normal.gtk.iconTheme.name;
@@ -95,9 +96,13 @@
 
               window = {
                 border = makeLiteral "1px";
-                border-radius = makeLiteral "${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px";
+                border-radius = makeLiteral "${
+                  pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))
+                }px";
                 border-color = makeLiteral "@surface2";
-                padding = makeLiteral "${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px";
+                padding = makeLiteral "${
+                  pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))
+                }px";
               };
 
               mainbox = {
@@ -106,12 +111,16 @@
               };
 
               inputbar = {
-                margin = makeLiteral "0px 0px ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px 0px";
+                margin = makeLiteral "0px 0px ${
+                  pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))
+                }px 0px";
                 border = makeLiteral "1px";
-                border-radius = makeLiteral "${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px";
+                border-radius = makeLiteral "${
+                  pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))
+                }px";
                 border-color = makeLiteral "@surface2";
                 background-color = makeLiteral "@mantle";
-                padding = makeLiteral "${pkgs.lib.toString (builtins.floor designFactor)}px";
+                padding = makeLiteral "${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px";
                 spacing = makeLiteral "0px";
                 children = map makeLiteral [
                   "prompt"
@@ -172,7 +181,9 @@
               };
 
               message = {
-                margin = makeLiteral "0px 0px ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px 0px";
+                margin = makeLiteral "0px 0px ${
+                  pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))
+                }px 0px";
                 border = makeLiteral "0px";
                 padding = makeLiteral "0px";
               };
@@ -187,13 +198,15 @@
                 border = makeLiteral "0px";
                 scrollbar = true;
                 padding = makeLiteral "0px";
-                spacing = makeLiteral "${pkgs.lib.toString (builtins.floor designFactor)}px";
+                spacing = makeLiteral "${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px";
               };
 
               element = {
                 border = makeLiteral "0px";
-                border-radius = makeLiteral "${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px";
-                padding = makeLiteral "${pkgs.lib.toString (builtins.floor designFactor)}px";
+                border-radius = makeLiteral "${
+                  pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))
+                }px";
+                padding = makeLiteral "${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px";
                 spacing = makeLiteral "0px";
                 cursor = makeLiteral "pointer";
               };
@@ -244,7 +257,7 @@
               };
 
               element-icon = {
-                margin = makeLiteral "0px ${pkgs.lib.toString (builtins.floor designFactor)} 0px 0px";
+                margin = makeLiteral "0px ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)} 0px 0px";
                 background-color = makeLiteral "transparent";
                 size = makeLiteral "1.0000em";
                 text-color = makeLiteral "inherit";
@@ -259,13 +272,13 @@
               };
 
               scrollbar = {
-                width = makeLiteral "${pkgs.lib.toString (builtins.floor designFactor)}px";
+                width = makeLiteral "${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px";
                 border = makeLiteral "1px";
-                border-radius = makeLiteral "${pkgs.lib.toString (builtins.floor designFactor)}px";
+                border-radius = makeLiteral "${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px";
                 border-color = makeLiteral "@surface1";
                 background-color = makeLiteral "@mantle";
                 padding = makeLiteral "0px";
-                handle-width = makeLiteral "${pkgs.lib.toString (builtins.floor designFactor)}px";
+                handle-width = makeLiteral "${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px";
                 handle-color = makeLiteral "@lavender";
                 cursor = makeLiteral "pointer";
               };

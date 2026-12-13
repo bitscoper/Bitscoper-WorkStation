@@ -5,6 +5,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     hardware.i2c.enable = true;
 

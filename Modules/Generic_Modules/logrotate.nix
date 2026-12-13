@@ -4,6 +4,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     services.logrotate = {
       enable = true;

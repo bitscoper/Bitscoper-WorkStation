@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     i18n = {
       defaultCharset = "UTF-8";

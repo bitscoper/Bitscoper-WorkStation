@@ -5,6 +5,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     nixpkgs.overlays = [
       (final: previous: {

@@ -2,11 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     services.displayManager = {
       enable = true;
@@ -45,7 +46,7 @@
       background = config.customOptions.pathOfWallpaperFile;
 
       font = config.customOptions.namesOfPreferredFonts.sansSerif;
-      fontSize = pkgs.lib.toString (builtins.floor (designFactor * 1.5));
+      fontSize = pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5));
 
       loginBackground = true;
       userIcon = true;

@@ -8,6 +8,8 @@ let
   catppuccinFlake = builtins.getFlake "github:catppuccin/nix/main";
 in
 {
+  _class = "nixos";
+
   imports = [
     catppuccinFlake.nixosModules.catppuccin
   ];

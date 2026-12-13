@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot = {
       extraModulePackages = with config.boot.kernelPackages; [
@@ -32,5 +34,7 @@
         }
       );
     };
+
+    powerManagement.enable = true;
   };
 }

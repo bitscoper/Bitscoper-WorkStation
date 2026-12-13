@@ -2,11 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     programs.hyprlock = {
       enable = true;
@@ -73,7 +74,7 @@
 
                 text_align = "center";
                 font_family = config.customOptions.namesOfPreferredFonts.sansSerif;
-                font_size = builtins.floor (designFactor * 8.0);
+                font_size = builtins.floor (config.customOptions.factorOfSize * 8.0);
                 color = "\$text";
                 text = "\$TIME12";
               }
@@ -90,7 +91,7 @@
 
                 text_align = "center";
                 font_family = config.customOptions.namesOfPreferredFonts.sansSerif;
-                font_size = builtins.floor (designFactor * 1.5);
+                font_size = builtins.floor (config.customOptions.factorOfSize * 1.5);
                 color = "\$lavender";
                 text = "\$FPRINTPROMPT";
               }
@@ -107,10 +108,10 @@
                   )
                 }";
 
-                size = "${pkgs.lib.toString (builtins.floor (designFactor * 42.0))}, ${
-                  pkgs.lib.toString (builtins.floor (designFactor * 6.0))
+                size = "${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 42.0))}, ${
+                  pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 6.0))
                 }";
-                rounding = builtins.floor (designFactor * 2.0);
+                rounding = builtins.floor (config.customOptions.factorOfSize * 2.0);
                 outline_thickness = 1;
                 outer_color = "\$surface2";
                 shadow_passes = 0; # 0 = Disabled

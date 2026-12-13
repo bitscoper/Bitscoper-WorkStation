@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     programs.nix-index = {
       package = pkgs.nix-index;

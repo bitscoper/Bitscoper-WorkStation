@@ -5,6 +5,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot.kernelModules = [
       "ahci" # lsmod | grep ahci

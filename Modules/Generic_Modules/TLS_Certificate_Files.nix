@@ -51,6 +51,8 @@ let
       '';
 in
 {
+  _class = "nixos";
+
   options = {
     customOptions.pathsOfTlsCertificateFiles = {
       caCertificate = pkgs.lib.mkOption {

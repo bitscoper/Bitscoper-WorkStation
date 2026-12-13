@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     networking = {
       nameservers = pkgs.lib.mkForce [

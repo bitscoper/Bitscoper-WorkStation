@@ -5,7 +5,11 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
+    services.logind.settings.Login.KillUserProcesses = true;
+
     users = {
       manageLingering = true;
 

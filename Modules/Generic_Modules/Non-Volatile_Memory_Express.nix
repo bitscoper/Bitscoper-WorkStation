@@ -5,6 +5,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot.kernelModules = [
       "nvme" # lsmod | grep nvme

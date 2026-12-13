@@ -8,6 +8,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     hardware = {
       enableAllFirmware = config.nixpkgs.config.allowUnfree;

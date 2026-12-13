@@ -5,6 +5,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     environment.systemPackages = with pkgs; [
       (papers.override {

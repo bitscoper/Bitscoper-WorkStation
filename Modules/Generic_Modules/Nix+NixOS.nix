@@ -16,6 +16,8 @@ let
   #     };
 in
 {
+  _class = "nixos";
+
   config = {
     nix = {
       enable = true;

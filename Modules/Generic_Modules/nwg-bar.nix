@@ -2,12 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
-  transitionDuration,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     nixpkgs.overlays = [
       (final: previous: {
@@ -99,7 +99,6 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      hyprshutdown
       nwg-bar
     ];
 
@@ -150,7 +149,7 @@
                   "icon": "system-reboot-symbolic"
                 }
               ]
-            ''; # FIXME: hyprshutdown Does Not Work
+            '';
 
             target = "nwg-bar/bar.json";
             executable = false;
@@ -191,7 +190,7 @@
 
               * {
                 font-family: ${config.customOptions.namesOfPreferredFonts.sansSerif};
-                font-size: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
+                font-size: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))}px;
               }
 
               window,
@@ -202,24 +201,24 @@
 
               #inner-box {
                 border: 1px solid @surface2;
-                border-radius: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
+                border-radius: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))}px;
                 background-color: @base;
               }
 
               button {
-                margin: ${pkgs.lib.toString (builtins.floor designFactor)}px ${pkgs.lib.toString (builtins.floor designFactor)}px ${pkgs.lib.toString (builtins.floor designFactor)}px 0px;
+                margin: ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px 0px;
                 box-shadow: none;
                 border: none;
-                border-radius: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
+                border-radius: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))}px;
                 background-color: @mantle;
-                padding-top: ${pkgs.lib.toString (builtins.floor designFactor)}px;
-                padding-bottom: ${pkgs.lib.toString (builtins.floor (designFactor * 1.5))}px;
+                padding-top: ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px;
+                padding-bottom: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5))}px;
                 color: @text;
-                transition: background-color ${pkgs.lib.toString transitionDuration}ms, color ${pkgs.lib.toString transitionDuration}ms;
+                transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms, color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
               }
 
               button:first-child {
-                margin-left: ${pkgs.lib.toString (builtins.floor designFactor)}px;
+                margin-left: ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px;
               }
 
               button:hover,
@@ -233,7 +232,7 @@
                 border: none;
                 background-color: transparent;
                 color: @text;
-                transition: color ${pkgs.lib.toString transitionDuration}ms;
+                transition: color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
               }
 
               button:hover image,

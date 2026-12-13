@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   options = {
     customOptions.pathOfWallpaperFile = pkgs.lib.mkOption {
       type = pkgs.lib.types.str;

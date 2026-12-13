@@ -4,6 +4,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     services.smartd = {
       enable = true;

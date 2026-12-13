@@ -6,13 +6,15 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     environment.systemPackages =
       with pkgs;
       [
-        # darling-dmg # BUG: Marked as Broken
-        # python314Packages.pymobiledevice3 # BUG: Marked as Broken
         acl
+        acpica-tools
+        acpidump-all
         addlicense
         aegisub
         aide
@@ -189,7 +191,6 @@
         raider
         rdap
         rp-pppoe
-        rpi-imager
         runme
         sbom2dot
         schroedinger
@@ -285,6 +286,11 @@
           useQt = false;
         })
 
+        (handbrake.override {
+          useFdk = true;
+          useGtk = true;
+        })
+
         (testdisk-qt.override {
           enableExtFs = true;
           enableNtfs = true;
@@ -301,6 +307,7 @@
       ]
 
       ++ (with pkgs.kdePackages; [
+        audex
         kalgebra
         kalzium
         kcachegrind

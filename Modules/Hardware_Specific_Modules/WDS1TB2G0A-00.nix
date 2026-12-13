@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot.supportedFilesystems.ntfs = true;
 

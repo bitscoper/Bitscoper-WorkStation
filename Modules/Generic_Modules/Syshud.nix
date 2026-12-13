@@ -1,11 +1,13 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   pkgs,
-  transitionDuration,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     home-manager.sharedModules = [
       {
@@ -20,7 +22,7 @@
             position = "bottom";
             orientation = "h";
             show-percentage = true;
-            transition-time = transitionDuration;
+            transition-time = config.customOptions.factorOfTransitionDuration;
             timeout = 2; # 2 Seconds
           };
         };

@@ -9,6 +9,8 @@ let
   currentTime = pkgs.lib.toString (builtins.currentTime);
 in
 {
+  _class = "nixos";
+
   options = {
     customOptions.lutris = {
       hardwareSpecificPaths = {

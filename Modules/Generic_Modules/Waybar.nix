@@ -2,12 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
-  transitionDuration,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     programs.waybar = {
       enable = !config.home-manager.users.normal.programs.waybar.enable;
@@ -63,13 +63,13 @@
               exclusive = true;
               layer = "top";
               passthrough = false;
-              margin-top = builtins.floor (designFactor / 2.0);
-              margin-right = builtins.floor (designFactor / 2.0);
+              margin-top = builtins.floor (config.customOptions.factorOfSize / 2.0);
+              margin-right = builtins.floor (config.customOptions.factorOfSize / 2.0);
               margin-bottom = 0;
-              margin-left = builtins.floor (designFactor / 2.0);
+              margin-left = builtins.floor (config.customOptions.factorOfSize / 2.0);
 
               fixed-center = true;
-              spacing = builtins.floor (designFactor / 2.0);
+              spacing = builtins.floor (config.customOptions.factorOfSize / 2.0);
 
               modules-left = [
                 "group/backlight-and-idle-inhibitor"
@@ -100,7 +100,7 @@
                 drawer = {
                   click-to-reveal = false;
                   transition-left-to-right = true;
-                  transition-duration = transitionDuration;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
                 };
                 orientation = "inherit";
               };
@@ -155,7 +155,7 @@
                 drawer = {
                   click-to-reveal = false;
                   transition-left-to-right = true;
-                  transition-duration = transitionDuration;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
                 };
                 orientation = "inherit";
               };
@@ -218,7 +218,7 @@
                 tooltip-format-enumerate-connected = "\n\tAddress: {device_address} ({device_address_type})\n\tAlias: {device_alias}";
                 tooltip-format-enumerate-connected-battery = "\n\tAddress: {device_address} ({device_address_type})\n\tAlias: {device_alias}\n\tBattery: {device_battery_percentage}%";
 
-                on-click = "uwsm-app -- io.github.kaii_lb.Overskride.desktop";
+                on-click = "uwsm-app -- blueman-manager.desktop";
               };
 
               battery = {
@@ -261,7 +261,7 @@
                 drawer = {
                   click-to-reveal = false;
                   transition-left-to-right = true;
-                  transition-duration = transitionDuration;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
                 };
                 orientation = "inherit";
               };
@@ -313,7 +313,7 @@
                 drawer = {
                   click-to-reveal = false;
                   transition-left-to-right = true;
-                  transition-duration = transitionDuration;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
                 };
                 orientation = "inherit";
               };
@@ -368,7 +368,7 @@
                 drawer = {
                   click-to-reveal = false;
                   transition-left-to-right = true;
-                  transition-duration = transitionDuration;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
                 };
                 orientation = "inherit";
               };
@@ -452,8 +452,8 @@
               tray = {
                 show-passive-items = true;
                 reverse-direction = false;
-                icon-size = builtins.floor (designFactor * 1.5);
-                spacing = builtins.floor (designFactor / 2.0);
+                icon-size = builtins.floor (config.customOptions.factorOfSize * 1.5);
+                spacing = builtins.floor (config.customOptions.factorOfSize / 2.0);
               };
 
               gamemode = {
@@ -476,7 +476,7 @@
                 drawer = {
                   click-to-reveal = false;
                   transition-left-to-right = false;
-                  transition-duration = transitionDuration;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
                 };
                 orientation = "inherit";
               };
@@ -486,7 +486,7 @@
                 active-first = false;
                 sort-by-app-id = false;
                 format = "{icon}";
-                icon-size = builtins.floor (designFactor * 1.5);
+                icon-size = builtins.floor (config.customOptions.factorOfSize * 1.5);
                 markup = true;
 
                 tooltip = true;
@@ -514,7 +514,7 @@
           style = ''
             * {
               font-family: ${config.customOptions.namesOfPreferredFonts.sansSerif};
-              font-size: ${pkgs.lib.toString (builtins.floor (designFactor * 1.5))}px;
+              font-size: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5))}px;
               font-weight: 500; /* Medium */
             }
 
@@ -548,11 +548,11 @@
             #custom-swaynotificationcenter,
             #gamemode {
               border: 1px solid @surface1;
-              border-radius: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
+              border-radius: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))}px;
               background-color: @mantle;
               padding: ${
-                pkgs.lib.toString (builtins.floor (designFactor / 4.0))
-              }px ${pkgs.lib.toString (builtins.floor designFactor)}px;
+                pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 4.0))
+              }px ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px;
               color: @lavender;
             }
 
@@ -562,7 +562,7 @@
             #temperature,
             #disk,
             #user {
-              margin-left: ${pkgs.lib.toString (builtins.floor (designFactor / 2.0))}px;
+              margin-left: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))}px;
             }
 
             #backlight,
@@ -574,7 +574,7 @@
             #clock,
             #user,
             #custom-swaynotificationcenter {
-              transition: background-color ${pkgs.lib.toString transitionDuration}ms;
+              transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
             }
 
             #idle_inhibitor,
@@ -584,7 +584,7 @@
             #network,
             #systemd-failed-units,
             #gamemode {
-              transition: background-color ${pkgs.lib.toString transitionDuration}ms, color ${pkgs.lib.toString transitionDuration}ms;
+              transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms, color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
             }
 
             #idle_inhibitor.deactivated {
@@ -692,25 +692,25 @@
 
             #workspaces button,
             #taskbar button {
-              margin: 0px ${pkgs.lib.toString (builtins.floor (designFactor / 4.0))}px 0px ${
-                pkgs.lib.toString (builtins.floor (designFactor / 4.0))
-              }px;
+              margin: 0px ${
+                pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 4.0))
+              }px 0px ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 4.0))}px;
               border: 1px solid @surface1;
-              border-radius: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
+              border-radius: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))}px;
               background-color: @mantle;
               padding: 0px;
               color: @lavender;
-              transition: background-color ${pkgs.lib.toString transitionDuration}ms, color ${pkgs.lib.toString transitionDuration}ms;
+              transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms, color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
             }
 
             #workspaces button {
-              padding: 0px ${pkgs.lib.toString (builtins.floor (designFactor / 2.0))}px 0px ${
-                pkgs.lib.toString (builtins.floor (designFactor / 2.0))
-              }px;
+              padding: 0px ${
+                pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))
+              }px 0px ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))}px;
             }
 
             button * {
-              padding: 0px ${pkgs.lib.toString (builtins.floor (designFactor / 4))}px;
+              padding: 0px ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 4))}px;
             }
 
             #workspaces button.active,
@@ -729,10 +729,10 @@
 
             #tray > widget {
               border: 1px solid @surface1;
-              border-radius: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
+              border-radius: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))}px;
               background-color: @mantle;
               color: @lavender;
-              transition: background-color ${pkgs.lib.toString transitionDuration}ms, color ${pkgs.lib.toString transitionDuration}ms;
+              transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms, color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
             }
 
             #tray > widget.passive {
@@ -754,7 +754,7 @@
             }
 
             #tray image {
-              padding: 0px ${pkgs.lib.toString (builtins.floor designFactor)}px 0px ${pkgs.lib.toString (builtins.floor designFactor)}px;
+              padding: 0px ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px 0px ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px;
             }
           '';
         };

@@ -2,10 +2,11 @@
 
 {
   config,
-  designFactor,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     home-manager.sharedModules = [
       {
@@ -16,7 +17,7 @@
 
           name = "catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}-cursors";
           # package = config.catppuccin.sources.cursors."${config.catppuccin.flavor}${pkgs.lib.toSentenceCase config.catppuccin.accent}"; # Already Defined by Catppuccin
-          size = builtins.floor (designFactor * 3.0);
+          size = builtins.floor (config.customOptions.factorOfSize * 3.0);
 
           x11.enable = config.programs.hyprland.xwayland.enable;
 

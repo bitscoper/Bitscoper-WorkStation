@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot = {
       kernel = {
@@ -28,14 +30,33 @@
 
       hardwareScan = true;
 
+      initrd = {
+        enable = true;
+
+        kernelModules = config.boot.kernelModules;
+
+        network.enable = false;
+      };
+
       kexec.enable = false;
     };
 
-    security.lockKernelModules = false;
+    security = {
+      lockKernelModules = false;
+      enableWrappers = true;
+    };
 
     systemd.tmpfiles.rules = [
       "L+ /lib/modules/ - - - - /run/current-system/kernel-modules/lib/modules/"
     ];
+
+    hardware.block = {
+      defaultScheduler = "none";
+      defaultSchedulerRotational = "bfq";
+      defaultSchedulerExclude = "loop[0-9]*";
+    };
+
+    networking.enableIPv6 = true;
 
     environment.systemPackages =
       with pkgs;

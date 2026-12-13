@@ -2,11 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
   ...
 }:
 {
+  _class = "nixos";
+
   options = {
     customOptions.namesOfPreferredFonts = {
       sansSerif = pkgs.lib.mkOption {
@@ -143,7 +144,7 @@
           font = {
             name = config.customOptions.namesOfPreferredFonts.sansSerif;
             package = pkgs.nerd-fonts.noto;
-            size = builtins.floor (designFactor * 1.5);
+            size = builtins.floor (config.customOptions.factorOfSize * 1.5);
           };
 
           gtk4.font = {
@@ -168,11 +169,11 @@
         qt = {
           qt6ctSettings.Fonts = {
             general = "\"${config.customOptions.namesOfPreferredFonts.sansSerif},${
-              pkgs.lib.toString (builtins.floor (designFactor * 1.5))
+              pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5))
             },-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0\"";
 
             fixed = "\"${config.customOptions.namesOfPreferredFonts.monospace},${
-              pkgs.lib.toString (builtins.floor (designFactor * 1.5))
+              pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5))
             },-1,5,400,0,0,0,0,0,0,0,0,0,0,1,Regular,0,0\"";
           };
 

@@ -6,7 +6,16 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
+    services.udisks2 = {
+      enable = true;
+      package = pkgs.udisks;
+
+      mountOnMedia = false;
+    };
+
     home-manager.sharedModules = [
       {
         _class = "homeManager";

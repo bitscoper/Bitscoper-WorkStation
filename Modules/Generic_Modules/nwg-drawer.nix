@@ -2,12 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
-  transitionDuration,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     nixpkgs.overlays = [
       (final: previous: {
@@ -67,7 +67,7 @@
 
             * {
               font-family: ${config.customOptions.namesOfPreferredFonts.sansSerif};
-              font-size: ${pkgs.lib.toString (builtins.floor (designFactor * 2.0))}px;
+              font-size: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))}px;
             }
 
             window {
@@ -76,21 +76,21 @@
             }
 
             entry {
-              margin-bottom: ${pkgs.lib.toString (builtins.floor (designFactor * 3.0))}px;
+              margin-bottom: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 3.0))}px;
               border: 1px solid @surface2;
               background-color: @mantle;
             }
 
             #pinned-box {
               border-bottom: 1px solid @surface1;
-              padding-bottom: ${pkgs.lib.toString (builtins.floor designFactor)}px;
+              padding-bottom: ${pkgs.lib.toString (builtins.floor config.customOptions.factorOfSize)}px;
             }
 
             button {
               box-shadow: none;
               border: none;
               background: none;
-              transition: background-color ${pkgs.lib.toString transitionDuration}ms, color ${pkgs.lib.toString transitionDuration}ms;
+              transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms, color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
             }
 
             button:hover,

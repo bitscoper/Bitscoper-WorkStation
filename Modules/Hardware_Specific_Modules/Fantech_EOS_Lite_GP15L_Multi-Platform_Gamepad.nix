@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot.kernelParams = [
       "usbcore.quirks=2563:028e:r"

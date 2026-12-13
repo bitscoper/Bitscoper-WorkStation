@@ -8,6 +8,8 @@ let
   homeManagerFlake = builtins.getFlake "github:nix-community/home-manager/master";
 in
 {
+  _class = "nixos";
+
   imports = [
     homeManagerFlake.nixosModules.home-manager
   ];

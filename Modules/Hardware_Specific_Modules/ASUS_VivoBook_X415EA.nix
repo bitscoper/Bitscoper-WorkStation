@@ -8,6 +8,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   options = {
     customOptions.hardwareSpecificConfiguration.screen = {
       width = pkgs.lib.mkOption {

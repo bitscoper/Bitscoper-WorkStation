@@ -2,11 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
   ...
 }:
 {
+  _class = "nixos";
+
   options = {
     customOptions.commandsOnStartOfHyprland = pkgs.lib.mkOption {
       type = pkgs.lib.types.listOf pkgs.lib.types.str;
@@ -69,15 +70,15 @@
 
                 layout = "dwindle";
 
-                gaps_in = builtins.floor (designFactor / 4.0);
+                gaps_in = builtins.floor (config.customOptions.factorOfSize / 4.0);
                 gaps_out = {
-                  top = builtins.floor (designFactor / 2.0);
-                  right = builtins.floor (designFactor / 2.0);
-                  bottom = builtins.floor (designFactor / 2.0);
-                  left = builtins.floor (designFactor / 2.0);
+                  top = builtins.floor (config.customOptions.factorOfSize / 2.0);
+                  right = builtins.floor (config.customOptions.factorOfSize / 2.0);
+                  bottom = builtins.floor (config.customOptions.factorOfSize / 2.0);
+                  left = builtins.floor (config.customOptions.factorOfSize / 2.0);
                 };
 
-                float_gaps = builtins.floor (designFactor / 2.0);
+                float_gaps = builtins.floor (config.customOptions.factorOfSize / 2.0);
 
                 border_size = 1;
                 "col.inactive_border" = pkgs.lib.mkLuaInline "colors.surface1";
@@ -94,8 +95,8 @@
                   enabled = true;
 
                   respect_gaps = true;
-                  monitor_gap = builtins.floor (designFactor / 2.0);
-                  window_gap = builtins.floor (designFactor / 2.0);
+                  monitor_gap = builtins.floor (config.customOptions.factorOfSize / 2.0);
+                  window_gap = builtins.floor (config.customOptions.factorOfSize / 2.0);
 
                   border_overlap = false;
                 };
@@ -113,7 +114,7 @@
                 };
 
                 border_part_of_window = true;
-                rounding = builtins.floor designFactor;
+                rounding = builtins.floor config.customOptions.factorOfSize;
                 rounding_power = 4.0; # 4.0 = Squircle
 
                 active_opacity = 1.0;
@@ -139,7 +140,7 @@
                   brightness = 1.0;
                   contrast = 1.0;
                   size = 1;
-                  passes = 2;
+                  passes = 3;
                   noise = 0.0;
                 };
 

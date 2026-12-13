@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     nixpkgs.config.permittedInsecurePackages = pkgs.lib.optionals config.nixpkgs.config.allowUnfree [
       "ventoy-1.1.18"

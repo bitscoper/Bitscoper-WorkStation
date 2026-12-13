@@ -4,6 +4,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     security.pam.mount = {
       enable = true;

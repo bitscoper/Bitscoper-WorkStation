@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     hardware.bluetooth = {
       enable = true;
@@ -77,47 +79,51 @@
       };
     };
 
-    services.pipewire.wireplumber.extraConfig.BlueZ = {
-      "monitor.bluez.properties" = {
-        "bluez5.enable-hw-volume" = true;
+    services = {
+      blueman.enable = true;
 
-        "bluez5.enable-sbc-xq" = true;
-        "bluez5.enable-msbc" = true;
+      pipewire.wireplumber.extraConfig.BlueZ = {
+        "monitor.bluez.properties" = {
+          "bluez5.enable-hw-volume" = true;
 
-        "bluez5.roles" = [
-          "a2dp_sink"
-          "a2dp_source"
-          "bap_sink"
-          "bap_source"
-          "hfp_ag"
-          "hfp_hf"
-          "hsp_ag"
-          "hsp_hs"
-        ];
+          "bluez5.enable-sbc-xq" = true;
+          "bluez5.enable-msbc" = true;
 
-        "bluez5.codecs" = [
-          "aac"
-          "aptx"
-          "aptx_hd"
-          "aptx_ll"
-          "aptx_ll_duplex"
-          "faststream"
-          "faststream_duplex"
-          "lc3"
-          "lc3plus_h3"
-          "ldac"
-          "opus_05"
-          "opus_05_51"
-          "opus_05_71"
-          "opus_05_duplex"
-          "opus_05_pro"
-          "sbc"
-          "sbc_xq"
-        ];
-      };
+          "bluez5.roles" = [
+            "a2dp_sink"
+            "a2dp_source"
+            "bap_sink"
+            "bap_source"
+            "hfp_ag"
+            "hfp_hf"
+            "hsp_ag"
+            "hsp_hs"
+          ];
 
-      "wireplumber.settings" = {
-        "bluetooth.autoswitch-to-headset-profile" = false;
+          "bluez5.codecs" = [
+            "aac"
+            "aptx"
+            "aptx_hd"
+            "aptx_ll"
+            "aptx_ll_duplex"
+            "faststream"
+            "faststream_duplex"
+            "lc3"
+            "lc3plus_h3"
+            "ldac"
+            "opus_05"
+            "opus_05_51"
+            "opus_05_71"
+            "opus_05_duplex"
+            "opus_05_pro"
+            "sbc"
+            "sbc_xq"
+          ];
+        };
+
+        "wireplumber.settings" = {
+          "bluetooth.autoswitch-to-headset-profile" = false;
+        };
       };
     };
 
@@ -125,9 +131,20 @@
       {
         _class = "homeManager";
 
-        services.mpris-proxy = {
-          enable = true;
-          package = config.hardware.bluetooth.package;
+        services = {
+          mpris-proxy = {
+            enable = true;
+            package = config.hardware.bluetooth.package;
+          };
+
+          blueman-applet = {
+            enable = config.services.blueman.enable;
+            package = (
+              pkgs.blueman.override {
+                withPulseAudio = config.services.pipewire.pulse.enable;
+              }
+            );
+          };
         };
       }
     ];
@@ -137,7 +154,6 @@
       bluez-tools
       obexftp
       openobex
-      overskride
     ];
   };
 }

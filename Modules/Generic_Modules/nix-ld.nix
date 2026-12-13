@@ -7,6 +7,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     programs.nix-ld = {
       enable = true;

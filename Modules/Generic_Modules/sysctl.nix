@@ -4,6 +4,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot.kernel.sysctl = {
       "dev.tty.ldisc_autoload" = 0;

@@ -2,11 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     gtk.iconCache.enable = true;
 
@@ -104,7 +105,7 @@
           "org/gnome/desktop/interface" = {
             gtk-enable-primary-paste = true;
             monospace-font-name = "${config.customOptions.namesOfPreferredFonts.monospace} ${
-              pkgs.lib.toString (builtins.floor (designFactor * 1.5))
+              pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5))
             }";
           };
 

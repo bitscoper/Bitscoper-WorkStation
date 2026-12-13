@@ -6,6 +6,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot.extraModulePackages = with config.boot.kernelPackages; [
       # openafs # FIXME: Build Failure
@@ -13,6 +15,8 @@
       apfs
       bcachefs
     ];
+
+    networking.hostId = builtins.substring 0 8 (builtins.hashString "sha256" config.networking.fqdn);
 
     services.fstrim.enable = false; # Will be Done Manually Instead
 
@@ -53,5 +57,10 @@
 
       (pkgs.lib.lowPrio ntfsprogs-plus)
     ];
+
+    programs.partition-manager = {
+      enable = true;
+      package = pkgs.kdePackages.partitionmanager;
+    };
   };
 }

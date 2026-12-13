@@ -57,6 +57,8 @@ let
       );
 in
 {
+  _class = "nixos";
+
   config = {
     nixpkgs.config.androidSDKCompositionFromTadFisher.accept_license =
       config.nixpkgs.config.allowUnfree;
@@ -76,6 +78,8 @@ in
       systemPackages =
         with pkgs;
         [
+          # darling-dmg # BUG: Marked as Broken
+          # python314Packages.pymobiledevice3 # BUG: Marked as Broken
           aapt
           clang_22
           clang-analyzer

@@ -2,11 +2,12 @@
 
 {
   config,
-  designFactor,
   pkgs,
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     home-manager.sharedModules = [
       {
@@ -23,7 +24,7 @@
           flavor = config.catppuccin.flavor;
 
           font = config.customOptions.namesOfPreferredFonts.sansSerif;
-          fontSize = pkgs.lib.toString (builtins.floor (designFactor * 1.5));
+          fontSize = pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5));
         };
       }
     ];

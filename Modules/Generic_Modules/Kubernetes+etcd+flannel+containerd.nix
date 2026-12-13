@@ -79,6 +79,8 @@ let
   ) config.services.kubernetes.addonManager.bootstrapAddons;
 in
 {
+  _class = "nixos";
+
   config = {
     virtualisation.containerd.enable = true;
 

@@ -30,12 +30,14 @@ let
         fi
 
         magick -size "$width"x"$height" xc:"#1e1e2e" "PNG:$out"
-      ''; # FIXME: Vanished
+      '';
 
   # It assumes that the background color of BGRT is black and that 16% fuzz is sufficient.
   # #1e1e2e: Base of Catppuccin Mocha
 in
 {
+  _class = "nixos";
+
   options = {
     customOptions.pathOfThemedBgrtPngFile = pkgs.lib.mkOption {
       type = pkgs.lib.types.str;

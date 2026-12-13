@@ -5,6 +5,8 @@
   ...
 }:
 {
+  _class = "nixos";
+
   config = {
     boot.kernelParams = [
       "rd.udev.log_level=err"
