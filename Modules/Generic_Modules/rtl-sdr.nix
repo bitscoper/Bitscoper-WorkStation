@@ -19,7 +19,7 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      gnss-sdr
+      # gnss-sdr
       gpredict
       noaa-apt
       qsstv

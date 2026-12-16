@@ -140,6 +140,7 @@
         linphonePackages.linphone-desktop
         linux-exploit-suggester
         livecaptions
+        lm_sensors
         logtop
         lorem
         lsb-release

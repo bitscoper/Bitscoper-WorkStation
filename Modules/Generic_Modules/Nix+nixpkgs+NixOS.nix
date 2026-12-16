@@ -36,7 +36,6 @@ in
         auto-optimise-store = true;
 
         trusted-users = [
-          "root"
           "@wheel"
         ];
 
@@ -47,16 +46,16 @@ in
         max-jobs = 1;
       };
 
-      gc.automatic = !config.programs.nh.enable;
-      optimise.automatic = false; # Will be Done Manually Instead
-
       daemon.enable = true;
       daemonIOSchedClass = "best-effort";
 
-      firewall.enable = false;
-
       checkConfig = true;
       checkAllErrors = true;
+
+      gc.automatic = !config.programs.nh.enable;
+      optimise.automatic = false; # Will be Done Manually Instead
+
+      firewall.enable = false;
     };
 
     nixpkgs.config = {

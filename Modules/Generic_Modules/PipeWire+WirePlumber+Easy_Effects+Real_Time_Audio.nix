@@ -9,13 +9,7 @@
   _class = "nixos";
 
   config = {
-    boot = {
-      kernelParams = [
-        "threadirqs"
-      ];
-
-      kernel.sysctl."vm.swappiness" = 10;
-    };
+    boot.kernel.sysctl."vm.swappiness" = 10;
 
     hardware.firmware = with pkgs; [
       alsa-firmware
@@ -63,7 +57,7 @@
       udev.extraRules = ''
         KERNEL=="rtc0", GROUP="audio"
         KERNEL=="hpet", GROUP="audio"
-        DEVPATH=="/devices/virtual/misc/cpu_dma_latency", OWNER="root", GROUP="audio", MODE="0660"
+        DEVPATH=="/devices/virtual/misc/cpu_dma_latency", OWNER="nobody", GROUP="audio", MODE="0660"
       '';
 
       das_watchdog.enable = true;

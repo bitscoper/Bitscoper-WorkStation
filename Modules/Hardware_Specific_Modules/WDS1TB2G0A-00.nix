@@ -29,7 +29,7 @@
     };
 
     systemd.tmpfiles.rules = [
-      "d /mnt/Common 0777 root root -"
+      "d /mnt/Common 0777 nobody nogroup -"
     ];
 
     customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles = "/mnt/Common/Installed_Game_Files/Common";

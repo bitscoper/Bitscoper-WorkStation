@@ -152,6 +152,8 @@
     ];
 
     security.pam.services.hyprlock = {
+      rootOK = false;
+
       unixAuth = true;
       fprintAuth = true;
 

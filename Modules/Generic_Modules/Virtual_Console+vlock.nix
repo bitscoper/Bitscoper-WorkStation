@@ -33,6 +33,8 @@
     security.pam = {
       services = {
         login = {
+          rootOK = false;
+
           unixAuth = true;
           fprintAuth = true;
 

@@ -347,6 +347,7 @@
               "terminal.integrated.gpuAcceleration" = "on";
               "terminal.integrated.initialHint" = false;
               "terminal.integrated.smoothScrolling" = true;
+              "terminal.integrated.stickyScroll.enabled" = false;
 
               "vscode-kubernetes.log-viewer.autorun" = true;
               "vscode-kubernetes.log-viewer.wrap" = true;

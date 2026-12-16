@@ -14,6 +14,10 @@
         cpupower
       ];
 
+      kernelModules = [
+        "coretemp"
+      ];
+
       kernelParams = [
         "mitigations=auto"
       ];

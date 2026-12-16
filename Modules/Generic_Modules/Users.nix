@@ -24,40 +24,25 @@
       enforceIdUniqueness = true;
       mutableUsers = true;
 
-      users = {
-        root = {
-          enable = true;
+      users.normal = {
+        enable = true;
 
-          isSystemUser = true;
-          isNormalUser = false;
-          createHome = true;
+        isSystemUser = false;
+        isNormalUser = true;
+        createHome = true;
 
-          linger = false;
-        };
+        extraGroups = [
+          "wheel"
+        ];
 
-        normal = {
-          enable = true;
+        linger = false;
 
-          isSystemUser = false;
-          isNormalUser = true;
-          createHome = true;
-
-          extraGroups = [
-            "wheel"
-          ];
-
-          linger = false;
-
-          useDefaultShell = true;
-        };
+        useDefaultShell = true;
       };
 
       motd = "Welcome to ${config.networking.fqdn}";
     };
 
-    home-manager.users = {
-      root = { }; # Enables
-      normal = { }; # Enables
-    };
+    home-manager.users.normal = { }; # Enables
   };
 }

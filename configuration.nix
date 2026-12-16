@@ -17,7 +17,6 @@
     ./Modules/Generic_Modules/Catppuccin.nix
     ./Modules/Generic_Modules/Central_Processing_Unit.nix
     ./Modules/Generic_Modules/chrony.nix
-    ./Modules/Generic_Modules/Cine.nix
     ./Modules/Generic_Modules/cliphist.nix
     ./Modules/Generic_Modules/Cockpit.nix
     ./Modules/Generic_Modules/Contour.nix
@@ -47,7 +46,7 @@
     ./Modules/Generic_Modules/Git_GitLab.nix
     ./Modules/Generic_Modules/Git.nix
     ./Modules/Generic_Modules/GNOME_Keyring.nix
-    ./Modules/Generic_Modules/GNU_Bash+Ghost.nix
+    ./Modules/Generic_Modules/GNU_Bash+Flyline.nix
     ./Modules/Generic_Modules/GNU_GRand_Unified_Bootloader.nix
     ./Modules/Generic_Modules/GNU_nano.nix
     ./Modules/Generic_Modules/GnuPG+GnuPG_Agent+PCSC.nix
@@ -66,18 +65,20 @@
     ./Modules/Generic_Modules/Icecast.nix
     ./Modules/Generic_Modules/iDevice.nix
     ./Modules/Generic_Modules/ImHex.nix
+    ./Modules/Generic_Modules/IRQ.nix
     ./Modules/Generic_Modules/Jellyfin.nix
     ./Modules/Generic_Modules/KeePassXC.nix
     ./Modules/Generic_Modules/Kernel_Virtual_Machine+libvirt+QEMU+SPICE+Virtual_Machine_Manager.nix
     ./Modules/Generic_Modules/Kernel.nix
     ./Modules/Generic_Modules/Kubernetes+etcd+flannel+containerd.nix
-    ./Modules/Generic_Modules/LibreOffice.nix
+    ./Modules/Generic_Modules/LibreOffice+Papers.nix
     ./Modules/Generic_Modules/LocalSend.nix
     ./Modules/Generic_Modules/logrotate.nix
-    ./Modules/Generic_Modules/Loupe.nix
+    ./Modules/Generic_Modules/Loupe+Nocturne+Cine.nix
     ./Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu+Gamepad.nix
     ./Modules/Generic_Modules/MariaDB.nix
     ./Modules/Generic_Modules/Model_Context_Protocol_Servers.nix
+    ./Modules/Generic_Modules/ModemManager.nix
     ./Modules/Generic_Modules/MultiMediaCard+Fight_Flash_Fraud.nix
     ./Modules/Generic_Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System+Thumbnailers.nix
     ./Modules/Generic_Modules/NetworkManager+wpa_supplicant+NetworkManager_Applet.nix
@@ -85,7 +86,6 @@
     ./Modules/Generic_Modules/nix-index.nix
     ./Modules/Generic_Modules/nix-ld.nix
     ./Modules/Generic_Modules/Nix+nixpkgs+NixOS.nix
-    ./Modules/Generic_Modules/Nocturne.nix
     ./Modules/Generic_Modules/Non-Volatile_Memory_Express.nix
     ./Modules/Generic_Modules/nwg-bar.nix
     ./Modules/Generic_Modules/nwg-drawer.nix
@@ -93,7 +93,6 @@
     ./Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix
     ./Modules/Generic_Modules/OpenDM.nix
     ./Modules/Generic_Modules/OpenSSH.nix
-    ./Modules/Generic_Modules/Papers.nix
     ./Modules/Generic_Modules/PHP.nix
     ./Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix
     ./Modules/Generic_Modules/Playerctl.nix
@@ -111,7 +110,6 @@
     ./Modules/Generic_Modules/Simple_Desktop_Display_Manager.nix
     ./Modules/Generic_Modules/Small_Computer_System_Interface.nix
     ./Modules/Generic_Modules/smartd+systembus-notify.nix
-    ./Modules/Generic_Modules/Starship.nix
     ./Modules/Generic_Modules/Sudo.nix
     ./Modules/Generic_Modules/SwayNotificationCenter.nix
     ./Modules/Generic_Modules/sysctl.nix

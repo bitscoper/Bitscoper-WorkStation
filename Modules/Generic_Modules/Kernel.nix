@@ -28,6 +28,10 @@
 
       kernelPackages = pkgs.linuxPackages_zen;
 
+      kernelParams = [
+        "transparent_hugepage=madvise"
+      ];
+
       hardwareScan = true;
 
       initrd = {

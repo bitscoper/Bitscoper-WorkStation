@@ -43,7 +43,7 @@
           Banner = pkgs.lib.toString banner;
           LogLevel = "ERROR";
           PasswordAuthentication = true;
-          PermitRootLogin = "yes";
+          PermitRootLogin = "no";
           StrictModes = true;
           UseDns = true;
           X11Forwarding = config.programs.hyprland.xwayland.enable;
@@ -53,6 +53,8 @@
     };
 
     security.pam.services.sshd = {
+      rootOK = false;
+
       unixAuth = true;
       fprintAuth = false;
 

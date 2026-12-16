@@ -38,6 +38,8 @@
     };
 
     security.pam.services.cockpit = {
+      rootOK = false;
+
       unixAuth = true;
       fprintAuth = false;
 

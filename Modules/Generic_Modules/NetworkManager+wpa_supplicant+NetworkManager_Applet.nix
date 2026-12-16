@@ -57,12 +57,7 @@
       dhcpcd.enable = pkgs.lib.optionals (config.networking.networkmanager.dhcp == "internal") false;
     };
 
-    programs.nm-applet = {
-      enable = true;
-      package = pkgs.networkmanagerapplet;
-
-      indicator = true;
-    };
+    systemd.services.NetworkManager-wait-online.enable = false;
 
     home-manager.sharedModules = [
       {
@@ -74,6 +69,13 @@
         };
       }
     ];
+
+    programs.nm-applet = {
+      enable = true;
+      package = pkgs.networkmanagerapplet;
+
+      indicator = true;
+    };
 
     environment.systemPackages = [
       config.programs.nm-applet.package # Also Provides nm-connection-editor

@@ -9,41 +9,6 @@
   _class = "nixos";
 
   config = {
-    nixpkgs.overlays = [
-      (final: previous: {
-        ghost-sh = previous.stdenv.mkDerivation {
-          pname = "ghost-sh";
-          version = "main";
-
-          src = fetchGit {
-            url = "https://github.com/h-jangra/Ghost.sh.git";
-            ref = "main";
-            submodules = true;
-          };
-
-          nativeBuildInputs = with previous; [
-            zig.hook
-          ];
-
-          zigBuildFlags = [
-            "-Doptimize=ReleaseFast"
-          ];
-
-          installPhase = ''
-            runHook preInstall
-
-            install -Dm755 zig-out/bin/ghost $out/bin/ghost
-            install -Dm644 ghost.sh $out/share/ghost/ghost.sh
-
-            substituteInPlace $out/share/ghost/ghost.sh --replace-fail '_GHOST_BIN="$(dirname "''${BASH_SOURCE[0]}")/ghost"' "_GHOST_BIN=\"$out/bin/ghost\""
-            substituteInPlace $out/share/ghost/ghost.sh --replace-fail 'if ! command -v "$_GHOST_BIN" >/dev/null 2>&1 || [[ ! -t 0 || ! -t 1 || ! -r /dev/tty ]]; then' 'if false; then'
-
-            runHook postInstall
-          '';
-        };
-      })
-    ];
-
     programs.bash = {
       vteIntegration = true;
 
@@ -93,12 +58,43 @@
           shellAliases = config.programs.bash.shellAliases;
 
           initExtra = ''
-            export PROMPT_COMMAND="history -a"
+            _short_pwd() {
+              local p="''${PWD/#$HOME/\~}"
+              if [[ "$p" == "~" || "$p" == "/" ]]; then
+                printf "%s" "$p"
+              else
+                awk -F/ '{for(i=1;i<NF;i++) printf "%s/", substr($i,1,1); print $NF}' <<< "$p"
+              fi
+            }
 
-            export _GHOST_BIN="${pkgs.ghost-sh}/bin/ghost"
-            if [[ -f "${pkgs.ghost-sh}/share/ghost/ghost.sh" ]]; then
-              source "${pkgs.ghost-sh}/share/ghost/ghost.sh"
+            if [[ -n "$SSH_CONNECTION" || -n "$SSH_CLIENT" || -n "$SSH_TTY" ]]; then
+              PS1='\[\e[01;32m\]\u@\h\[\e[00m\]:\[\e[01;34m\]\w\[\e[00m\] \$ '
+            else
+              PS1='\[\e[01;34m\]$(_short_pwd)\[\e[00m\] \$ '
             fi
+
+            export PROMPT_RULER=$'\e[38;2;69;71;90m─\e[0m'
+
+            _restore_ruler() {
+              if [[ -n "$_SKIP_RULER" ]]; then
+                unset _SKIP_RULER
+              else
+                export PROMPT_RULER=$'\e[38;2;69;71;90m─\e[0m'
+              fi
+            }
+
+            export PROMPT_COMMAND="history -a; _restore_ruler"
+
+            enable -f ${pkgs.flyline}/lib/libflyline.so flyline
+
+            flyline set-cursor --backend terminal
+            printf '\e[5 q'
+
+            clear() {
+              command clear "$@"
+              unset PROMPT_RULER
+              _SKIP_RULER=1
+            }
           '';
         };
       }
@@ -106,7 +102,7 @@
 
     environment = {
       systemPackages = with pkgs; [
-        ghost-sh
+        flyline
       ];
 
       shells = [

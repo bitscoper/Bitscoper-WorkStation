@@ -36,16 +36,12 @@
       hostName = "bitscoper-workstation";
     };
 
-    users.users = {
-      root.openssh.authorizedKeys.keys = pkgs.lib.mkForce [
+    users.users.normal = {
+      description = "Abdullah As-Sadeed";
+
+      openssh.authorizedKeys.keys = pkgs.lib.mkForce [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPyCljgFK8Gt5g6yUM/qhSzTn4l5OSC4yy6caTv9Qriq openpgp:0x60AD3C2E"
       ];
-
-      normal = {
-        description = "Abdullah As-Sadeed";
-
-        openssh.authorizedKeys.keys = pkgs.lib.mkForce config.users.users.root.openssh.authorizedKeys.keys;
-      };
     };
 
     home-manager.sharedModules = [
@@ -104,11 +100,107 @@
             "gist.github.com".user = "bitscoper";
           };
         };
+
+        home.file.".face" = {
+          enable = true;
+          force = true;
+
+          source = builtins.fetchurl {
+            url = "https://github.com/bitscoper.png";
+          };
+
+          target = ".face";
+          executable = false;
+        };
       }
     ];
 
     customOptions = {
-      lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes = "/home/normal/Games/Lutris_Prefixes";
+      lutris = {
+        hardwareSpecificPaths.directoryOfLutrisPrefixes = "/home/normal/Games/Lutris_Prefixes";
+
+        games = [
+          rec {
+            name = "Battlefield 4";
+            lutrisSlug = "battlefield-4";
+
+            pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Battlefield_4/";
+            workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Battlefield_4/";
+            pathOfExecutable = "${workingDirectory}bf4.exe";
+            arguments = "";
+          }
+
+          rec {
+            name = "Battlefield: Bad Company 2";
+            lutrisSlug = "battlefield-bad-company-2";
+
+            pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Battlefield_Bad_Company_2/";
+            workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Battlefield_Bad_Company_2/";
+            pathOfExecutable = "${workingDirectory}BFBC2Game.exe";
+            arguments = "";
+          }
+
+          rec {
+            name = "Call of Duty 2";
+            lutrisSlug = "call-of-duty-2";
+
+            pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Call_of_Duty_2/";
+            workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Call_of_Duty_2/";
+            pathOfExecutable = "${workingDirectory}CoD2SP_s.exe";
+            arguments = "";
+          }
+
+          rec {
+            name = "Call of Duty 4: Modern Warfare";
+            lutrisSlug = "call-of-duty-4-modern-warfare";
+
+            pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Call_of_Duty_4_Modern_Warfare/";
+            workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Call_of_Duty_4_Modern_Warfare/";
+            pathOfExecutable = "${workingDirectory}iw3sp.exe";
+            arguments = "";
+          }
+
+          rec {
+            name = "Call of Duty: Modern Warfare 2";
+            lutrisSlug = "call-of-duty-modern-warfare-2";
+
+            pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Call_of_Duty_Modern_Warfare_2/";
+            workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Call_of_Duty_Modern_Warfare_2/";
+            pathOfExecutable = "${workingDirectory}iw4sp.exe";
+            arguments = "";
+          }
+
+          rec {
+            name = "Call of Duty: World at War";
+            lutrisSlug = "call-of-duty-world-at-war";
+
+            pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Call_of_Duty_World_at_War/";
+            workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Call_of_Duty_World_at_War/";
+            pathOfExecutable = "${workingDirectory}CoDWaW.exe";
+            arguments = "";
+          }
+
+          rec {
+            name = "Need for Speed: Hot Pursuit";
+            lutrisSlug = "need-for-speed-hot-pursuit";
+
+            pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Need_for_Speed_Hot_Pursuit/";
+            workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Need_for_Speed_Hot_Pursuit/";
+            pathOfExecutable = "${workingDirectory}NFS11.exe";
+            arguments = "";
+          }
+
+          rec {
+            name = "Titanfall 2";
+            lutrisSlug = "titanfall-2";
+
+            pathOfLutrisPrefix = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfLutrisPrefixes}/Titanfall_2/";
+            workingDirectory = "${config.customOptions.lutris.hardwareSpecificPaths.directoryOfInstalledGameFiles}/Titanfall_2/";
+            pathOfExecutable = "${workingDirectory}Titanfall2.exe";
+            arguments = "";
+          }
+        ];
+      };
 
       passwords = {
         password_1 = "*****************";

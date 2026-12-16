@@ -29,6 +29,8 @@
       };
 
       pam.services.polkit-1 = {
+        rootOK = false;
+
         unixAuth = true;
         fprintAuth = true;
 

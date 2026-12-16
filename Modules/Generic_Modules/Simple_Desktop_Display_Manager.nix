@@ -60,6 +60,8 @@
     ];
 
     security.pam.services.sddm = {
+      rootOK = false;
+
       unixAuth = true;
       fprintAuth = true;
       rules.auth = {

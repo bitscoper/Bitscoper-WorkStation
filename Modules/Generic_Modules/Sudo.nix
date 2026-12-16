@@ -26,6 +26,8 @@
       };
 
       pam.services.sudo = {
+        rootOK = false;
+
         unixAuth = true;
         fprintAuth = true;
 

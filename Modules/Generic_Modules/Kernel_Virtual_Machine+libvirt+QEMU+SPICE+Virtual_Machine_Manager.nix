@@ -53,7 +53,7 @@
             package = pkgs.swtpm;
           };
 
-          runAsRoot = true;
+          runAsRoot = false;
         };
       };
 
