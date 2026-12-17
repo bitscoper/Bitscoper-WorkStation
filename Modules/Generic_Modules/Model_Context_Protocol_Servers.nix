@@ -22,12 +22,6 @@
               command = pkgs.lib.getExe pkgs.codebase-memory-mcp;
             };
 
-            context-mode = {
-              enabled = true;
-
-              command = pkgs.lib.getExe pkgs.context-mode;
-            };
-
             crw-mcp = {
               enabled = true;
 
@@ -97,6 +91,12 @@
                 DEFAULT_SEARCH_ENGINE = "duckduckgo";
               };
             };
+
+            thunderbird-mcp = {
+              enabled = true;
+
+              command = pkgs.lib.getExe pkgs.thunderbird-mcp;
+            };
           };
         };
       }
@@ -104,7 +104,6 @@
 
     environment.systemPackages = with pkgs; [
       codebase-memory-mcp
-      context-mode
       fastcrw
       firefox-devtools-mcp
       markitdown
@@ -116,6 +115,7 @@
       mcp-server-sequential-thinking
       mcp-server-time
       open-websearch
+      thunderbird-mcp
     ];
   };
 }

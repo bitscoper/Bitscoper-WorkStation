@@ -10,9 +10,9 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (140)
+### Modules (141)
 
-#### Generic Modules (133)
+#### Generic Modules (134)
 
 - [AppImage](Modules/Generic_Modules/AppImage.nix)
 - [Archive Managers](Modules/Generic_Modules/Archive_Managers.nix)
@@ -42,7 +42,6 @@ My NixOS Configuration
 - [fdroidcl](Modules/Generic_Modules/fdroidcl.nix)
 - [FFmpeg](Modules/Generic_Modules/FFmpeg.nix)
 - [File Systems, PAM Mount, KDE Partition Manager](Modules/Generic_Modules/File_Systems+PAM_Mount+KDE_Partition_Manager.nix)
-- [Firefox Developer Edition](Modules/Generic_Modules/Firefox_Developer_Edition.nix)
 - [Flutter, Android SDK, Java](Modules/Generic_Modules/Flutter+Android_SDK+Java.nix)
 - [Fonts, Font Manager](Modules/Generic_Modules/Fonts+Font_Manager.nix)
 - [fprintd](Modules/Generic_Modules/fprintd.nix)
@@ -86,6 +85,8 @@ My NixOS Configuration
 - [MariaDB](Modules/Generic_Modules/MariaDB.nix)
 - [Model Context Protocol Servers](Modules/Generic_Modules/Model_Context_Protocol_Servers.nix)
 - [ModemManager](Modules/Generic_Modules/ModemManager.nix)
+- [Mozilla Firefox Developer Edition](Modules/Generic_Modules/Mozilla_Firefox_Developer_Edition.nix)
+- [Mozilla Thunderbird](Modules/Generic_Modules/Mozilla_Thunderbird.nix)
 - [MultiMediaCard, Fight Flash Fraud](Modules/Generic_Modules/MultiMediaCard+Fight_Flash_Fraud.nix)
 - [Nautilus, xdg-desktop-portal-gtk, GNOME Virtual File System, Thumbnailers](Modules/Generic_Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System+Thumbnailers.nix)
 - [NetworkManager, wpa_supplicant, NetworkManager Applet](Modules/Generic_Modules/NetworkManager+wpa_supplicant+NetworkManager_Applet.nix)
@@ -98,7 +99,6 @@ My NixOS Configuration
 - [nwg-drawer](Modules/Generic_Modules/nwg-drawer.nix)
 - [Ollama](Modules/Generic_Modules/Ollama.nix)
 - [Open Broadcaster Software Studio](Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix)
-- [OpenDM](Modules/Generic_Modules/OpenDM.nix)
 - [OpenSSH](Modules/Generic_Modules/OpenSSH.nix)
 - [PHP](Modules/Generic_Modules/PHP.nix)
 - [PipeWire, WirePlumber, Easy Effects, Real Time Audio](Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix)
@@ -110,6 +110,7 @@ My NixOS Configuration
 - [Python](Modules/Generic_Modules/Python.nix)
 - [qBittorrent](Modules/Generic_Modules/qBittorrent.nix)
 - [Qt, qt6ct, qt5ct, Kvantum](Modules/Generic_Modules/Qt+qt6ct+qt5ct+Kvantum.nix)
+- [Quantum Download Manager](Modules/Generic_Modules/Quantum_Download_Manager.nix)
 - [Resources](Modules/Generic_Modules/Resources.nix)
 - [Rofi](Modules/Generic_Modules/Rofi.nix)
 - [rtl-sdr](Modules/Generic_Modules/rtl-sdr.nix)
@@ -147,7 +148,6 @@ My NixOS Configuration
 - [WayVNC](Modules/Generic_Modules/WayVNC.nix)
 - [Wireshark](Modules/Generic_Modules/Wireshark.nix)
 - [XDG](Modules/Generic_Modules/XDG.nix)
-- [yt-dlp](Modules/Generic_Modules/yt-dlp.nix)
 
 #### Hardware Specific Modules (4)
 

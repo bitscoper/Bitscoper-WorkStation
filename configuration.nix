@@ -35,7 +35,6 @@
     ./Modules/Generic_Modules/fdroidcl.nix
     ./Modules/Generic_Modules/FFmpeg.nix
     ./Modules/Generic_Modules/File_Systems+PAM_Mount+KDE_Partition_Manager.nix
-    ./Modules/Generic_Modules/Firefox_Developer_Edition.nix
     ./Modules/Generic_Modules/Flutter+Android_SDK+Java.nix
     ./Modules/Generic_Modules/Fonts+Font_Manager.nix
     ./Modules/Generic_Modules/fprintd.nix
@@ -79,6 +78,8 @@
     ./Modules/Generic_Modules/MariaDB.nix
     ./Modules/Generic_Modules/Model_Context_Protocol_Servers.nix
     ./Modules/Generic_Modules/ModemManager.nix
+    ./Modules/Generic_Modules/Mozilla_Firefox_Developer_Edition.nix
+    ./Modules/Generic_Modules/Mozilla_Thunderbird.nix
     ./Modules/Generic_Modules/MultiMediaCard+Fight_Flash_Fraud.nix
     ./Modules/Generic_Modules/Nautilus+xdg-desktop-portal-gtk+GNOME_Virtual_File_System+Thumbnailers.nix
     ./Modules/Generic_Modules/NetworkManager+wpa_supplicant+NetworkManager_Applet.nix
@@ -91,7 +92,6 @@
     ./Modules/Generic_Modules/nwg-drawer.nix
     ./Modules/Generic_Modules/Ollama.nix
     ./Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix
-    ./Modules/Generic_Modules/OpenDM.nix
     ./Modules/Generic_Modules/OpenSSH.nix
     ./Modules/Generic_Modules/PHP.nix
     ./Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix
@@ -103,6 +103,7 @@
     ./Modules/Generic_Modules/Python.nix
     ./Modules/Generic_Modules/qBittorrent.nix
     ./Modules/Generic_Modules/Qt+qt6ct+qt5ct+Kvantum.nix
+    ./Modules/Generic_Modules/Quantum_Download_Manager.nix
     ./Modules/Generic_Modules/Resources.nix
     ./Modules/Generic_Modules/Rofi.nix
     ./Modules/Generic_Modules/rtl-sdr.nix
@@ -140,7 +141,6 @@
     ./Modules/Generic_Modules/WayVNC.nix
     ./Modules/Generic_Modules/Wireshark.nix
     ./Modules/Generic_Modules/XDG.nix
-    ./Modules/Generic_Modules/yt-dlp.nix
 
     ./Modules/Hardware_Specific_Modules/ASUS_VivoBook_X415EA.nix
     ./Modules/Hardware_Specific_Modules/Fantech_EOS_Lite_GP15L_Multi-Platform_Gamepad.nix

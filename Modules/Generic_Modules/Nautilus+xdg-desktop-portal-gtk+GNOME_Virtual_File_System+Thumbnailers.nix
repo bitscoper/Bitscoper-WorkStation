@@ -30,7 +30,7 @@
         nautilus = previous.nautilus.overrideAttrs (oldAttributes: {
           buildInputs =
             oldAttributes.buildInputs
-            ++ (with previous.gst_all_1; [
+            ++ (with final.gst_all_1; [
               (gstreamer.override {
                 enableDocumentation = config.documentation.enable;
               })

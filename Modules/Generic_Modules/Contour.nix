@@ -73,8 +73,8 @@
               spawn_new_process: true
               remember_window_position: false
 
-              gui_config_locked: false
-              live: true
+              gui_config_locked: true
+              live_config: true
 
               ui_style: native
               window_control_style: auto
@@ -116,7 +116,7 @@
               text_scaling_method: rerasterize
 
               hyperlink_hover_tooltip: true
-              on_mouse_selection: CopyToSelectionClipboard
+              on_mouse_select: CopyToSelectionClipboard
               secure_input: auto
 
               accessibility_announcements: true
@@ -253,22 +253,10 @@
                     change_font: ask
                     display_host_writable_statusline: ask
 
-              default_profile_name: main
+              default_profile: main
             '';
 
             target = "contour/contour.yml";
-            executable = false;
-          };
-
-          "contour/settings.yml" = {
-            enable = true;
-            force = true;
-
-            text = ''
-              {}
-            '';
-
-            target = "contour/settings.yml";
             executable = false;
           };
         };

@@ -506,7 +506,7 @@
                 on-scroll-up = "hyprctl dispatch \"hl.dsp.focus({workspace = 'm-1'})\"";
                 on-scroll-down = "hyprctl dispatch \"hl.dsp.focus({workspace = 'm+1'})\"";
 
-                on-click = "hyprctl dispatch \"hl.dsp.focus({ workspace = <id> })\""; # FIXME: Does Not Work
+                on-click = "hyprctl dispatch \"hl.dsp.focus({ workspace = <id> })\"";
               };
             };
           };

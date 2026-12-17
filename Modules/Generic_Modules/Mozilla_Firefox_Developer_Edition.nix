@@ -122,6 +122,8 @@
             };
           };
       };
+
+      preferencesStatus = "locked";
     };
 
     home-manager.sharedModules = [
@@ -152,7 +154,7 @@
           {
             _args = [
               "SUPER + ALT + SHIFT + W"
-              (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"firefox-devedition --private-window\")")
+              (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm-app -- firefox-devedition --private-window\")")
             ];
           }
         ];

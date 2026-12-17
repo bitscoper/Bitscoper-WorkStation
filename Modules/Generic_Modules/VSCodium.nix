@@ -71,7 +71,6 @@
               mads-hartmann.bash-ide-vscode
               mathiasfrohlich.kotlin
               mechatroner.rainbow-csv
-              mhutchie.git-graph
               mishkinf.goto-next-previous-member
               mkhl.direnv
               moshfeu.compare-folders
@@ -151,7 +150,6 @@
               isort
               pylint
               python
-              vscode-pylance
               vscode-python-envs
             ])
 
@@ -162,11 +160,6 @@
               makefile-tools
               powershell
               test-adapter-converter
-            ])
-
-            ++ (with pkgs.vscode-extensions.ms-vscode-remote; [
-              remote-ssh
-              remote-ssh-edit
             ])
 
             ++ (with pkgs.vscode-extensions.redhat; [
@@ -216,13 +209,7 @@
                 version = "1.20.0";
                 sha256 = "sha256-Jobx5Pf4SYQVR2I4207RSSP9I85qtVY6/2Nvs/Vvi/0=";
               }
-            ]
-            ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
-              with pkgs.vscode-extensions;
-              [
-                ms-vscode.cpptools
-              ]
-            );
+            ];
 
             enableUpdateCheck = true;
             enableExtensionUpdateCheck = true;
@@ -395,7 +382,6 @@
       with pkgs;
       [
         editorconfig-checker
-        gcc
         kotlin
         mermaid-cli
         nixd

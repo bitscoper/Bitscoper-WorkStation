@@ -20,12 +20,12 @@
             submodules = true;
           };
 
-          nativeBuildInputs = with previous.qt6; [
+          nativeBuildInputs = with final.qt6; [
             qmake
             wrapQtAppsHook
           ];
 
-          buildInputs = with previous; [
+          buildInputs = with final; [
             f3
             qt6.qtbase
           ];
@@ -42,8 +42,8 @@
 
           postFixup = ''
             wrapProgram $out/bin/f3-qt --prefix PATH : ${
-              previous.lib.makeBinPath (
-                with previous;
+              final.lib.makeBinPath (
+                with final;
                 [
                   f3
                 ]

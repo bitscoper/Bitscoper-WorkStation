@@ -101,7 +101,7 @@
           };
         };
 
-        home.file.".face" = {
+        home.file.".face.icon" = {
           enable = true;
           force = true;
 
@@ -109,7 +109,7 @@
             url = "https://github.com/bitscoper.png";
           };
 
-          target = ".face";
+          target = ".face.icon";
           executable = false;
         };
       }

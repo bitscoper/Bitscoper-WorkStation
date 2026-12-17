@@ -134,10 +134,15 @@ in
         [
           evtest
           evtest-qt
-          gamepad-tool
           linuxConsoleTools
           protonup-qt
         ]
+        ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
+          with pkgs;
+          [
+            gamepad-tool
+          ]
+        )
         ++ config.home-manager.users.normal.programs.lutris.extraPackages;
 
       sessionVariables = {

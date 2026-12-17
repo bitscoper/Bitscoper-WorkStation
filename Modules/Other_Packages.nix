@@ -88,6 +88,7 @@
         fritzing
         gawd
         gawk
+        gcc
         genealogos-cli
         gerbolyze
         gimp-with-plugins

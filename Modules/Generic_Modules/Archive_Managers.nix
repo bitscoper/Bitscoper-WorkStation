@@ -42,7 +42,6 @@
         sharutils
         sit
         snzip
-        unarc
         unzip
         wimlib
         xar
@@ -81,6 +80,7 @@
         [
           lha
           rar
+          unarc
         ]
       );
 
