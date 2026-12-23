@@ -50,13 +50,14 @@
         fsType = "btrfs";
 
         options = [
+          "subvol=nix"
+
           "compress=zstd:1"
           "defaults"
           "discard=async"
           "noatime"
           "space_cache=v2"
           "ssd"
-          "subvol=nix"
         ];
       };
 
@@ -65,13 +66,14 @@
         fsType = "btrfs";
 
         options = [
+          "subvol=home"
+
           "compress=zstd:1"
           "defaults"
           "discard=async"
           "noatime"
           "space_cache=v2"
           "ssd"
-          "subvol=home"
         ];
       };
     };

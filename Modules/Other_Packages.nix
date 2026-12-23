@@ -12,6 +12,7 @@
     environment.systemPackages =
       with pkgs;
       [
+        # metadata-cleaner # FIXME: Build Failure
         acl
         acpica-tools
         acpidump-all
@@ -75,6 +76,7 @@
         esptool
         etherape
         exiftool
+        facter
         fastlane
         fdt-viewer
         fdupes
@@ -152,7 +154,7 @@
         lyx
         macchanger
         mailcap
-        metadata-cleaner
+        memtester
         metronome
         mfcuk
         mfoc

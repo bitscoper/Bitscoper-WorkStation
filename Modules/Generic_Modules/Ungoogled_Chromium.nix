@@ -39,7 +39,9 @@
                 };
 
               createExtensionFromStore = createExtensionFromStoreFor (
-                pkgs.lib.versions.major config.home-manager.users.normal.programs.chromium.package.version
+                pkgs.lib.versions.major
+                  config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                  }".programs.chromium.package.version
               );
 
               createExtensionFromAnywhere =
@@ -71,12 +73,12 @@
 
               (createExtensionFromStore {
                 id = "ldpochfccmkkmhdbclfhpagapcfdljkj";
-                version = "3.0.2";
+                version = "3.0.3";
               }) # "Decentraleyes"
 
               (createExtensionFromStore {
                 id = "oboonakemofpalcgghocfoadofidjkkk";
-                version = "1.10.4.1";
+                version = "1.10.5.1";
               }) # "KeePassXC-Browser"
 
               (createExtensionFromStore {
@@ -86,7 +88,7 @@
 
               (createExtensionFromStore {
                 id = "mpiodijhokgodhhofbcjdecpffjipkle";
-                version = "1.36.0";
+                version = "1.48.0";
               }) # "SingleFile"
 
               (createExtensionFromStore {
@@ -96,7 +98,7 @@
 
               (createExtensionFromStore {
                 id = "ddkjiahejlhfcafbddmgiahcphecmpfh";
-                version = "2026.1103.1743";
+                version = "2026.1218.1630";
               }) # "uBlock Origin Lite"
 
               (createExtensionFromStore {
@@ -106,7 +108,7 @@
             ];
         };
 
-        catppuccin.chromium.enable = false; # Manually Done Instead
+        catppuccin.chromium.enable = false; # Done Manually Instead
 
         wayland.windowManager.hyprland.settings.bind = [
           {

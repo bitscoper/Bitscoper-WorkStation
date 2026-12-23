@@ -47,7 +47,7 @@
     ];
 
     environment.systemPackages = [
-      config.home-manager.users.normal.services.udiskie.package
+      config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".services.udiskie.package
     ];
   };
 }

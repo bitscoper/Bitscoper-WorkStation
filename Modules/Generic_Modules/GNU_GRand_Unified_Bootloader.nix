@@ -28,13 +28,13 @@
 
     boot = {
       blacklistedKernelModules = [
-        "efifb"
-        "simplefb"
-      ];
+        # "efifb"
+        # "simplefb"
+      ]; # TODO: Set
 
       kernelParams = [
-        "initcall_blacklist=simpledrm_platform_driver_init"
-      ];
+        # "initcall_blacklist=simpledrm_platform_driver_init"
+      ]; # TODO: Set
 
       loader = {
         efi.canTouchEfiVariables = true;

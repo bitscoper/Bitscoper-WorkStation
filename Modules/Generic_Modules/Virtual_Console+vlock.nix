@@ -45,7 +45,8 @@
           enableGnomeKeyring = config.services.gnome.gnome-keyring.enable;
 
           gnupg = {
-            enable = config.home-manager.users.normal.programs.gpg.enable;
+            enable =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.gpg.enable;
             storeOnly = false;
             noAutostart = false;
           };

@@ -98,10 +98,11 @@
       ];
 
       shells = [
-        config.home-manager.users.normal.programs.bash.package
+        config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.bash.package
       ];
     };
 
-    users.defaultUserShell = config.home-manager.users.normal.programs.bash.package;
+    users.defaultUserShell =
+      config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.bash.package;
   };
 }

@@ -1,6 +1,7 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   pkgs,
   ...
 }:
@@ -28,7 +29,7 @@
       kdePackages.kjournald
     ];
 
-    users.users.normal.extraGroups = [
+    users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
       "systemd-journal"
     ];
   };

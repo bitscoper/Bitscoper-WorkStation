@@ -141,7 +141,9 @@
         };
 
         catppuccin.hyprlock = {
-          enable = config.home-manager.users.normal.programs.hyprlock.enable;
+          enable =
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+            }".programs.hyprlock.enable;
 
           flavor = config.catppuccin.flavor;
           accent = config.catppuccin.accent;

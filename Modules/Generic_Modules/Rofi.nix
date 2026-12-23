@@ -35,7 +35,8 @@
               pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 1.5))
             }";
             show-icons = false; # For dmenu
-            icon-theme = config.home-manager.users.normal.gtk.iconTheme.name;
+            icon-theme =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.name;
 
             global-kb = true;
             steal-focus = true;
@@ -285,7 +286,7 @@
             };
         };
 
-        catppuccin.rofi.enable = false; # Manually Done Instead
+        catppuccin.rofi.enable = false; # Done Manually Instead
 
         wayland.windowManager.hyprland.settings = {
           layer_rule = [

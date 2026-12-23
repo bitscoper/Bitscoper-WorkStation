@@ -80,9 +80,7 @@
       graphics = {
         extraPackages = with pkgs; [
           intel-compute-runtime
-          intel-gmmlib
           intel-media-driver
-          libvpl
           vpl-gpu-rt
         ];
 

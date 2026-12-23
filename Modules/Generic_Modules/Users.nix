@@ -24,7 +24,7 @@
       enforceIdUniqueness = true;
       mutableUsers = true;
 
-      users.normal = {
+      users."${config.customOptions.usernameOfTheNormalUser}" = {
         enable = true;
 
         isSystemUser = false;
@@ -43,6 +43,6 @@
       motd = "Welcome to ${config.networking.fqdn}";
     };
 
-    home-manager.users.normal = { }; # Enables
+    home-manager.users."${config.customOptions.usernameOfTheNormalUser}" = { }; # Enables
   };
 }

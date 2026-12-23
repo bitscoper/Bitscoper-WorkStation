@@ -32,7 +32,8 @@
               color_scheme_path = "${config.catppuccin.sources.qt5ct}/catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}.conf";
               style = "kvantum-dark";
 
-              icon_theme = config.home-manager.users.normal.gtk.iconTheme.name;
+              icon_theme =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.name;
 
               standard_dialogs = "xdgdesktopportal";
             };
@@ -51,27 +52,49 @@
 
           qt5ctSettings = {
             Appearance = {
-              custom_palette = config.home-manager.users.normal.qt.qt6ctSettings.Appearance.custom_palette;
-              color_scheme_path = config.home-manager.users.normal.qt.qt6ctSettings.Appearance.color_scheme_path;
-              style = config.home-manager.users.normal.qt.qt6ctSettings.Appearance.style;
+              custom_palette =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Appearance.custom_palette;
+              color_scheme_path =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Appearance.color_scheme_path;
+              style =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Appearance.style;
 
-              icon_theme = config.home-manager.users.normal.gtk.iconTheme.name;
+              icon_theme =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.name;
 
-              standard_dialogs = config.home-manager.users.normal.qt.qt6ctSettings.Appearance.standard_dialogs;
+              standard_dialogs =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Appearance.standard_dialogs;
             };
 
             Interface = {
               activate_item_on_single_click =
-                config.home-manager.users.normal.qt.qt6ctSettings.Interface.activate_item_on_single_click;
-              buttonbox_layout = config.home-manager.users.normal.qt.qt6ctSettings.Interface.buttonbox_layout;
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Interface.activate_item_on_single_click;
+              buttonbox_layout =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Interface.buttonbox_layout;
               dialog_buttons_have_icons =
-                config.home-manager.users.normal.qt.qt6ctSettings.Interface.dialog_buttons_have_icons;
-              keyboard_scheme = config.home-manager.users.normal.qt.qt6ctSettings.Interface.keyboard_scheme;
-              menus_have_icons = config.home-manager.users.normal.qt.qt6ctSettings.Interface.menus_have_icons;
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Interface.dialog_buttons_have_icons;
+              keyboard_scheme =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Interface.keyboard_scheme;
+              menus_have_icons =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Interface.menus_have_icons;
               show_shortcuts_in_context_menus =
-                config.home-manager.users.normal.qt.qt6ctSettings.Interface.show_shortcuts_in_context_menus;
-              toolbutton_style = config.home-manager.users.normal.qt.qt6ctSettings.Interface.toolbutton_style;
-              underline_shortcut = config.home-manager.users.normal.qt.qt6ctSettings.Interface.underline_shortcut;
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Interface.show_shortcuts_in_context_menus;
+              toolbutton_style =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Interface.toolbutton_style;
+              underline_shortcut =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".qt.qt6ctSettings.Interface.underline_shortcut;
             };
           };
 
@@ -92,7 +115,8 @@
           };
 
           kvantum = {
-            enable = config.home-manager.users.normal.qt.kvantum.enable;
+            enable =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".qt.kvantum.enable;
             assertStyle = true;
             apply = true;
 

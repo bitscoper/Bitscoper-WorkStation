@@ -24,11 +24,13 @@
             activeTheme = "catppuccin-${config.catppuccin.flavor}";
           };
 
-          dircolors.enable = !config.home-manager.users.normal.programs.vivid.enable;
+          dircolors.enable =
+            !config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.vivid.enable;
         };
 
         catppuccin.vivid = {
-          enable = config.home-manager.users.normal.programs.vivid.enable;
+          enable =
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.vivid.enable;
 
           flavor = config.catppuccin.flavor;
         };
@@ -36,7 +38,13 @@
     ];
 
     environment.extraInit = ''
-      export LS_COLORS="$(${pkgs.lib.getExe config.home-manager.users.normal.programs.vivid.package} generate ${config.home-manager.users.normal.programs.vivid.activeTheme})"
+      export LS_COLORS="$(${
+        pkgs.lib.getExe
+          config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.vivid.package
+      } generate ${
+        config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+        }".programs.vivid.activeTheme
+      })"
     '';
   };
 }

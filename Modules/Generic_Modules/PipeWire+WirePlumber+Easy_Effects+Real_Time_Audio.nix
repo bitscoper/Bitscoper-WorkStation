@@ -176,7 +176,7 @@
       }
     ];
 
-    users.users.normal.extraGroups = [
+    users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
       "audio"
       "pipewire"
     ];

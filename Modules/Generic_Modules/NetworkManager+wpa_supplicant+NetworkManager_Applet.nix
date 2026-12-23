@@ -81,7 +81,7 @@
       config.programs.nm-applet.package # Also Provides nm-connection-editor
     ];
 
-    users.users.normal.extraGroups = [
+    users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
       "networkmanager"
       "nm-openvpn"
       "wpa_supplicant"

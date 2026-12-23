@@ -73,7 +73,7 @@
           noto-fonts-lgc-plus
         ]
         ++ [
-          config.home-manager.users.normal.gtk.font.package
+          config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.package
         ]
         ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
           with pkgs;
@@ -148,21 +148,24 @@
           };
 
           gtk4.font = {
-            name = config.home-manager.users.normal.gtk.font.name;
-            package = config.home-manager.users.normal.gtk.font.package;
-            size = config.home-manager.users.normal.gtk.font.size;
+            name = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.name;
+            package =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.package;
+            size = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.size;
           };
 
           gtk3.font = {
-            name = config.home-manager.users.normal.gtk.font.name;
-            package = config.home-manager.users.normal.gtk.font.package;
-            size = config.home-manager.users.normal.gtk.font.size;
+            name = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.name;
+            package =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.package;
+            size = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.size;
           };
 
           gtk2.font = {
-            name = config.home-manager.users.normal.gtk.font.name;
-            package = config.home-manager.users.normal.gtk.font.package;
-            size = config.home-manager.users.normal.gtk.font.size;
+            name = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.name;
+            package =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.package;
+            size = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.size;
           };
         };
 
@@ -178,8 +181,12 @@
           };
 
           qt5ctSettings.Fonts = {
-            general = config.home-manager.users.normal.qt.qt6ctSettings.Fonts.general;
-            fixed = config.home-manager.users.normal.qt.qt6ctSettings.Fonts.fixed;
+            general =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+              }".qt.qt6ctSettings.Fonts.general;
+            fixed =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+              }".qt.qt6ctSettings.Fonts.fixed;
           };
         };
       }

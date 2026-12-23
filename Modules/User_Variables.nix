@@ -11,21 +11,32 @@
   _class = "nixos";
 
   options = {
-    customOptions.passwords = {
-      password_1 = pkgs.lib.mkOption {
+    customOptions = {
+      usernameOfTheNormalUser = pkgs.lib.mkOption {
         type = pkgs.lib.types.str;
         internal = false;
         visible = true;
         readOnly = false;
-        description = "Password 1";
+        description = "Username of the Normal User";
+        example = "bitscoper";
       };
 
-      password_2 = pkgs.lib.mkOption {
-        type = pkgs.lib.types.str;
-        internal = false;
-        visible = true;
-        readOnly = false;
-        description = "Password 2";
+      passwords = {
+        password_1 = pkgs.lib.mkOption {
+          type = pkgs.lib.types.str;
+          internal = false;
+          visible = true;
+          readOnly = false;
+          description = "Password 1";
+        };
+
+        password_2 = pkgs.lib.mkOption {
+          type = pkgs.lib.types.str;
+          internal = false;
+          visible = true;
+          readOnly = false;
+          description = "Password 2";
+        };
       };
     };
   };
@@ -36,7 +47,9 @@
       hostName = "bitscoper-workstation";
     };
 
-    users.users.normal = {
+    customOptions.usernameOfTheNormalUser = "bitscoper";
+
+    users.users."${config.customOptions.usernameOfTheNormalUser}" = {
       description = "Abdullah As-Sadeed";
 
       openssh.authorizedKeys.keys = pkgs.lib.mkForce [
@@ -81,16 +94,21 @@
         programs = {
           git = {
             settings.user = {
-              name = config.users.users.normal.description;
+              name = config.users.users."${config.customOptions.usernameOfTheNormalUser}".description;
               email = "abdullah_as-sadeed.bd@protonmail.com";
               signingKey = "0F772ABD2DF96BDA";
             };
 
             signing = {
-              key = config.home-manager.users.normal.programs.git.settings.user.signingKey;
+              key =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".programs.git.settings.user.signingKey;
 
               allowedSigners = ''
-                ${config.home-manager.users.normal.programs.git.settings.user.email} namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPyCljgFK8Gt5g6yUM/qhSzTn4l5OSC4yy6caTv9Qriq
+                ${
+                  config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                  }".programs.git.settings.user.email
+                } namespaces="git" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPyCljgFK8Gt5g6yUM/qhSzTn4l5OSC4yy6caTv9Qriq
               '';
             };
           };
@@ -117,7 +135,10 @@
 
     customOptions = {
       lutris = {
-        hardwareSpecificPaths.directoryOfLutrisPrefixes = "/home/normal/Games/Lutris_Prefixes";
+        hardwareSpecificPaths = {
+          directoryOfLutrisPrefixes = "/home/${config.customOptions.usernameOfTheNormalUser}/Games/Lutris_Prefixes";
+          directoryOfInstalledGameFiles = "/home/${config.customOptions.usernameOfTheNormalUser}/Games/Installed_Game_Files";
+        };
 
         games = [
           rec {

@@ -61,6 +61,7 @@
       ntfs2btrfs
       ntfs3g
       openafs
+      parted
       udftools
       xfs-undelete
       xfsdump

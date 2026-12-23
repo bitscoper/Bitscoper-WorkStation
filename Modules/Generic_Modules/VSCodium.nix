@@ -214,7 +214,8 @@
             enableUpdateCheck = true;
             enableExtensionUpdateCheck = true;
 
-            enableMcpIntegration = config.home-manager.users.normal.programs.mcp.enable;
+            enableMcpIntegration =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.mcp.enable;
 
             mutableUserSettings = true;
             userSettings = {
@@ -411,7 +412,7 @@
       "text/*" = "codium.desktop";
     };
 
-    users.users.normal.extraGroups = [
+    users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
       "dialout"
       "plugdev"
       "tty"

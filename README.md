@@ -10,7 +10,7 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (141)
+### Modules (143)
 
 #### Generic Modules (134)
 
@@ -149,12 +149,18 @@ My NixOS Configuration
 - [Wireshark](Modules/Generic_Modules/Wireshark.nix)
 - [XDG](Modules/Generic_Modules/XDG.nix)
 
-#### Hardware Specific Modules (4)
+#### Hardware Specific Modules (6)
 
-- [ASUS VivoBook X415EA](Modules/Hardware_Specific_Modules/ASUS_VivoBook_X415EA.nix)
+- **ASUS PRIME H410M-E (3)**
+  - [ASUS PRIME H410M-E](Modules/Hardware_Specific_Modules/ASUS_PRIME_H410M-E/ASUS_PRIME_H410M-E.nix)
+  - [TWSSD256TW300](Modules/Hardware_Specific_Modules/ASUS_PRIME_H410M-E/TWSSD256TW300.nix)
+  - [DELL E1916HV](Modules/Hardware_Specific_Modules/ASUS_PRIME_H410M-E/DELL_E1916HV.nix)
+
+- **ASUS VivoBook X415EA (2)**
+  - [ASUS VivoBook X415EA](Modules/Hardware_Specific_Modules/ASUS_VivoBook_X415EA/ASUS_VivoBook_X415EA.nix)
+  - [SDDPNQD-512G-1102](Modules/Hardware_Specific_Modules/ASUS_VivoBook_X415EA/SDDPNQD-512G-1102.nix)
+
 - [Fantech EOS Lite GP15L Multi-Platform Gamepad](Modules/Hardware_Specific_Modules/Fantech_EOS_Lite_GP15L_Multi-Platform_Gamepad.nix)
-- [SDDPNQD-512G-1102](Modules/Hardware_Specific_Modules/SDDPNQD-512G-1102.nix)
-- [WDS1TB2G0A-00](Modules/Hardware_Specific_Modules/WDS1TB2G0A-00.nix)
 
 #### Other Module (3)
 

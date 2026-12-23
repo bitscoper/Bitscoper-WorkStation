@@ -36,7 +36,8 @@
     ];
 
     xdg.portal.extraPortals = [
-      config.home-manager.users.normal.services.gnome-keyring.package
+      config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+      }".services.gnome-keyring.package
     ];
 
     environment.systemPackages = with pkgs; [

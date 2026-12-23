@@ -44,7 +44,8 @@
         };
 
         catppuccin.eza = {
-          enable = config.home-manager.users.normal.programs.eza.enable;
+          enable =
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.eza.enable;
 
           flavor = config.catppuccin.flavor;
           accent = config.catppuccin.accent;

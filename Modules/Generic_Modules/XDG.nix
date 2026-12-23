@@ -10,9 +10,9 @@
 
   config = {
     xdg = {
-      sounds.enable = true;
-      icons.enable = true;
       menus.enable = true;
+      icons.enable = true;
+      sounds.enable = true;
 
       autostart.enable = true;
 
@@ -20,6 +20,11 @@
         enable = true;
 
         xdgOpenUsePortal = true;
+      };
+
+      terminal-exec = {
+        enable = true;
+        package = pkgs.xdg-terminal-exec;
       };
 
       mime = {
@@ -33,9 +38,12 @@
       {
         _class = "homeManager";
 
-        home.preferXdgDirectories = true;
-
         xdg = {
+          userDirs = {
+            createDirectories = true;
+            setSessionVariables = true;
+          };
+
           portal = {
             enable = config.xdg.portal.enable;
 
@@ -43,7 +51,6 @@
           };
 
           mime.enable = true;
-
           mimeApps = {
             enable = true;
 
@@ -53,14 +60,10 @@
             };
             defaultApplications = config.xdg.mime.defaultApplications;
           };
-
-          userDirs = {
-            createDirectories = true;
-            setSessionVariables = true;
-          };
-
           configFile."mimeapps.list".force = true;
         };
+
+        home.preferXdgDirectories = true;
       }
     ];
 

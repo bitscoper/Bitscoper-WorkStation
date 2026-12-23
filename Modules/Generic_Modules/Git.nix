@@ -19,7 +19,8 @@
           withLibsecret = true;
           withManual = true;
           withpcre2 = true;
-          withSsh = config.home-manager.users.normal.programs.ssh.enable;
+          withSsh =
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.ssh.enable;
         }
       );
 
@@ -27,7 +28,8 @@
         enable = true;
         package = pkgs.git-lfs;
 
-        enablePureSSHTransfer = config.home-manager.users.normal.programs.ssh.enable;
+        enablePureSSHTransfer =
+          config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.ssh.enable;
       };
 
       prompt.enable = true;

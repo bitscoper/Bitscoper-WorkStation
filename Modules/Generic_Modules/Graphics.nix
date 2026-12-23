@@ -27,7 +27,7 @@
       ++ config.hardware.graphics.extraPackages
       ++ config.hardware.graphics.extraPackages32;
 
-    users.users.normal.extraGroups = [
+    users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
       "render"
       "video"
     ];

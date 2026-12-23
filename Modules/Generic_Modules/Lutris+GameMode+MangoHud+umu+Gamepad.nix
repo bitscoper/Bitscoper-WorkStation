@@ -110,14 +110,14 @@ in
 
     security.pam.loginLimits = [
       {
-        domain = config.users.users.normal.name;
+        domain = config.users.users."${config.customOptions.usernameOfTheNormalUser}".name;
         item = "nofile";
         type = "soft";
         value = "524288";
       } # Esync
 
       {
-        domain = config.users.users.normal.name;
+        domain = config.users.users."${config.customOptions.usernameOfTheNormalUser}".name;
         item = "nofile";
         type = "hard";
         value = "524288";
@@ -143,7 +143,8 @@ in
             gamepad-tool
           ]
         )
-        ++ config.home-manager.users.normal.programs.lutris.extraPackages;
+        ++ config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+        }".programs.lutris.extraPackages;
 
       sessionVariables = {
         WINE_DRIVER = "wayland";
@@ -180,14 +181,17 @@ in
                 winetricks
               ]
               ++ [
-                config.home-manager.users.normal.programs.mangohud.package
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+                }".programs.mangohud.package
                 config.programs.gamemode.package
               ];
           };
         };
 
         catppuccin.mangohud = {
-          enable = config.home-manager.users.normal.programs.mangohud.enable;
+          enable =
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+            }".programs.mangohud.enable;
 
           flavor = config.catppuccin.flavor;
         };
@@ -409,8 +413,13 @@ in
 
               export PATH="${pkgs.coreutils-full}/bin:${pkgs.gnused}/bin:${pkgs.gnugrep}/bin:${pkgs.nix}/bin:''${PATH:-}"
 
-              LUTRIS="${config.home-manager.users.normal.programs.lutris.package}"
-              WRAPPER="${pkgs.lib.getExe config.home-manager.users.normal.programs.lutris.package}"
+              LUTRIS="${
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.lutris.package
+              }"
+              WRAPPER="${
+                pkgs.lib.getExe
+                  config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.lutris.package
+              }"
 
               PYTHON="${pkgs.python314Packages.python.interpreter}"
 
@@ -611,7 +620,7 @@ in
       }
     ];
 
-    users.users.normal.extraGroups = [
+    users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
       "gamemode"
     ];
   };

@@ -18,7 +18,7 @@
     security.sudo.extraRules = [
       {
         users = [
-          config.users.users.normal.name
+          config.users.users."${config.customOptions.usernameOfTheNormalUser}".name
         ];
 
         commands = [
@@ -63,7 +63,7 @@
               categories = pkgs.lib.splitString ";" (builtins.readFile (get "Categories"));
 
               name = builtins.readFile (get "Name");
-              icon = builtins.readFile (get "Icon"); # Available in config.home-manager.users.normal.gtk.iconTheme
+              icon = builtins.readFile (get "Icon"); # Available in config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme
               comment = builtins.readFile (get "Comment");
 
               exec = builtins.readFile (get "Exec"); # Calls the same binary as the output of writeShellScriptBin in config.environment.systemPackages

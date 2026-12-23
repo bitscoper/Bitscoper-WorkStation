@@ -32,7 +32,7 @@
     security.sudo.extraRules = [
       {
         users = [
-          config.users.users.normal.name
+          config.users.users."${config.customOptions.usernameOfTheNormalUser}".name
         ];
 
         commands = [

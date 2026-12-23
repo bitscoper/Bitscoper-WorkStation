@@ -114,7 +114,11 @@
           {
             _args = [
               "SUPER + RETURN"
-              (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm-app -- nwg-drawer -ovl -k -closebtn none -c 8 -spacing 24 -is 64 -g '${config.home-manager.users.normal.gtk.theme.name}' -i '${config.home-manager.users.normal.gtk.iconTheme.name}' -pbuseicontheme -s style.css -lang en -nocats -wm uwsm -term ${config.customOptions.nameOfExecutableOfTerminalEmulator} -nofs -fm ${config.customOptions.nameOfExecutableOfFileManager}\")")
+              (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm-app -- nwg-drawer -ovl -k -closebtn none -c 6 -spacing 24 -is 64 -g '${
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.theme.name
+              }' -i '${
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.name
+              }' -pbuseicontheme -s style.css -lang en -nocats -wm uwsm -term ${config.customOptions.nameOfExecutableOfTerminalEmulator} -nofs -fm ${config.customOptions.nameOfExecutableOfFileManager}\")")
             ];
           }
         ];

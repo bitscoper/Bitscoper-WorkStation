@@ -28,7 +28,8 @@ let
           })) # Fixes Error
           cmake-4-1-2
 
-          cmdline-tools-latest
+          # cmdline-tools-latest # FIXME: Build Failure
+          cmdline-tools-23-0
 
           emulator
 

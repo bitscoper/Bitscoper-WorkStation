@@ -30,11 +30,13 @@
           };
 
           chromium.nativeMessagingHosts = [
-            config.home-manager.users.normal.programs.keepassxc.package
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+            }".programs.keepassxc.package
           ];
 
           firefox.nativeMessagingHosts = [
-            config.home-manager.users.normal.programs.keepassxc.package
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+            }".programs.keepassxc.package
           ];
         };
 
@@ -57,7 +59,8 @@
     ];
 
     programs.firefox.nativeMessagingHosts.packages = [
-      config.home-manager.users.normal.programs.keepassxc.package
+      config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+      }".programs.keepassxc.package
     ];
   };
 }

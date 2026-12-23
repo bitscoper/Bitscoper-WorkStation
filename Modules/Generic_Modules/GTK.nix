@@ -49,30 +49,38 @@
           gtk4 = {
             enable = true;
 
-            colorScheme = config.home-manager.users.normal.gtk.colorScheme;
+            colorScheme =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.colorScheme;
             theme = {
-              name = config.home-manager.users.normal.gtk.theme.name;
-              package = config.home-manager.users.normal.gtk.theme.package;
+              name = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.theme.name;
+              package =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.theme.package;
             };
 
             iconTheme = {
-              name = config.home-manager.users.normal.gtk.iconTheme.name;
-              package = config.home-manager.users.normal.gtk.iconTheme.package;
+              name =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.name;
+              package =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.package;
             };
           };
 
           gtk3 = {
             enable = true;
 
-            colorScheme = config.home-manager.users.normal.gtk.colorScheme;
+            colorScheme =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.colorScheme;
             theme = {
-              name = config.home-manager.users.normal.gtk.theme.name;
-              package = config.home-manager.users.normal.gtk.theme.package;
+              name = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.theme.name;
+              package =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.theme.package;
             };
 
             iconTheme = {
-              name = config.home-manager.users.normal.gtk.iconTheme.name;
-              package = config.home-manager.users.normal.gtk.iconTheme.package;
+              name =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.name;
+              package =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.package;
             };
           };
 
@@ -80,13 +88,16 @@
             enable = true;
 
             theme = {
-              name = config.home-manager.users.normal.gtk.theme.name;
-              package = config.home-manager.users.normal.gtk.theme.package;
+              name = config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.theme.name;
+              package =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.theme.package;
             };
 
             iconTheme = {
-              name = config.home-manager.users.normal.gtk.iconTheme.name;
-              package = config.home-manager.users.normal.gtk.iconTheme.package;
+              name =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.name;
+              package =
+                config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.iconTheme.package;
             };
           };
         };

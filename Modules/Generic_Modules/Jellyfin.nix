@@ -1,6 +1,7 @@
 # By Abdullah As-Sadeed
 
 {
+  config,
   pkgs,
   ...
 }:
@@ -71,7 +72,7 @@
       }
     ];
 
-    users.users.normal.extraGroups = [
+    users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
       "jellyfin"
     ];
   };

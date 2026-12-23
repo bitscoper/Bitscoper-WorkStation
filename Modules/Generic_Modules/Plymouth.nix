@@ -37,7 +37,9 @@
       ];
       theme = "catppuccin-${config.catppuccin.flavor}";
 
-      font = "${config.home-manager.users.normal.gtk.font.package}/share/fonts/truetype/NerdFonts/Noto/NotoSansNerdFont-Regular.ttf";
+      font = "${
+        config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.package
+      }/share/fonts/truetype/NerdFonts/Noto/NotoSansNerdFont-Regular.ttf";
 
       logo = builtins.fetchurl {
         url = "https://upload.wikimedia.org/wikipedia/commons/c/ca/1x1.png";

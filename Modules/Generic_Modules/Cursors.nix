@@ -23,7 +23,8 @@
 
           gtk = {
             enable = true;
-            size = config.home-manager.users.normal.home.pointerCursor.size;
+            size =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".home.pointerCursor.size;
           };
 
           dotIcons.enable = true;
@@ -50,27 +51,40 @@
 
         gtk = {
           cursorTheme = {
-            name = config.home-manager.users.normal.home.pointerCursor.name;
-            package = config.home-manager.users.normal.home.pointerCursor.package;
-            size = config.home-manager.users.normal.home.pointerCursor.size;
+            name =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".home.pointerCursor.name;
+            package =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser
+              }".home.pointerCursor.package;
+            size =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".home.pointerCursor.size;
           };
 
           gtk4.cursorTheme = {
-            name = config.home-manager.users.normal.gtk.cursorTheme.name;
-            package = config.home-manager.users.normal.gtk.cursorTheme.package;
-            size = config.home-manager.users.normal.gtk.cursorTheme.size;
+            name =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.name;
+            package =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.package;
+            size =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.size;
           };
 
           gtk3.cursorTheme = {
-            name = config.home-manager.users.normal.gtk.cursorTheme.name;
-            package = config.home-manager.users.normal.gtk.cursorTheme.package;
-            size = config.home-manager.users.normal.gtk.cursorTheme.size;
+            name =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.name;
+            package =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.package;
+            size =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.size;
           };
 
           gtk2.cursorTheme = {
-            name = config.home-manager.users.normal.gtk.cursorTheme.name;
-            package = config.home-manager.users.normal.gtk.cursorTheme.package;
-            size = config.home-manager.users.normal.gtk.cursorTheme.size;
+            name =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.name;
+            package =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.package;
+            size =
+              config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.cursorTheme.size;
           };
         };
 
@@ -91,8 +105,10 @@
     };
 
     environment.sessionVariables = {
-      XCURSOR_THEME = config.home-manager.users.normal.home.pointerCursor.name;
-      XCURSOR_SIZE = config.home-manager.users.normal.home.pointerCursor.size;
+      XCURSOR_THEME =
+        config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".home.pointerCursor.name;
+      XCURSOR_SIZE =
+        config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".home.pointerCursor.size;
     };
   };
 }

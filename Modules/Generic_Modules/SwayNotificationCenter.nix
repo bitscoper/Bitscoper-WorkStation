@@ -19,7 +19,8 @@
         };
 
         catppuccin.swaync = {
-          enable = config.home-manager.users.normal.services.swaync.enable;
+          enable =
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".services.swaync.enable;
 
           flavor = config.catppuccin.flavor;
 

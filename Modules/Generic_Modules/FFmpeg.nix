@@ -82,7 +82,8 @@
           withSoxr = true;
           withSpeex = true;
           withSrt = true;
-          withSsh = config.home-manager.users.normal.programs.ssh.enable;
+          withSsh =
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.ssh.enable;
           withSvg = true;
           withSvtav1 = true;
           withSwscaleAlpha = true;

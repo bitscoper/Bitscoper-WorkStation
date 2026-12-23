@@ -141,7 +141,7 @@
           };
         };
 
-        catppuccin.firefox.enable = false; # Manually Done Instead
+        catppuccin.firefox.enable = false; # Done Manually Instead
 
         wayland.windowManager.hyprland.settings.bind = [
           {

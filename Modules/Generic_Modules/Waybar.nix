@@ -10,7 +10,8 @@
 
   config = {
     programs.waybar = {
-      enable = !config.home-manager.users.normal.programs.waybar.enable;
+      enable =
+        !config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.waybar.enable;
       package = (
         pkgs.waybar.override {
           cavaSupport = true;
@@ -760,7 +761,8 @@
         };
 
         catppuccin.waybar = {
-          enable = config.home-manager.users.normal.programs.waybar.enable;
+          enable =
+            config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.waybar.enable;
 
           flavor = config.catppuccin.flavor;
           accent = config.catppuccin.accent;

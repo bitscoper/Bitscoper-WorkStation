@@ -19,7 +19,7 @@
       };
 
       admin = {
-        user = "normal";
+        user = "${config.customOptions.usernameOfTheNormalUser}";
         password = config.customOptions.passwords.password_1;
       };
 
@@ -34,7 +34,7 @@
         </paths>
         <server-id>${config.networking.fqdn}</server-id>
         <location>${config.networking.fqdn}</location>
-        <admin>normal@${config.networking.fqdn}</admin>
+        <admin>${config.customOptions.usernameOfTheNormalUser}@${config.networking.fqdn}</admin>
         <authentication>
           <source-password>${config.customOptions.passwords.password_2}</source-password>
           <relay-password>${config.customOptions.passwords.password_2}</relay-password>

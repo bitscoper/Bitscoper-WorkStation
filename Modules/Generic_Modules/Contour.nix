@@ -39,13 +39,13 @@
     };
 
     nixpkgs.overlays = [
-      (final: previous: {
-        contour = previous.contour.overrideAttrs (oldAttributes: {
-          postPatch = (oldAttributes.postPatch or "") + ''
-            substituteInPlace src/contour/qml/TerminalPane.qml --replace-fail 'border.color: "#3daee9"' 'border.color: "#1e1e2e"'
-          '';
-        });
-      }) # Blends the Hardcoded Border Color of Active Pane with the Background Color (Base of Catppuccin Mocha) to Hide
+      # (final: previous: {
+      #   contour = previous.contour.overrideAttrs (oldAttributes: {
+      #     postPatch = (oldAttributes.postPatch or "") + ''
+      #       substituteInPlace src/contour/qml/TerminalPane.qml --replace-fail 'border.color: "#3daee9"' 'border.color: "#1e1e2e"'
+      #     '';
+      #   });
+      # }) # Blends the Hardcoded Border Color of Active Pane with the Background Color (Base of Catppuccin Mocha) to Hide # FIXME: Build Failure
     ];
 
     environment = {
@@ -272,15 +272,8 @@
       }
     ];
 
-    xdg.terminal-exec = {
-      enable = true;
-      package = pkgs.xdg-terminal-exec;
-
-      settings = {
-        default = [
-          "org.contourterminal.Contour.desktop"
-        ];
-      };
-    };
+    xdg.terminal-exec.settings.default = [
+      "org.contourterminal.Contour.desktop"
+    ];
   };
 }
