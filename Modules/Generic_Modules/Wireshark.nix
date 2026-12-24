@@ -15,7 +15,7 @@
         pkgs.wireshark.override {
           libpcap = (
             pkgs.libpcap.override {
-              withBluez = true;
+              withBluez = config.hardware.bluetooth.enable;
               withRdma = true;
               withRemote = true;
             }

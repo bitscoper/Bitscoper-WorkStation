@@ -20,13 +20,21 @@
         "nct6775" # lsmod | grep nct6775
       ];
 
+      blacklistedKernelModules = [
+        "efifb"
+        "simplefb"
+      ];
+
       extraModprobeConfig = ''
         options kvm_intel emulate_invalid_guest_state=0
         options kvm_intel nested=1
       '';
 
       kernelParams = [
+        "initcall_blacklist=simpledrm_platform_driver_init"
         "intel_iommu=on"
+        "snd_hda_intel.power_save_controller=N"
+        "snd_hda_intel.power_save=0"
       ];
     };
 
@@ -75,15 +83,13 @@
       '';
     };
 
-    services = {
-      thermald = {
-        enable = true;
-        package = pkgs.thermald;
+    services.thermald = {
+      enable = true;
+      package = pkgs.thermald;
 
-        ignoreCpuidCheck = false;
+      ignoreCpuidCheck = false;
 
-        debug = config.environment.enableDebugInfo;
-      };
+      debug = config.environment.enableDebugInfo;
     };
 
     environment = {

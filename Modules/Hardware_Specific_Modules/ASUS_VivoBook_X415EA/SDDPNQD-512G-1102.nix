@@ -5,11 +5,34 @@
 {
   ...
 }:
+let
+  uuidOfBootPartition = "B0AC-040A";
+  uuidOfRootPartition = "a5af0c70-392b-4dc5-9111-0f4b2864a698";
+  uuidOfSwapPartition = "bb7b9c97-627f-420e-9388-5d047601b984";
+in
 {
   _class = "nixos";
 
   config = {
     boot = {
+      initrd.luks.devices = {
+        "luks-${uuidOfRootPartition}" = {
+          device = "/dev/disk/by-uuid/${uuidOfRootPartition}";
+
+          allowDiscards = true;
+          bypassWorkqueues = true;
+        };
+
+        "luks-${uuidOfSwapPartition}" = {
+          device = "/dev/disk/by-uuid/${uuidOfSwapPartition}";
+
+          allowDiscards = true;
+          bypassWorkqueues = true;
+        };
+      };
+
+      resumeDevice = "/dev/mapper/luks-${uuidOfSwapPartition}";
+
       supportedFilesystems = {
         btrfs = true;
         vfat = true;
@@ -18,11 +41,17 @@
       tmp.cleanOnBoot = true;
     };
 
-    services.btrfs.autoScrub.enable = false; # Will be Done Manually Instead
+    swapDevices = [
+      {
+        device = "/dev/mapper/luks-${uuidOfSwapPartition}";
+
+        discardPolicy = "both";
+      }
+    ];
 
     fileSystems = {
       "/boot" = {
-        device = "/dev/disk/by-uuid/B0AC-040A";
+        device = "/dev/disk/by-uuid/${uuidOfBootPartition}";
         fsType = "vfat";
 
         options = [
@@ -32,7 +61,7 @@
       };
 
       "/" = {
-        device = "/dev/mapper/luks-a5af0c70-392b-4dc5-9111-0f4b2864a698";
+        device = "/dev/mapper/luks-${uuidOfRootPartition}";
         fsType = "btrfs";
 
         options = [
@@ -46,7 +75,7 @@
       };
 
       "/nix" = {
-        device = "/dev/mapper/luks-a5af0c70-392b-4dc5-9111-0f4b2864a698";
+        device = "/dev/mapper/luks-${uuidOfRootPartition}";
         fsType = "btrfs";
 
         options = [
@@ -62,7 +91,7 @@
       };
 
       "/home" = {
-        device = "/dev/mapper/luks-a5af0c70-392b-4dc5-9111-0f4b2864a698";
+        device = "/dev/mapper/luks-${uuidOfRootPartition}";
         fsType = "btrfs";
 
         options = [
@@ -78,33 +107,7 @@
       };
     };
 
-    swapDevices = [
-      {
-        device = "/dev/mapper/luks-bb7b9c97-627f-420e-9388-5d047601b984";
-
-        discardPolicy = "both";
-      }
-    ];
-
-    boot = {
-      initrd.luks.devices = {
-        "luks-a5af0c70-392b-4dc5-9111-0f4b2864a698" = {
-          device = "/dev/disk/by-uuid/a5af0c70-392b-4dc5-9111-0f4b2864a698";
-
-          allowDiscards = true;
-          bypassWorkqueues = true;
-        };
-
-        "luks-bb7b9c97-627f-420e-9388-5d047601b984" = {
-          device = "/dev/disk/by-uuid/bb7b9c97-627f-420e-9388-5d047601b984";
-
-          allowDiscards = true;
-          bypassWorkqueues = true;
-        };
-      };
-
-      resumeDevice = "/dev/mapper/luks-bb7b9c97-627f-420e-9388-5d047601b984";
-    };
+    services.btrfs.autoScrub.enable = false; # Will be Done Manually Instead
 
     environment.sessionVariables = {
       STEAM_COMPAT_MOUNTS = "/tmp:/run/current-system/sw/share/nix-ld/lib/";

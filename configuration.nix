@@ -111,7 +111,6 @@
     ./Modules/Generic_Modules/Scanner_Access_Now_Easy+ipp-usb.nix
     ./Modules/Generic_Modules/Simple_Desktop_Display_Manager.nix
     ./Modules/Generic_Modules/Small_Computer_System_Interface.nix
-    ./Modules/Generic_Modules/smartd+systembus-notify.nix
     ./Modules/Generic_Modules/Sudo.nix
     ./Modules/Generic_Modules/SwayNotificationCenter.nix
     ./Modules/Generic_Modules/sysctl.nix

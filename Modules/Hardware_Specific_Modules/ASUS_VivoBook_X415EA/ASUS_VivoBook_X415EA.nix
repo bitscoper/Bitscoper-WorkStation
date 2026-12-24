@@ -53,6 +53,15 @@
         "spidev" # lsmod | grep spidev
       ];
 
+      initrd.availableKernelModules = [
+        "vmd" # lsmod | grep vmd
+      ];
+
+      blacklistedKernelModules = [
+        "efifb"
+        "simplefb"
+      ];
+
       extraModprobeConfig = ''
         options kvm_intel emulate_invalid_guest_state=0
         options kvm_intel nested=1
@@ -61,11 +70,8 @@
       '';
 
       kernelParams = [
+        "initcall_blacklist=simpledrm_platform_driver_init"
         "intel_iommu=on"
-      ];
-
-      initrd.availableKernelModules = [
-        "vmd" # lsmod | grep vmd
       ];
     };
 

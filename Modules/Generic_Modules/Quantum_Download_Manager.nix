@@ -67,28 +67,50 @@
         '';
 
         preFixup = ''
-          gappsWrapperArgs+=(
-            --prefix PATH : "${
-              final.lib.makeBinPath (
-                with final;
-                [
-                  ffmpeg # FIXME: Not Being Discovered
-                  yt-dlp
-                ]
-              )
-            }"
+            mkdir --parents "$out/libexec"
+            mv "$out/bin/qdm" "$out/libexec/qdm-real"
 
-            --prefix LD_LIBRARY_PATH : "${
-              final.lib.makeLibraryPath (
-                with final;
-                [
-                  glib
-                  gtk3
-                  libayatana-appindicator
-                ]
-              )
-            }"
-          )
+            cat > "$out/bin/qdm" <<'EOF'
+          #!${final.runtimeShell}
+          set -euo pipefail
+
+          data_home_directory="''${XDG_DATA_HOME:-$HOME/.local/share}"
+          tools_directory="$data_home_directory/com.parveenbhadoo.qdm/tools"
+
+          mkdir --parents "$tools_directory"
+
+          ln -sfn "${final.lib.getExe final.yt-dlp}" "$tools_directory/yt-dlp"
+          ln -sfn "${final.lib.getExe final.ffmpeg-full}" "$tools_directory/ffmpeg"
+
+          exec @QDM_REAL@ "$@"
+          EOF
+
+            substituteInPlace "$out/bin/qdm" --replace-fail '@QDM_REAL@' "$out/libexec/qdm-real"
+
+            chmod +x "$out/bin/qdm"
+
+            gappsWrapperArgs+=(
+              --prefix PATH : "${
+                final.lib.makeBinPath (
+                  with final;
+                  [
+                    ffmpeg-full
+                    yt-dlp
+                  ]
+                )
+              }"
+
+              --prefix LD_LIBRARY_PATH : "${
+                final.lib.makeLibraryPath (
+                  with final;
+                  [
+                    glib
+                    gtk3
+                    libayatana-appindicator
+                  ]
+                )
+              }"
+            )
         '';
       };
     })

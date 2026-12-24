@@ -42,6 +42,7 @@
                 # gnupg # BUG: Marked as Broken
                 # grpc # BUG: Marked as Broken
                 # imap # BUG: Marked as Broken
+                # inotify # Build Failure
                 # memprof # FIXME: Build Failure
                 # smbclient # BUG: Marked as Broken
                 # xdebug # BUG: Marked as Broken
@@ -59,7 +60,6 @@
                 ftp
                 iconv
                 imagick
-                inotify
                 intl
                 mailparse
                 mbstring

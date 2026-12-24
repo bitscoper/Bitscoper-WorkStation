@@ -43,8 +43,8 @@
             click-to-exit = true;
             hover-select = true;
 
-            case-sensitive = false;
             fixed-num-lines = true;
+            case-sensitive = false;
             sort = true;
             cycle = true;
 
@@ -196,6 +196,7 @@
 
               listview = {
                 fixed-height = makeLiteral "0px";
+                lines = 8;
                 border = makeLiteral "0px";
                 scrollbar = true;
                 padding = makeLiteral "0px";

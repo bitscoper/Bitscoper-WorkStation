@@ -105,7 +105,7 @@
                 id = "jabopobgcpjmedljpbcaablpmlmfcogm";
                 version = "3.3.0";
               }) # "WhatFont"
-            ];
+            ]; # FIXME: Requires Multiple Invocation
         };
 
         catppuccin.chromium.enable = false; # Done Manually Instead
@@ -114,7 +114,7 @@
           {
             _args = [
               "SUPER + W"
-              (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm-app -- chromium-browser.desktop\")")
+              (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"chromium-browser\")")
             ];
           }
           {

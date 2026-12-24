@@ -73,7 +73,7 @@
               spacing = builtins.floor (config.customOptions.factorOfSize / 2.0);
 
               modules-left = [
-                "group/backlight-and-idle-inhibitor"
+                "group/idle-inhibitor-and-backlight"
                 "group/wireplumber-and-bluetooth"
                 "battery"
                 "group/cpu-and-load-and-temperature"
@@ -93,10 +93,10 @@
                 "group/taskbar-and-workspaces"
               ];
 
-              "group/backlight-and-idle-inhibitor" = {
+              "group/idle-inhibitor-and-backlight" = {
                 modules = [
-                  "backlight"
                   "idle_inhibitor"
+                  "backlight"
                 ];
                 drawer = {
                   click-to-reveal = false;
@@ -104,6 +104,20 @@
                   transition-duration = config.customOptions.factorOfTransitionDuration;
                 };
                 orientation = "inherit";
+              };
+
+              idle_inhibitor = {
+                start-activated = false;
+
+                format = "{icon}";
+                format-icons = {
+                  activated = "";
+                  deactivated = "";
+                };
+
+                tooltip = true;
+                tooltip-format-activated = "{status}";
+                tooltip-format-deactivated = "{status}";
               };
 
               backlight = {
@@ -132,20 +146,6 @@
                 on-scroll-down = "brightnessctl set 1%-";
 
                 on-click = "uwsm-app -- nwg-displays.desktop & uwsm-app -- com.sidevesh.Luminance.desktop";
-              };
-
-              idle_inhibitor = {
-                start-activated = false;
-
-                format = "{icon}";
-                format-icons = {
-                  activated = "";
-                  deactivated = "";
-                };
-
-                tooltip = true;
-                tooltip-format-activated = "{status}";
-                tooltip-format-deactivated = "{status}";
               };
 
               "group/wireplumber-and-bluetooth" = {
@@ -344,6 +344,7 @@
               };
 
               network = {
+                family = "ipv4_6";
                 interval = 1; # 1 Second
 
                 format = "{bandwidthUpBytes} {bandwidthDownBytes}";
@@ -532,8 +533,8 @@
               margin-left: 0px;
             }
 
-            #backlight,
             #idle_inhibitor,
+            #backlight,
             #wireplumber,
             #bluetooth,
             #battery,
@@ -557,7 +558,7 @@
               color: @lavender;
             }
 
-            #idle_inhibitor,
+            #backlight,
             #bluetooth,
             #load,
             #temperature,
@@ -667,8 +668,8 @@
               color: @blue;
             }
 
-            #backlight:hover,
             #idle_inhibitor:hover,
+            #backlight:hover,
             #wireplumber:hover,
             #bluetooth:hover,
             #battery:hover,

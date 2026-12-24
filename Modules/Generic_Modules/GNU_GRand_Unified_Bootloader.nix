@@ -26,57 +26,46 @@
       })
     ];
 
-    boot = {
-      blacklistedKernelModules = [
-        # "efifb"
-        # "simplefb"
-      ]; # TODO: Set
+    boot.loader = {
+      efi.canTouchEfiVariables = true;
 
-      kernelParams = [
-        # "initcall_blacklist=simpledrm_platform_driver_init"
-      ]; # TODO: Set
+      grub = {
+        enable = true;
 
-      loader = {
-        efi.canTouchEfiVariables = true;
+        copyKernels = true;
 
-        grub = {
+        efiSupport = true;
+        zfsSupport = true;
+        enableCryptodisk = true;
+        useOSProber = false;
+
+        fsIdentifier = "uuid";
+        device = "nodev";
+
+        gfxmodeEfi = "${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.width)}x${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.height)},auto";
+        gfxpayloadEfi = "keep";
+        splashMode = "normal";
+
+        theme = "${pkgs.catppuccin-grub}/";
+        splashImage = pkgs.lib.mkForce config.customOptions.pathOfThemedBgrtPngFile;
+
+        configurationLimit = 100;
+        extraEntriesBeforeNixOS = false;
+
+        memtest86 = {
           enable = true;
 
-          copyKernels = true;
-
-          efiSupport = true;
-          zfsSupport = true;
-          enableCryptodisk = true;
-          useOSProber = false;
-
-          fsIdentifier = "uuid";
-          device = "nodev";
-
-          gfxmodeEfi = "${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.width)}x${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.height)},auto";
-          gfxpayloadEfi = "keep";
-          splashMode = "normal";
-
-          theme = "${pkgs.catppuccin-grub}/";
-          splashImage = pkgs.lib.mkForce config.customOptions.pathOfThemedBgrtPngFile;
-
-          configurationLimit = 100;
-          extraEntriesBeforeNixOS = false;
-
-          memtest86 = {
-            enable = true;
-
-            params = [
-              "btrace"
-            ];
-          };
-
-          forceInstall = false;
-
-          timeoutStyle = "hidden"; # Press F4 for Menu
+          params = [
+            "btrace"
+          ];
         };
 
-        timeout = 0; # 0 Second
+        forceInstall = false;
+
+        timeoutStyle = "hidden"; # Press F4 for Menu
       };
+
+      timeout = 0; # 0 Second
     };
 
     catppuccin.grub.enable = false; # Done Manually Instead

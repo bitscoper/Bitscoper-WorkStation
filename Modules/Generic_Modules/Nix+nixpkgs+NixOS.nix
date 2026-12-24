@@ -5,16 +5,6 @@
   pkgs,
   ...
 }:
-let
-  # stableNixPackages =
-  #   import
-  #     (fetchTarball {
-  #       url = "https://github.com/NixOS/nixpkgs/archive/refs/heads/nixos-26.11.tar.gz";
-  #     })
-  #     {
-  #       config = config.nixpkgs.config;
-  #     };
-in
 {
   _class = "nixos";
 

@@ -140,7 +140,7 @@
                   brightness = 1.0;
                   contrast = 1.0;
                   size = 1;
-                  passes = 3;
+                  passes = 4;
                   noise = 0.0;
                 };
 

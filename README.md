@@ -10,9 +10,9 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (143)
+### Modules (142)
 
-#### Generic Modules (134)
+#### Generic Modules (133)
 
 - [AppImage](Modules/Generic_Modules/AppImage.nix)
 - [Archive Managers](Modules/Generic_Modules/Archive_Managers.nix)
@@ -117,7 +117,6 @@ My NixOS Configuration
 - [Scanner Access Now Easy, ipp-usb](Modules/Generic_Modules/Scanner_Access_Now_Easy+ipp-usb.nix)
 - [Simple Desktop Display Manager](Modules/Generic_Modules/Simple_Desktop_Display_Manager.nix)
 - [Small Computer System Interface](Modules/Generic_Modules/Small_Computer_System_Interface.nix)
-- [smartd, systembus-notify](Modules/Generic_Modules/smartd+systembus-notify.nix)
 - [Sudo](Modules/Generic_Modules/Sudo.nix)
 - [SwayNotificationCenter](Modules/Generic_Modules/SwayNotificationCenter.nix)
 - [sysctl](Modules/Generic_Modules/sysctl.nix)

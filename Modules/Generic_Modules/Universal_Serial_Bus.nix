@@ -15,6 +15,7 @@
       ];
 
       initrd.availableKernelModules = [
+        "uas" # lsmod | grep uas
         "usb_storage" # lsmod | grep usb_storage
       ];
     };
