@@ -20,6 +20,7 @@
     ./Modules/Generic_Modules/chrony.nix
     ./Modules/Generic_Modules/cliphist.nix
     ./Modules/Generic_Modules/Cockpit.nix
+    ./Modules/Generic_Modules/Common_UNIX_Printing_System+ipp-usb.nix
     ./Modules/Generic_Modules/Contour.nix
     ./Modules/Generic_Modules/Coreutils.nix
     ./Modules/Generic_Modules/CPU-X.nix
@@ -108,7 +109,7 @@
     ./Modules/Generic_Modules/Resources.nix
     ./Modules/Generic_Modules/Rofi.nix
     ./Modules/Generic_Modules/rtl-sdr.nix
-    ./Modules/Generic_Modules/Scanner_Access_Now_Easy+ipp-usb.nix
+    ./Modules/Generic_Modules/Scanner_Access_Now_Easy.nix
     ./Modules/Generic_Modules/Simple_Desktop_Display_Manager.nix
     ./Modules/Generic_Modules/Small_Computer_System_Interface.nix
     ./Modules/Generic_Modules/Sudo.nix

@@ -26,8 +26,6 @@
     };
 
     services = {
-      ipp-usb.enable = true;
-
       udev.packages = with pkgs; [
         sane-airscan
       ];
@@ -36,7 +34,6 @@
     };
 
     users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
-      "lp"
       "scanner"
     ];
 

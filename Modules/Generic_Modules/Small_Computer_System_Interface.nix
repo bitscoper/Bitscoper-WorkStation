@@ -22,11 +22,21 @@
 
     powerManagement.scsiLinkPolicy = "max_performance";
 
-    hardware.block.scheduler."sd[a-z]" = "none";
+    hardware.block.scheduler = {
+      "sd[a-z]" = "none";
+      "sr[0-9]*" = "none";
+    };
 
     environment.systemPackages = with pkgs; [
+      eject
       hdparm
+      kdePackages.audex
       lsscsi
+
+      (handbrake.override {
+        useFdk = true;
+        useGtk = true;
+      })
     ];
   };
 }

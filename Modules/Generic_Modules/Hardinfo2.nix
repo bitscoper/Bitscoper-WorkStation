@@ -12,7 +12,7 @@
     nixpkgs.overlays = [
       (final: previous: {
         hardinfo2 = previous.hardinfo2.override {
-          printingSupport = true;
+          printingSupport = config.services.printing.enable;
         };
       })
     ];

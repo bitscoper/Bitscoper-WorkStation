@@ -40,7 +40,7 @@
         VisualSearchEnabled = true;
         SearchSuggestEnabled = true;
         TranslateEnabled = true;
-        PrintingEnabled = true;
+        PrintingEnabled = config.services.printing.enable;
 
         HttpsOnlyMode = "enabled";
         OfferToSaveLogins = false;

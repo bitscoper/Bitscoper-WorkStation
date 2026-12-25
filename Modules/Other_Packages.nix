@@ -301,11 +301,6 @@ in
           useQt = false;
         })
 
-        (handbrake.override {
-          useFdk = true;
-          useGtk = true;
-        })
-
         (testdisk-qt.override {
           enableExtFs = true;
           enableNtfs = true;
@@ -322,7 +317,6 @@ in
       ]
 
       ++ (with pkgs.kdePackages; [
-        audex
         kalgebra
         kalzium
         kcachegrind
