@@ -215,7 +215,6 @@ in
         sherlock
         sleuthkit
         smag
-        smartmontools
         songrec
         soundconverter
         speedtest

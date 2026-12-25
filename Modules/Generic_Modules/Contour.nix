@@ -39,13 +39,19 @@
     };
 
     nixpkgs.overlays = [
-      # (final: previous: {
-      #   contour = previous.contour.overrideAttrs (oldAttributes: {
-      #     postPatch = (oldAttributes.postPatch or "") + ''
-      #       substituteInPlace src/contour/qml/TerminalPane.qml --replace-fail 'border.color: "#3daee9"' 'border.color: "#1e1e2e"'
-      #     '';
-      #   });
-      # }) # Blends the Hardcoded Border Color of Active Pane with the Background Color (Base of Catppuccin Mocha) to Hide # FIXME: Build Failure
+      (final: previous: {
+        contour = previous.contour.overrideAttrs (oldAttributes: {
+          enableParallelBuilding = false;
+
+          env = (oldAttributes.env or { }) // {
+            CMAKE_BUILD_PARALLEL_LEVEL = "1";
+          };
+
+          postPatch = (oldAttributes.postPatch or "") + ''
+            substituteInPlace src/contour/qml/TerminalPane.qml --replace-fail 'border.color: "#3daee9"' 'border.color: "#1e1e2e"'
+          '';
+        });
+      }) # Blends the Hardcoded Border Color of Active Pane with the Background Color (Base of Catppuccin Mocha) to Hide
     ];
 
     environment = {

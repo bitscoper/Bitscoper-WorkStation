@@ -36,7 +36,7 @@
     ./Modules/Generic_Modules/Fcitx_5+OpenBangla_Keyboard.nix
     ./Modules/Generic_Modules/fdroidcl.nix
     ./Modules/Generic_Modules/FFmpeg.nix
-    ./Modules/Generic_Modules/File_Systems+PAM_Mount+KDE_Partition_Manager.nix
+    ./Modules/Generic_Modules/File_Systems+PAM_Mount+KDE_Partition_Manager+SMART.nix
     ./Modules/Generic_Modules/Flutter+Android_SDK+Java.nix
     ./Modules/Generic_Modules/Fonts+Font_Manager.nix
     ./Modules/Generic_Modules/fprintd.nix

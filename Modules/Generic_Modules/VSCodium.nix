@@ -28,7 +28,6 @@
               pkgs.vscode-extensions."13xforever".language-x86-64-assembly
             ]
             ++ (with pkgs.vscode-extensions; [
-              aaron-bond.better-comments
               adpyke.codesnap
               adzero.vscode-sievehighlight
               albymor.increment-selection

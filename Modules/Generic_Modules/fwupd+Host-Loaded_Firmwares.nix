@@ -34,7 +34,7 @@
       systemPackages = with pkgs; [
         fwupd-efi
         gnome-firmware
-        uefi-firmware-parser
+        uefitool
       ];
 
       shellAliases = {

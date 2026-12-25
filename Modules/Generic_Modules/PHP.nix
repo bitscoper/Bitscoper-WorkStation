@@ -42,11 +42,9 @@
                 # gnupg # BUG: Marked as Broken
                 # grpc # BUG: Marked as Broken
                 # imap # BUG: Marked as Broken
-                # inotify # Build Failure
+                # inotify # FIXME: Build Failure
                 # memprof # FIXME: Build Failure
-                # smbclient # BUG: Marked as Broken
                 # xdebug # BUG: Marked as Broken
-                # xml # Already Added
                 # yaml # BUG: Marked as Broken
                 bcmath
                 bz2

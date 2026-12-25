@@ -53,6 +53,7 @@
       f2fs-tools
       genromfs
       gfs2-utils
+      gsmartcontrol
       hfsprogs
       hfsutils
       jfsutils
@@ -62,6 +63,7 @@
       ntfs3g
       openafs
       parted
+      smartmontools
       udftools
       xfs-undelete
       xfsdump

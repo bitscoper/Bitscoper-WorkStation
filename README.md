@@ -42,7 +42,7 @@ My NixOS Configuration
 - [Fcitx 5, OpenBangla Keyboard](Modules/Generic_Modules/Fcitx_5+OpenBangla_Keyboard.nix)
 - [fdroidcl](Modules/Generic_Modules/fdroidcl.nix)
 - [FFmpeg](Modules/Generic_Modules/FFmpeg.nix)
-- [File Systems, PAM Mount, KDE Partition Manager](Modules/Generic_Modules/File_Systems+PAM_Mount+KDE_Partition_Manager.nix)
+- [File Systems, PAM Mount, KDE Partition Manager, SMART](Modules/Generic_Modules/File_Systems+PAM_Mount+KDE_Partition_Manager+SMART.nix)
 - [Flutter, Android SDK, Java](Modules/Generic_Modules/Flutter+Android_SDK+Java.nix)
 - [Fonts, Font Manager](Modules/Generic_Modules/Fonts+Font_Manager.nix)
 - [fprintd](Modules/Generic_Modules/fprintd.nix)
