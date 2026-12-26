@@ -10,9 +10,9 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (143)
+### Modules (144)
 
-#### Generic Modules (134)
+#### Generic Modules (135)
 
 - [AppImage](Modules/Generic_Modules/AppImage.nix)
 - [Archive Managers](Modules/Generic_Modules/Archive_Managers.nix)
@@ -148,6 +148,7 @@ My NixOS Configuration
 - [WayVNC](Modules/Generic_Modules/WayVNC.nix)
 - [Wireshark](Modules/Generic_Modules/Wireshark.nix)
 - [XDG](Modules/Generic_Modules/XDG.nix)
+- [zram](Modules/Generic_Modules/zram.nix)
 
 #### Hardware Specific Modules (6)
 

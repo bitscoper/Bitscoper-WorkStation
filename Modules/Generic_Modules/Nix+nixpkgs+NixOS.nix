@@ -23,17 +23,21 @@
         ];
 
         sandbox = true;
-        auto-optimise-store = true;
+
+        require-sigs = true;
 
         trusted-users = [
           "@wheel"
         ];
 
-        require-sigs = true;
-        trusted-substituters = config.nix.settings.substituters;
-
         cores = 0; # 0 = All
         max-jobs = 1;
+
+        keep-derivations = false;
+        keep-outputs = false;
+        keep-build-log = false;
+        keep-failed = false;
+        auto-optimise-store = true;
       };
 
       daemon.enable = true;

@@ -27,20 +27,20 @@
     ];
 
     boot.loader = {
-      efi.canTouchEfiVariables = true;
+      efi.canTouchEfiVariables = !config.boot.loader.grub.efiInstallAsRemovable;
 
       grub = {
         enable = true;
 
+        efiSupport = true;
+        efiInstallAsRemovable = true;
+        device = "nodev";
+
         copyKernels = true;
 
-        efiSupport = true;
-        zfsSupport = true;
-        enableCryptodisk = true;
-        useOSProber = false;
-
         fsIdentifier = "uuid";
-        device = "nodev";
+        enableCryptodisk = true;
+        zfsSupport = true;
 
         gfxmodeEfi = "${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.width)}x${pkgs.lib.toString (config.customOptions.hardwareSpecificConfiguration.screen.height)},auto";
         gfxpayloadEfi = "keep";
@@ -59,6 +59,8 @@
             "btrace"
           ];
         };
+
+        useOSProber = false;
 
         forceInstall = false;
 

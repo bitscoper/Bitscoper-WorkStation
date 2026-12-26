@@ -38,12 +38,16 @@ in
         vfat = true;
       };
 
+      loader.efi.efiSysMountPoint = "/boot";
+
       tmp.cleanOnBoot = true;
     };
 
     swapDevices = [
       {
         device = "/dev/mapper/luks-${uuidOfSwapPartition}";
+
+        priority = 0; # Lowest
 
         discardPolicy = "both";
       }

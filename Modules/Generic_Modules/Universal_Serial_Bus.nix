@@ -11,12 +11,13 @@
     boot = {
       kernelModules = [
         "usbhid" # lsmod | grep usbhid
-        "xhci_pci" # lsmod | grep xhci_pci
       ];
 
       initrd.availableKernelModules = [
+        "ehci_pci" # lsmod | grep ehci_pci
         "uas" # lsmod | grep uas
         "usb_storage" # lsmod | grep usb_storage
+        "xhci_pci" # lsmod | grep xhci_pci
       ];
     };
 

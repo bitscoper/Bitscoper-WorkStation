@@ -142,6 +142,7 @@
     ./Modules/Generic_Modules/WayVNC.nix
     ./Modules/Generic_Modules/Wireshark.nix
     ./Modules/Generic_Modules/XDG.nix
+    ./Modules/Generic_Modules/zram.nix
 
     ./Modules/Hardware_Specific_Modules/ASUS_PRIME_H410M-E/ASUS_PRIME_H410M-E.nix
     ./Modules/Hardware_Specific_Modules/ASUS_PRIME_H410M-E/TWSSD256TW300.nix
