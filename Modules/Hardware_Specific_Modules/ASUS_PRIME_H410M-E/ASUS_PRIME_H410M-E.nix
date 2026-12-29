@@ -59,30 +59,6 @@
       };
     };
 
-    systemd.services.set-intel-uhd-graphics-630-to-maximum-frequency = {
-      description = "Set Intel UHD Graphics 630 to Maximum Frequency";
-
-      wantedBy = [
-        "multi-user.target"
-      ];
-      after = [
-        "systemd-udev-settle.service"
-      ];
-
-      serviceConfig = {
-        Type = "oneshot";
-        RemainAfterExit = true;
-      };
-
-      script = ''
-        for card in /sys/class/drm/card*; do
-          if [ -e "$card/gt_max_freq_mhz" ] && [ -e "$card/gt_min_freq_mhz" ]; then
-            cat "$card/gt_max_freq_mhz" > "$card/gt_min_freq_mhz"
-          fi
-        done
-      '';
-    };
-
     services.thermald = {
       enable = true;
       package = pkgs.thermald;
@@ -98,9 +74,7 @@
         automate_fan_speed = "echo 5 | sudo tee /sys/devices/platform/nct6775.*/hwmon/hwmon*/pwm{1,2}_enable > /dev/null";
       };
 
-      variables = {
-        LIBVA_DRIVER_NAME = "iHD";
-      };
+      sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
       systemPackages = with pkgs; [
         intel-gpu-tools

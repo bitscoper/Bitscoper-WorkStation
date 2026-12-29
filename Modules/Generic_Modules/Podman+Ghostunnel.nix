@@ -9,41 +9,37 @@
   _class = "nixos";
 
   config = {
-    virtualisation = {
-      podman = {
+    virtualisation.podman = {
+      enable = true;
+      package = pkgs.podman;
+      extraRuntimes = with pkgs; [
+        runc
+      ];
+
+      dockerCompat = true;
+      dockerSocket.enable = true;
+
+      networkSocket = {
         enable = true;
-        package = pkgs.podman;
-        extraRuntimes = with pkgs; [
-          runc
-        ];
 
-        dockerCompat = true;
-        dockerSocket.enable = true;
+        server = "ghostunnel";
 
-        networkSocket = {
-          enable = true;
+        listenAddress = "0.0.0.0";
+        port = 2376;
 
-          server = "ghostunnel";
+        tls = {
+          cert = config.customOptions.pathsOfTlsCertificateFiles.certificate;
+          key = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
 
-          listenAddress = "0.0.0.0";
-          port = 2376;
-
-          tls = {
-            cert = config.customOptions.pathsOfTlsCertificateFiles.certificate;
-            key = config.customOptions.pathsOfTlsCertificateFiles.privateKey;
-
-            cacert = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
-          };
-
-          openFirewall = true;
+          cacert = config.customOptions.pathsOfTlsCertificateFiles.caCertificate;
         };
 
-        defaultNetwork.settings.dns_enabled = true;
-
-        autoPrune.enable = true;
+        openFirewall = true;
       };
 
-      oci-containers.backend = "podman";
+      defaultNetwork.settings.dns_enabled = true;
+
+      autoPrune.enable = true;
     };
 
     services.cockpit.plugins = with pkgs; [

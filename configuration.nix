@@ -72,6 +72,7 @@
     ./Modules/Generic_Modules/Kernel_Virtual_Machine+libvirt+QEMU+SPICE+Virtual_Machine_Manager.nix
     ./Modules/Generic_Modules/Kernel.nix
     ./Modules/Generic_Modules/Kubernetes+etcd+flannel+containerd.nix
+    ./Modules/Generic_Modules/LibreOffice+Papers.nix
     ./Modules/Generic_Modules/LocalSend.nix
     ./Modules/Generic_Modules/logrotate.nix
     ./Modules/Generic_Modules/Loupe+Nocturne+Cine.nix
@@ -92,10 +93,8 @@
     ./Modules/Generic_Modules/nwg-bar.nix
     ./Modules/Generic_Modules/nwg-drawer.nix
     ./Modules/Generic_Modules/Ollama.nix
-    ./Modules/Generic_Modules/OnlyOffice.nix
     ./Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix
     ./Modules/Generic_Modules/OpenSSH.nix
-    ./Modules/Generic_Modules/Papers.nix
     ./Modules/Generic_Modules/PHP.nix
     ./Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix
     ./Modules/Generic_Modules/Playerctl.nix

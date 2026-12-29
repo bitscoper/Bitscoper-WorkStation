@@ -57,7 +57,7 @@
         ];
 
         browsing = true;
-        webInterface = true;
+        webInterface = false;
 
         defaultShared = true;
         startWhenNeeded = true;
@@ -74,7 +74,7 @@
           ServerTokens Full
           ServerAdmin root@${config.networking.fqdn}
           BrowseLocalProtocols all
-          BrowseWebIF On
+          BrowseWebIF Off
           HostNameLookups On
           AccessLogLevel config
           AutoPurgeJobs Yes

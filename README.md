@@ -10,9 +10,9 @@ My NixOS Configuration
 
 ## Details
 
-### Modules (145)
+### Modules (144)
 
-#### Generic Modules (136)
+#### Generic Modules (135)
 
 - [AppImage](Modules/Generic_Modules/AppImage.nix)
 - [Archive Managers](Modules/Generic_Modules/Archive_Managers.nix)
@@ -78,6 +78,7 @@ My NixOS Configuration
 - [Kernel Virtual Machine, libvirt, QEMU, SPICE, Virtual Machine Manager](Modules/Generic_Modules/Kernel_Virtual_Machine+libvirt+QEMU+SPICE+Virtual_Machine_Manager.nix)
 - [Kernel](Modules/Generic_Modules/Kernel.nix)
 - [Kubernetes, etcd, flannel, containerd](Modules/Generic_Modules/Kubernetes+etcd+flannel+containerd.nix)
+- [LibreOffice, Papers](Modules/Generic_Modules/LibreOffice+Papers.nix)
 - [LocalSend](Modules/Generic_Modules/LocalSend.nix)
 - [logrotate](Modules/Generic_Modules/logrotate.nix)
 - [Loupe, Nocturne, Cine](Modules/Generic_Modules/Loupe+Nocturne+Cine.nix)
@@ -98,10 +99,8 @@ My NixOS Configuration
 - [nwg-bar](Modules/Generic_Modules/nwg-bar.nix)
 - [nwg-drawer](Modules/Generic_Modules/nwg-drawer.nix)
 - [Ollama](Modules/Generic_Modules/Ollama.nix)
-- [OnlyOffice](Modules/Generic_Modules/OnlyOffice.nix)
 - [Open Broadcaster Software Studio](Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix)
 - [OpenSSH](Modules/Generic_Modules/OpenSSH.nix)
-- [Papers](Modules/Generic_Modules/Papers.nix)
 - [PHP](Modules/Generic_Modules/PHP.nix)
 - [PipeWire, WirePlumber, Easy Effects, Real Time Audio](Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix)
 - [Playerctl](Modules/Generic_Modules/Playerctl.nix)
