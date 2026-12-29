@@ -146,19 +146,24 @@
         wayland.windowManager.hyprland.settings.bind = [
           {
             _args = [
-              "SUPER + ALT + W"
+              "SUPER + W"
               (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm-app -- firefox-devedition.desktop\")")
             ];
           }
 
           {
             _args = [
-              "SUPER + ALT + SHIFT + W"
+              "SUPER + SHIFT + W"
               (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"uwsm-app -- firefox-devedition --private-window\")")
             ];
           }
         ];
       }
     ];
+
+    xdg.mime.defaultApplications = {
+      "x-scheme-handler/http" = "firefox-devedition.desktop";
+      "x-scheme-handler/https" = "firefox-devedition.desktop";
+    };
   };
 }

@@ -113,23 +113,18 @@
         wayland.windowManager.hyprland.settings.bind = [
           {
             _args = [
-              "SUPER + W"
+              "SUPER + ALT + W"
               (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"chromium-browser\")")
             ];
           }
           {
             _args = [
-              "SUPER + SHIFT + W"
+              "SUPER + ALT +SHIFT + W"
               (pkgs.lib.generators.mkLuaInline "hl.dsp.exec_cmd(\"chromium-browser --incognito\")")
             ];
           }
         ];
       }
     ];
-
-    xdg.mime.defaultApplications = {
-      "x-scheme-handler/http" = "chromium-browser.desktop";
-      "x-scheme-handler/https" = "chromium-browser.desktop";
-    };
   };
 }

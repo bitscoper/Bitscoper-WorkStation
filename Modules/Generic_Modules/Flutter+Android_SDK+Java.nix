@@ -28,10 +28,7 @@ let
           })) # Fixes Error
           cmake-4-1-2
 
-          # cmdline-tools-latest # FIXME: Build Failure
-          cmdline-tools-23-0
-
-          emulator
+          cmdline-tools-latest
 
           ndk-28-2-13676358
           ndk-29-0-14206865
@@ -52,8 +49,6 @@ let
           platforms-android-37-0
           platforms-android-37-1
           platforms-android-37-2
-
-          system-images-android-37-0-default-x86-64
         ] # https://github.com/tadfisher/android-nixpkgs/tree/main/channels/
       );
 in
