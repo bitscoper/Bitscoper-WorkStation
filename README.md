@@ -82,7 +82,7 @@ My NixOS Configuration
 - [LocalSend](Modules/Generic_Modules/LocalSend.nix)
 - [logrotate](Modules/Generic_Modules/logrotate.nix)
 - [Loupe, Nocturne, Cine](Modules/Generic_Modules/Loupe+Nocturne+Cine.nix)
-- [Lutris, GameMode, MangoHud, umu, Gamepad](Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu+Gamepad.nix)
+- [Lutris, GameMode, MangoHud, umu, Proton, Gamepad](Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu+Proton+Gamepad.nix)
 - [MariaDB](Modules/Generic_Modules/MariaDB.nix)
 - [Model Context Protocol Servers](Modules/Generic_Modules/Model_Context_Protocol_Servers.nix)
 - [ModemManager](Modules/Generic_Modules/ModemManager.nix)

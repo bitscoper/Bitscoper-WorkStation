@@ -32,6 +32,8 @@
 
     environment = {
       systemPackages = with pkgs; [
+        efibootmgr
+        efivar
         fwupd-efi
         gnome-firmware
         uefitool

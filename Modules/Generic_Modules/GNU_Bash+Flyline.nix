@@ -87,6 +87,8 @@
                 _SKIP_RULER=1
               }
             fi
+
+            export TERM=xterm-256color
           '';
         };
       }

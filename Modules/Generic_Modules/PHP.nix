@@ -40,7 +40,6 @@
               ++ (with all; [
                 # decimal # BUG: Marked as Broken
                 # gnupg # BUG: Marked as Broken
-                # grpc # BUG: Marked as Broken
                 # imap # BUG: Marked as Broken
                 # inotify # FIXME: Build Failure
                 # memprof # FIXME: Build Failure

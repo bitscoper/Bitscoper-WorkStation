@@ -171,6 +171,11 @@ in
               }
             );
 
+            protonPackages = with pkgs; [
+              proton-ge-bin
+            ];
+            defaultWinePackage = pkgs.proton-ge-bin;
+
             extraPackages =
               with pkgs;
               [

@@ -229,7 +229,7 @@
 
                   font:
                     locator: Native
-                    strict_spacing: true
+                    strict_spacing: false
 
                     builtin_box_drawing: false
                     text_shaping:

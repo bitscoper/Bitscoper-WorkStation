@@ -64,7 +64,6 @@
               jellyedwards.gitsweep
               jnoortheen.nix-ide
               jock.svg
-              llvm-org.lldb-vscode
               lokalise.i18n-ally
               ltex-plus.vscode-ltex-plus
               mads-hartmann.bash-ide-vscode
@@ -133,13 +132,7 @@
               vscode-pull-request-github
             ])
 
-            ++ (with pkgs.vscode-extensions.graphql; [
-              vscode-graphql
-              vscode-graphql-syntax
-            ])
-
             ++ (with pkgs.vscode-extensions.llvm-vs-code-extensions; [
-              lldb-dap
               vscode-clangd
             ])
 

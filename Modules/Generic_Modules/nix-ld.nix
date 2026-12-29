@@ -14,12 +14,7 @@
       enable = true;
       package = pkgs.nix-ld;
 
-      libraries =
-        options.programs.nix-ld.libraries.default
-        ++ (with pkgs; [
-          llvmPackages.stdenv.cc.cc.lib
-          stdenv.cc.cc.lib
-        ]);
+      libraries = options.programs.nix-ld.libraries.default;
     };
 
     environment = {

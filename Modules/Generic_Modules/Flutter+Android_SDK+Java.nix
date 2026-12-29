@@ -83,8 +83,6 @@ in
           cmake-format
           cmake-lint
           flutter
-          lld_22
-          llvm_22
           msitools
           ninja
           pana

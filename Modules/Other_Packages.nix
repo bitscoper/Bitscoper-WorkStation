@@ -77,8 +77,6 @@ in
         dnsrecon
         dot2tex
         dvb-apps
-        efibootmgr
-        efivar
         egypt
         elf-dissector
         eloquent
@@ -118,7 +116,6 @@ in
         goldendict-ng
         google-lighthouse
         graphviz
-        grpc_cli
         gtk-frdp
         gtkhash
         gucharmap

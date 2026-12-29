@@ -76,7 +76,7 @@
     ./Modules/Generic_Modules/LocalSend.nix
     ./Modules/Generic_Modules/logrotate.nix
     ./Modules/Generic_Modules/Loupe+Nocturne+Cine.nix
-    ./Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu+Gamepad.nix
+    ./Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu+Proton+Gamepad.nix
     ./Modules/Generic_Modules/MariaDB.nix
     ./Modules/Generic_Modules/Model_Context_Protocol_Servers.nix
     ./Modules/Generic_Modules/ModemManager.nix
