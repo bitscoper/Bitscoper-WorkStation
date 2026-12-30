@@ -65,7 +65,6 @@ in
         crow-translate
         cve-bin-tool
         cyclonedx-cli
-        daemon
         darktable
         dbeaver-bin # To Use the GTK Theme: Window > Preferences > "User Interface" > Appearance > Uncheck "Enable theming"
         ddrescue
@@ -73,10 +72,8 @@ in
         delineate
         desktop-file-utils
         dippi
-        dmidecode
         dnsrecon
         dot2tex
-        dvb-apps
         egypt
         elf-dissector
         eloquent
@@ -88,8 +85,6 @@ in
         fastlane
         fdt-viewer
         fdupes
-        file
-        fileinfo
         filen-desktop
         findutils
         flare-floss
@@ -102,9 +97,6 @@ in
         genealogos-cli
         gerbolyze
         gimp-with-plugins
-        glib
-        glib-networking
-        glibc
         gnome-characters
         gnome-frog
         gnome-multi-writer
@@ -160,15 +152,12 @@ in
         lyto
         lyx
         macchanger
-        mailcap
         memtester
         metronome
         mfcuk
         mfoc
-        mokutil
         morphosis
         mousam
-        mtools
         mtr-gui # mtr --gtk
         nethogs
         newsflash
@@ -180,7 +169,6 @@ in
         packet
         paleta
         paper-clip
-        parallel-full
         patchelf
         pciutils
         pdfarranger
@@ -188,8 +176,6 @@ in
         picard
         picard-tools
         play
-        poop # POOP = Performance Optimizer Observation Platform
-        powershell
         procps
         profile-cleaner
         protocol
@@ -201,10 +187,8 @@ in
         qtrvsim
         raider
         rdap
-        rp-pppoe
         runme
         sbom2dot
-        schroedinger
         scorecard
         seer # seergdb
         semver-tool
@@ -231,15 +215,11 @@ in
         telegraph
         teleprompter
         terminaltexteffects
-        time
         traitor
         tree
         treegen
-        trueseeing
         trufflehog
-        tsukae
         turnon
-        undollar
         unhide-gui
         universal-android-debloater # uad-ng
         unix-privesc-check
@@ -256,7 +236,6 @@ in
         webfont-bundler
         websocat
         whatfiles
-        which
         whois
         wildcard
         woeusb-ng
@@ -297,6 +276,11 @@ in
           useQt = false;
         })
 
+        (handbrake.override {
+          useFdk = true;
+          useGtk = true;
+        })
+
         (testdisk-qt.override {
           enableExtFs = true;
           enableNtfs = true;
@@ -313,6 +297,7 @@ in
       ]
 
       ++ (with pkgs.kdePackages; [
+        audex
         kalgebra
         kalzium
         kcachegrind

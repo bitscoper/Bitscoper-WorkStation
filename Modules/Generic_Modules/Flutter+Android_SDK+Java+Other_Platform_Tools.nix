@@ -87,11 +87,13 @@ in
           ninja
           pana
           pkg-config
+          powershell
           rubyPackages.cocoapods
           scrcpy
           swift
           swift-format
           swiftpm
+          trueseeing
           zenity
 
           (cmake.override {

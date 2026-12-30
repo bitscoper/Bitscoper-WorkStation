@@ -58,6 +58,7 @@
       hfsutils
       jfsutils
       lvm2
+      mtools
       nilfs-utils
       ntfs2btrfs
       ntfs3g

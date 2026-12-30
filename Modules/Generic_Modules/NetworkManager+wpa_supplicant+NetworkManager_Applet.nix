@@ -77,9 +77,14 @@
       indicator = true;
     };
 
-    environment.systemPackages = [
-      config.programs.nm-applet.package # Also Provides nm-connection-editor
-    ];
+    environment.systemPackages =
+      with pkgs;
+      [
+        rp-pppoe
+      ]
+      ++ [
+        config.programs.nm-applet.package # Also Provides nm-connection-editor
+      ];
 
     users.users."${config.customOptions.usernameOfTheNormalUser}".extraGroups = [
       "networkmanager"

@@ -19,7 +19,8 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      # gnss-sdr
+      # gnss-sdr # FIXME: Build Failure
+      dvb-apps
       gpredict
       noaa-apt
       qsstv

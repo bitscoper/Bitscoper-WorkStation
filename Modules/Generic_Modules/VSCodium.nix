@@ -58,7 +58,6 @@
               ibm.output-colorizer
               iciclesoft.workspacesort
               iliazeus.vscode-ansi
-              inferrinizzard.prettier-sql-vscode
               james-yu.latex-workshop
               jbockle.jbockle-format-files
               jellyedwards.gitsweep
@@ -384,7 +383,6 @@
         ripgrep
         shellcheck
         shfmt
-        sql-formatter
         stylelint
       ]
       ++ (with pkgs.texlivePackages; [

@@ -71,6 +71,9 @@
 
     environment.systemPackages = with pkgs; [
       door-knocker
+      file
+      fileinfo
+      mailcap
       selectdefaultapplication
       xdg-user-dirs
       xdg-user-dirs-gtk

@@ -32,10 +32,12 @@
 
     environment = {
       systemPackages = with pkgs; [
+        dmidecode
         efibootmgr
         efivar
         fwupd-efi
         gnome-firmware
+        mokutil
         uefitool
       ];
 

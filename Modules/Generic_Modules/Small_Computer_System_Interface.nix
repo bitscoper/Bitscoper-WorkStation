@@ -30,13 +30,7 @@
     environment.systemPackages = with pkgs; [
       eject
       hdparm
-      kdePackages.audex
       lsscsi
-
-      (handbrake.override {
-        useFdk = true;
-        useGtk = true;
-      })
     ];
   };
 }

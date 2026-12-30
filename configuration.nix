@@ -37,7 +37,7 @@
     ./Modules/Generic_Modules/fdroidcl.nix
     ./Modules/Generic_Modules/FFmpeg.nix
     ./Modules/Generic_Modules/File_Systems+PAM_Mount+KDE_Partition_Manager+SMART.nix
-    ./Modules/Generic_Modules/Flutter+Android_SDK+Java.nix
+    ./Modules/Generic_Modules/Flutter+Android_SDK+Java+Other_Platform_Tools.nix
     ./Modules/Generic_Modules/Fonts+Font_Manager.nix
     ./Modules/Generic_Modules/fprintd.nix
     ./Modules/Generic_Modules/FUSE.nix
@@ -132,7 +132,7 @@
     ./Modules/Generic_Modules/UPower+systemd-logind+poweralertd.nix
     ./Modules/Generic_Modules/Users.nix
     ./Modules/Generic_Modules/Ventoy.nix
-    ./Modules/Generic_Modules/Virtual_Console+vlock.nix
+    ./Modules/Generic_Modules/Virtual_Console+vlock+Shell_Helpers.nix
     ./Modules/Generic_Modules/vivid.nix
     ./Modules/Generic_Modules/VSCodium.nix
     ./Modules/Generic_Modules/Waybar.nix
@@ -141,7 +141,7 @@
     ./Modules/Generic_Modules/Wayscriber.nix
     ./Modules/Generic_Modules/WayVNC.nix
     ./Modules/Generic_Modules/Wireshark.nix
-    ./Modules/Generic_Modules/XDG.nix
+    ./Modules/Generic_Modules/XDG+MIME.nix
     ./Modules/Generic_Modules/zram.nix
 
     ./Modules/Hardware_Specific_Modules/ASUS_PRIME_H410M-E/ASUS_PRIME_H410M-E.nix
