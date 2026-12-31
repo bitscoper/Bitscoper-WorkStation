@@ -117,7 +117,6 @@
               spacing = builtins.floor (config.customOptions.factorOfSize / 2.0);
 
               modules-left = [
-                "group/clock-and-user"
                 "battery"
                 "group/cpu-and-load-and-temperature"
                 "group/memory-and-disk"
@@ -136,6 +135,7 @@
                 "custom/swaynotificationcenter"
                 "tray"
                 "group/taskbar-and-workspaces"
+                "group/clock-and-user"
               ];
 
               "group/idle-inhibitor-and-backlight" = {
@@ -315,7 +315,7 @@
               cpu = {
                 interval = 1; # 1 Second
 
-                format = "{usage}% ";
+                format = "{usage:02}% ";
 
                 tooltip = true;
 
@@ -367,7 +367,7 @@
               memory = {
                 interval = 1; # 1 Second
 
-                format = "{percentage}% ";
+                format = "{percentage:02}% ";
 
                 tooltip = true;
                 tooltip-format = "Used RAM: {used} GiB ({percentage}%)\nUsed Swap: {swapUsed} GiB ({swapPercentage}%)\nAvailable RAM: {avail} GiB\nAvailable Swap: {swapAvail} GiB";
@@ -397,8 +397,8 @@
                 format = "{bandwidthUpBytes} {bandwidthDownBytes}";
                 format-disconnected = "Disconnected 󱘖";
                 format-linked = "No IP 󰀦";
-                format-ethernet = "{bandwidthUpBytes}   {bandwidthDownBytes}";
-                format-wifi = "{bandwidthUpBytes}   {bandwidthDownBytes}";
+                format-ethernet = "{bandwidthUpBytes}  {bandwidthDownBytes}";
+                format-wifi = "{bandwidthUpBytes}  {bandwidthDownBytes}";
 
                 tooltip = true;
                 tooltip-format = "Interface: {ifname}\nGateway: {gwaddr}\nSubnet Mask: {netmask}\nCIDR Notation: {cidr}\nIP Address: {ipaddr}\nUp Speed: {bandwidthUpBytes}\nDown Speed: {bandwidthDownBytes}\nTotal Speed: {bandwidthTotalBytes}";
@@ -416,7 +416,7 @@
                 ];
                 drawer = {
                   click-to-reveal = false;
-                  transition-left-to-right = true;
+                  transition-left-to-right = false;
                   transition-duration = config.customOptions.factorOfTransitionDuration;
                 };
                 orientation = "inherit";
@@ -425,7 +425,7 @@
               clock = {
                 timezone = config.time.timeZone;
                 locale = "en_US";
-                interval = 1;
+                interval = 1; # 1 Second
 
                 format = "{:%I:%M}";
                 format-alt = "{:%a, %b %e}";
@@ -508,7 +508,7 @@
                   waves = 0
 
                   [color]
-                  background = '#1e1e2e'
+                  background = '#181825'
                   gradient = 1
                   gradient_color_1 = '#94e2d5'
                   gradient_color_2 = '#89dceb'
@@ -665,7 +665,6 @@
             #network,
             #clock,
             #user,
-            #cavaGLSL,
             #systemd-failed-units,
             #custom-swaynotificationcenter,
             #gamemode {
@@ -682,9 +681,12 @@
             #bluetooth,
             #load,
             #temperature,
-            #disk,
-            #user {
+            #disk {
               margin-left: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))}px;
+            }
+
+            #user {
+              margin-right: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))}px;
             }
 
             #backlight,
@@ -695,7 +697,6 @@
             #disk,
             #clock,
             #user,
-            #cavaGLSL,
             #custom-swaynotificationcenter {
               transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
             }
@@ -802,7 +803,6 @@
             #network:hover,
             #clock:hover,
             #user:hover,
-            #cavaGLSL:hover,
             #systemd-failed-units:hover,
             #custom-swaynotificationcenter:hover,
             #gamemode:hover {
@@ -831,6 +831,19 @@
               padding: 0px ${
                 pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))
               }px 0px ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))}px;
+            }
+
+            #workspaces button:first-child,
+            #taskbar button:first-child {
+              margin-left: 0px;
+            }
+
+            #workspaces button:last-child {
+              margin-right: 0px;
+            }
+
+            #taskbar button:last-child {
+              margin-right: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))}px;
             }
 
             button * {

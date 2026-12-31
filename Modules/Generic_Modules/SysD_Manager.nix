@@ -12,7 +12,7 @@ in
 
   config = {
     environment.systemPackages = [
-      sysdManagerFlake.packages.${config.nixpkgs.hostPlatform.system}.sysd-manager
+      # sysdManagerFlake.packages.${config.nixpkgs.hostPlatform.system}.sysd-manager # FIXME: Build Failure
     ];
   };
 }
