@@ -129,7 +129,6 @@ in
         jq
         karlender
         kdiff3
-        krapslog
         krename
         krita
         krita-plugin-gmic
@@ -143,7 +142,6 @@ in
         linux-exploit-suggester
         livecaptions
         lm_sensors
-        logtop
         lorem
         lsb-release
         lsof
@@ -195,7 +193,6 @@ in
         share-preview
         sherlock
         sleuthkit
-        smag
         songrec
         soundconverter
         speedtest

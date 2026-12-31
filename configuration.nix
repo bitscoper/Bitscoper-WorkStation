@@ -74,7 +74,7 @@
     ./Modules/Generic_Modules/Kubernetes+etcd+flannel+containerd.nix
     ./Modules/Generic_Modules/LibreOffice+Papers.nix
     ./Modules/Generic_Modules/LocalSend.nix
-    ./Modules/Generic_Modules/logrotate.nix
+    ./Modules/Generic_Modules/logrotate+Log_Helpers.nix
     ./Modules/Generic_Modules/Loupe+Nocturne+Cine.nix
     ./Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu+Proton+Gamepad.nix
     ./Modules/Generic_Modules/MariaDB.nix

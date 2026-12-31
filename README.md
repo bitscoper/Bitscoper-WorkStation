@@ -80,7 +80,7 @@ My NixOS Configuration
 - [Kubernetes, etcd, flannel, containerd](Modules/Generic_Modules/Kubernetes+etcd+flannel+containerd.nix)
 - [LibreOffice, Papers](Modules/Generic_Modules/LibreOffice+Papers.nix)
 - [LocalSend](Modules/Generic_Modules/LocalSend.nix)
-- [logrotate](Modules/Generic_Modules/logrotate.nix)
+- [logrotate, Log Helpers](Modules/Generic_Modules/logrotate+Log_Helpers.nix)
 - [Loupe, Nocturne, Cine](Modules/Generic_Modules/Loupe+Nocturne+Cine.nix)
 - [Lutris, GameMode, MangoHud, umu, Proton, Gamepad](Modules/Generic_Modules/Lutris+GameMode+MangoHud+umu+Proton+Gamepad.nix)
 - [MariaDB](Modules/Generic_Modules/MariaDB.nix)

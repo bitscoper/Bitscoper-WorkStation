@@ -12,8 +12,8 @@
     programs.waybar = {
       enable =
         !config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".programs.waybar.enable;
-      package = (
-        pkgs.waybar.override {
+      package =
+        (pkgs.waybar.override {
           cavaSupport = true;
           enableManpages = true;
           evdevSupport = true;
@@ -37,13 +37,57 @@
           withMediaPlayer = true;
 
           runTests = true;
-        }
-      );
+        }).overrideAttrs
+          (oldAttributes: {
+            buildInputs =
+              (oldAttributes.buildInputs or [ ])
+              ++ (with pkgs; [
+                libepoxy
+              ]);
+          });
     };
 
     home-manager.sharedModules = [
       {
         _class = "homeManager";
+
+        xdg.configFile = {
+          "cava/shaders/pass_through.vert" = {
+            enable = true;
+            force = true;
+
+            source = builtins.fetchurl {
+              url = "https://raw.githubusercontent.com/LukashonakV/cava/refs/heads/master/output/shaders/pass_through.vert";
+            };
+
+            target = "cava/shaders/pass_through.vert";
+            executable = false;
+          };
+
+          "cava/shaders/bar_spectrum.frag" = {
+            enable = true;
+            force = true;
+
+            text =
+              builtins.replaceStrings
+                [
+                  "y = 1.0 / u_resolution.y;"
+                ]
+                [
+                  ""
+                ]
+                (
+                  builtins.readFile (
+                    builtins.fetchurl {
+                      url = "https://raw.githubusercontent.com/LukashonakV/cava/refs/heads/master/output/shaders/bar_spectrum.frag";
+                    }
+                  )
+                );
+
+            target = "cava/shaders/bar_spectrum.frag";
+            executable = false;
+          };
+        };
 
         programs.waybar = {
           enable = true;
@@ -73,23 +117,24 @@
               spacing = builtins.floor (config.customOptions.factorOfSize / 2.0);
 
               modules-left = [
-                "group/idle-inhibitor-and-backlight"
-                "group/wireplumber-and-bluetooth"
+                "group/clock-and-user"
                 "battery"
                 "group/cpu-and-load-and-temperature"
                 "group/memory-and-disk"
+                "group/idle-inhibitor-and-backlight"
+                "group/wireplumber-and-bluetooth"
                 "network"
               ];
 
               modules-center = [
-                "group/clock-and-user"
+                "cava"
               ];
 
               modules-right = [
+                "gamemode"
                 "systemd-failed-units"
                 "custom/swaynotificationcenter"
                 "tray"
-                "gamemode"
                 "group/taskbar-and-workspaces"
               ];
 
@@ -331,7 +376,9 @@
               };
 
               disk = {
-                path = "/";
+                paths = [
+                  "/"
+                ];
                 unit = "GB";
                 interval = 1; # 1 Second
 
@@ -380,11 +427,11 @@
                 locale = "en_US";
                 interval = 1;
 
-                format = "{:%I:%M %p}";
-                format-alt = "{:%A, %B %d, %Y}";
+                format = "{:%I:%M}";
+                format-alt = "{:%a, %b %e}";
 
                 tooltip = true;
-                tooltip-format = "<tt><small>{calendar}</small></tt>";
+                tooltip-format = "{:%I:%M %p\n%A\n%B %d, %Y}\n\n<tt><small>{calendar}</small></tt>";
 
                 calendar = {
                   mode = "year";
@@ -409,6 +456,78 @@
                 icon = false;
 
                 open-on-click = false;
+              };
+
+              cava = {
+                hide_on_silence = false;
+                sleep_timer = 0;
+
+                method = "pipewire";
+                source = "auto";
+                sample_rate = 48000;
+                sample_bits = 32;
+
+                sdl_width = 64;
+                sdl_height = 8;
+                stereo = true;
+                reverse = false;
+
+                noise_reduction = 0.00;
+                monstercat = false;
+                waves = false;
+
+                sensitivity = 1;
+                autosense = 1;
+                framerate = 60;
+                bars = 64;
+
+                cava_config = pkgs.writeText "cavaForWaybar.conf" ''
+                  [input]
+                  method = pipewire
+                  source = auto
+                  virtual = 1
+                  active = 1
+                  remix = 1
+                  sample_rate = 48000
+                  sample_bits = 32
+
+                  [output]
+                  method = sdl_glsl
+                  sdl_width = 64
+                  sdl_height = 8
+                  vertex_shader = pass_through.vert
+                  fragment_shader = bar_spectrum.frag
+                  sdl_glsl_gain = 100
+                  continuous_rendering = 1
+                  channels = stereo
+                  reverse = 0
+
+                  [smoothing]
+                  noise_reduction = 0
+                  monstercat = 0
+                  waves = 0
+
+                  [color]
+                  background = '#1e1e2e'
+                  gradient = 1
+                  gradient_color_1 = '#94e2d5'
+                  gradient_color_2 = '#89dceb'
+                  gradient_color_3 = '#74c7ec'
+                  gradient_color_4 = '#89b4fa'
+                  gradient_color_5 = '#cba6f7'
+                  gradient_color_6 = '#f5c2e7'
+                  gradient_color_7 = '#eba0ac'
+                  gradient_color_8 = '#f38ba8'
+
+                  [general]
+                  sleep_timer = 0
+                  sensitivity = 1
+                  autosens = 1
+                  framerate = 60
+                  bars = 64
+                '';
+
+                actions.on-click-right = "mode";
               };
 
               systemd-failed-units = {
@@ -463,11 +582,11 @@
 
                 use-icon = false;
                 glyph = "󰊗";
-                format = "{glyph} {count}";
-                format-alt = "Games: {count}";
+                format = "{glyph}";
+                format-alt = "{count} {glyph}";
 
                 tooltip = true;
-                tooltip-format = "Games Running: {count}";
+                tooltip-format = "{count} Games";
               };
 
               "group/taskbar-and-workspaces" = {
@@ -546,6 +665,7 @@
             #network,
             #clock,
             #user,
+            #cavaGLSL,
             #systemd-failed-units,
             #custom-swaynotificationcenter,
             #gamemode {
@@ -575,6 +695,7 @@
             #disk,
             #clock,
             #user,
+            #cavaGLSL,
             #custom-swaynotificationcenter {
               transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
             }
@@ -681,6 +802,7 @@
             #network:hover,
             #clock:hover,
             #user:hover,
+            #cavaGLSL:hover,
             #systemd-failed-units:hover,
             #custom-swaynotificationcenter:hover,
             #gamemode:hover {

@@ -35,19 +35,15 @@
 
       authorizedKeysInHomedir = true;
 
-      settings =
-        let
-          banner = pkgs.writeText "opesshBanner.txt" "${config.networking.fqdn}";
-        in
-        {
-          Banner = pkgs.lib.toString banner;
-          LogLevel = "ERROR";
-          PasswordAuthentication = true;
-          PermitRootLogin = "no";
-          StrictModes = true;
-          UseDns = true;
-          X11Forwarding = config.programs.hyprland.xwayland.enable;
-        };
+      settings = {
+        Banner = pkgs.lib.toString (pkgs.writeText "opesshBanner.txt" "${config.networking.fqdn}");
+        LogLevel = "ERROR";
+        PasswordAuthentication = true;
+        PermitRootLogin = "no";
+        StrictModes = true;
+        UseDns = true;
+        X11Forwarding = config.programs.hyprland.xwayland.enable;
+      };
 
       openFirewall = true;
     };

@@ -1,6 +1,7 @@
 # By Abdullah As-Sadeed
 
 {
+  pkgs,
   ...
 }:
 {
@@ -13,5 +14,12 @@
       allowNetworking = true;
       checkConfig = true;
     };
+
+    environment.systemPackages = with pkgs; [
+      krapslog
+      logdy
+      logtop
+      smag
+    ];
   };
 }
