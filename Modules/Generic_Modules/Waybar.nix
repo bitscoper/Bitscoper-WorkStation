@@ -138,6 +138,129 @@
                 "group/clock-and-user"
               ];
 
+              battery = {
+                design-capacity = false;
+                weighted-average = true;
+                interval = 1; # 1 Second
+
+                full-at = 100;
+                states = {
+                  warning = 25;
+                  critical = 10;
+                };
+
+                format = "{capacity}% {icon}";
+                format-plugged = "{capacity}% ";
+                format-charging = "{capacity}% ";
+                format-full = "{capacity}% {icon}";
+                format-alt = "{time} {icon}";
+                format-time = "{H} h {m} min";
+                format-icons = [
+                  ""
+                  ""
+                  ""
+                  ""
+                  ""
+                ]; # Only 5 icons are available.
+
+                tooltip = true;
+                tooltip-format = "Capacity: {capacity}%\nPower: {power} W\n{timeTo}\nCycles: {cycles}\nHealth: {health}%";
+
+                on-click = "uwsm-app -- org.gnome.Resources.desktop";
+              };
+
+              "group/cpu-and-load-and-temperature" = {
+                modules = [
+                  "cpu"
+                  "load"
+                  "temperature"
+                ];
+                drawer = {
+                  click-to-reveal = false;
+                  transition-left-to-right = true;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
+                };
+                orientation = "inherit";
+              };
+
+              cpu = {
+                interval = 1; # 1 Second
+
+                format = "{usage:02}% ";
+
+                tooltip = true;
+
+                on-click = "uwsm-app -- org.gnome.Resources.desktop";
+              };
+
+              load = {
+                interval = 1; # 1 Second
+
+                format = "{} "; # {} = {load1}
+
+                tooltip = true;
+
+                on-click = "uwsm-app -- org.gnome.Resources.desktop";
+              };
+
+              temperature = {
+                interval = 1; # 1 Second
+
+                format = "{temperatureC}°C {icon}";
+                format-critical = "{temperatureC}°C {icon}";
+                format-icons = [
+                  ""
+                  ""
+                  ""
+                  ""
+                  ""
+                ]; # Only 5 icons are available.
+
+                tooltip = true;
+                tooltip-format = "{temperatureF}°F\n{temperatureK}K";
+
+                on-click = "uwsm-app -- org.gnome.Resources.desktop";
+              };
+
+              "group/memory-and-disk" = {
+                modules = [
+                  "memory"
+                  "disk"
+                ];
+                drawer = {
+                  click-to-reveal = false;
+                  transition-left-to-right = true;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
+                };
+                orientation = "inherit";
+              };
+
+              memory = {
+                interval = 1; # 1 Second
+
+                format = "{percentage:02}% ";
+
+                tooltip = true;
+                tooltip-format = "Used RAM: {used} GiB ({percentage}%)\nUsed Swap: {swapUsed} GiB ({swapPercentage}%)\nAvailable RAM: {avail} GiB\nAvailable Swap: {swapAvail} GiB";
+
+                on-click = "uwsm-app -- org.gnome.Resources.desktop";
+              };
+
+              disk = {
+                paths = [
+                  "/"
+                ];
+                unit = "GB";
+                interval = 1; # 1 Second
+
+                format = "{percentage_used}% 󰋊";
+
+                tooltip = true;
+                tooltip-format = "Total: {specific_total} GB\nUsed: {specific_used} GB ({percentage_used}%)\nFree: {specific_free} GB ({percentage_free}%)";
+
+                on-click = "uwsm-app -- org.gnome.Resources.desktop";
+              };
+
               "group/idle-inhibitor-and-backlight" = {
                 modules = [
                   "idle_inhibitor"
@@ -267,129 +390,6 @@
                 on-click = "uwsm-app -- blueman-manager.desktop";
               };
 
-              battery = {
-                design-capacity = false;
-                weighted-average = true;
-                interval = 1; # 1 Second
-
-                full-at = 100;
-                states = {
-                  warning = 25;
-                  critical = 10;
-                };
-
-                format = "{capacity}% {icon}";
-                format-plugged = "{capacity}% ";
-                format-charging = "{capacity}% ";
-                format-full = "{capacity}% {icon}";
-                format-alt = "{time} {icon}";
-                format-time = "{H} h {m} min";
-                format-icons = [
-                  ""
-                  ""
-                  ""
-                  ""
-                  ""
-                ]; # Only 5 icons are available.
-
-                tooltip = true;
-                tooltip-format = "Capacity: {capacity}%\nPower: {power} W\n{timeTo}\nCycles: {cycles}\nHealth: {health}%";
-
-                on-click = "uwsm-app -- org.gnome.Resources.desktop";
-              };
-
-              "group/cpu-and-load-and-temperature" = {
-                modules = [
-                  "cpu"
-                  "load"
-                  "temperature"
-                ];
-                drawer = {
-                  click-to-reveal = false;
-                  transition-left-to-right = true;
-                  transition-duration = config.customOptions.factorOfTransitionDuration;
-                };
-                orientation = "inherit";
-              };
-
-              cpu = {
-                interval = 1; # 1 Second
-
-                format = "{usage:02}% ";
-
-                tooltip = true;
-
-                on-click = "uwsm-app -- org.gnome.Resources.desktop";
-              };
-
-              load = {
-                interval = 1; # 1 Second
-
-                format = "{} "; # {} = {load1}
-
-                tooltip = true;
-
-                on-click = "uwsm-app -- org.gnome.Resources.desktop";
-              };
-
-              temperature = {
-                interval = 1; # 1 Second
-
-                format = "{temperatureC}°C {icon}";
-                format-critical = "{temperatureC}°C {icon}";
-                format-icons = [
-                  ""
-                  ""
-                  ""
-                  ""
-                  ""
-                ]; # Only 5 icons are available.
-
-                tooltip = true;
-                tooltip-format = "{temperatureF}°F\n{temperatureK}K";
-
-                on-click = "uwsm-app -- org.gnome.Resources.desktop";
-              };
-
-              "group/memory-and-disk" = {
-                modules = [
-                  "memory"
-                  "disk"
-                ];
-                drawer = {
-                  click-to-reveal = false;
-                  transition-left-to-right = true;
-                  transition-duration = config.customOptions.factorOfTransitionDuration;
-                };
-                orientation = "inherit";
-              };
-
-              memory = {
-                interval = 1; # 1 Second
-
-                format = "{percentage:02}% ";
-
-                tooltip = true;
-                tooltip-format = "Used RAM: {used} GiB ({percentage}%)\nUsed Swap: {swapUsed} GiB ({swapPercentage}%)\nAvailable RAM: {avail} GiB\nAvailable Swap: {swapAvail} GiB";
-
-                on-click = "uwsm-app -- org.gnome.Resources.desktop";
-              };
-
-              disk = {
-                paths = [
-                  "/"
-                ];
-                unit = "GB";
-                interval = 1; # 1 Second
-
-                format = "{percentage_used}% 󰋊";
-
-                tooltip = true;
-                tooltip-format = "Total: {specific_total} GB\nUsed: {specific_used} GB ({percentage_used}%)\nFree: {specific_free} GB ({percentage_free}%)";
-
-                on-click = "uwsm-app -- org.gnome.Resources.desktop";
-              };
-
               network = {
                 family = "ipv4_6";
                 interval = 1; # 1 Second
@@ -407,55 +407,6 @@
                 tooltip-format-wifi = "Interface: {ifname}\nESSID: {essid}\nFrequency: {frequency} GHz\nStrength: {signaldBm} dBm ({signalStrength}%)\nGateway: {gwaddr}\nSubnet Mask: {netmask}\nCIDR Notation: {cidr}\nIP Address: {ipaddr}\nUp Speed: {bandwidthUpBytes}\nDown Speed: {bandwidthDownBytes}\nTotal Speed: {bandwidthTotalBytes}";
 
                 on-click = "uwsm-app -- org.gnome.Resources.desktop";
-              };
-
-              "group/clock-and-user" = {
-                modules = [
-                  "clock"
-                  "user"
-                ];
-                drawer = {
-                  click-to-reveal = false;
-                  transition-left-to-right = false;
-                  transition-duration = config.customOptions.factorOfTransitionDuration;
-                };
-                orientation = "inherit";
-              };
-
-              clock = {
-                timezone = config.time.timeZone;
-                locale = "en_US";
-                interval = 1; # 1 Second
-
-                format = "{:%I:%M}";
-                format-alt = "{:%a, %b %e}";
-
-                tooltip = true;
-                tooltip-format = "{:%I:%M %p\n%A\n%B %d, %Y}\n\n<tt><small>{calendar}</small></tt>";
-
-                calendar = {
-                  mode = "year";
-                  mode-mon-col = 3;
-                  weeks-pos = "right";
-
-                  format = {
-                    months = "<b>{}</b>";
-                    days = "{}";
-                    weekdays = "<b>{}</b>";
-                    weeks = "<i>{:%U}</i>";
-                    today = "<u>{}</u>";
-                  };
-                };
-              };
-
-              user = {
-                interval = 1; # 1 Second
-
-                format = "{work_d}:{work_H}:{work_M}:{work_S} ";
-
-                icon = false;
-
-                open-on-click = false;
               };
 
               cava = {
@@ -530,6 +481,18 @@
                 actions.on-click-right = "mode";
               };
 
+              gamemode = {
+                hide-not-running = true;
+
+                use-icon = false;
+                glyph = "󰊗";
+                format = "{glyph}";
+                format-alt = "{count} {glyph}";
+
+                tooltip = true;
+                tooltip-format = "{count} Games";
+              };
+
               systemd-failed-units = {
                 system = true;
                 user = true;
@@ -577,18 +540,6 @@
                 spacing = builtins.floor (config.customOptions.factorOfSize / 2.0);
               };
 
-              gamemode = {
-                hide-not-running = true;
-
-                use-icon = false;
-                glyph = "󰊗";
-                format = "{glyph}";
-                format-alt = "{count} {glyph}";
-
-                tooltip = true;
-                tooltip-format = "{count} Games";
-              };
-
               "group/taskbar-and-workspaces" = {
                 modules = [
                   "hyprland/workspaces"
@@ -629,6 +580,55 @@
 
                 on-click = "hyprctl dispatch \"hl.dsp.focus({ workspace = <id> })\"";
               };
+
+              "group/clock-and-user" = {
+                modules = [
+                  "clock"
+                  "user"
+                ];
+                drawer = {
+                  click-to-reveal = false;
+                  transition-left-to-right = false;
+                  transition-duration = config.customOptions.factorOfTransitionDuration;
+                };
+                orientation = "inherit";
+              };
+
+              clock = {
+                timezone = config.time.timeZone;
+                locale = "en_US";
+                interval = 1; # 1 Second
+
+                format = "{:%I:%M}";
+                format-alt = "{:%a, %b %e}";
+
+                tooltip = true;
+                tooltip-format = "{:%I:%M %p\n%A\n%B %d, %Y}\n\n<tt><small>{calendar}</small></tt>";
+
+                calendar = {
+                  mode = "year";
+                  mode-mon-col = 3;
+                  weeks-pos = "right";
+
+                  format = {
+                    months = "<b>{}</b>";
+                    days = "{}";
+                    weekdays = "<b>{}</b>";
+                    weeks = "<i>{:%U}</i>";
+                    today = "<u>{}</u>";
+                  };
+                };
+              };
+
+              user = {
+                interval = 1; # 1 Second
+
+                format = "{work_d}:{work_H}:{work_M}:{work_S} ";
+
+                icon = false;
+
+                open-on-click = false;
+              };
             };
           };
 
@@ -652,22 +652,22 @@
               margin-left: 0px;
             }
 
-            #idle_inhibitor,
-            #backlight,
-            #wireplumber,
-            #bluetooth,
             #battery,
             #cpu,
             #load,
             #temperature,
             #memory,
             #disk,
+            #idle_inhibitor,
+            #backlight,
+            #wireplumber,
+            #bluetooth,
             #network,
-            #clock,
-            #user,
+            #gamemode,
             #systemd-failed-units,
             #custom-swaynotificationcenter,
-            #gamemode {
+            #clock,
+            #user {
               border: 1px solid @surface1;
               border-radius: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize * 2.0))}px;
               background-color: @mantle;
@@ -677,11 +677,11 @@
               color: @lavender;
             }
 
-            #backlight,
-            #bluetooth,
             #load,
             #temperature,
-            #disk {
+            #disk,
+            #backlight,
+            #bluetooth {
               margin-left: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))}px;
             }
 
@@ -689,26 +689,51 @@
               margin-right: ${pkgs.lib.toString (builtins.floor (config.customOptions.factorOfSize / 2.0))}px;
             }
 
-            #backlight,
             #cpu,
             #load,
             #temperature,
             #memory,
             #disk,
+            #backlight,
+            #custom-swaynotificationcenter,
             #clock,
-            #user,
-            #custom-swaynotificationcenter {
+            #user {
               transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
             }
 
+            #battery,
             #idle_inhibitor,
             #wireplumber,
             #bluetooth,
-            #battery,
             #network,
-            #systemd-failed-units,
-            #gamemode {
+            #gamemode,
+            #systemd-failed-units {
               transition: background-color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms, color ${pkgs.lib.toString config.customOptions.factorOfTransitionDuration}ms;
+            }
+
+            #battery.critical {
+              color: @red;
+            }
+
+            #battery.warning {
+              color: @mauve;
+            }
+
+            #battery.charging {
+              color: @blue;
+            }
+
+            #battery.full,
+            #battery.plugged {
+              color: @lavender;
+            }
+
+            #temperature.warning {
+              color: @mauve;
+            }
+
+            #temperature.critical {
+              color: @red;
             }
 
             #idle_inhibitor.deactivated {
@@ -742,31 +767,6 @@
               color: @blue;
             }
 
-            #battery.critical {
-              color: @red;
-            }
-
-            #battery.warning {
-              color: @mauve;
-            }
-
-            #battery.charging {
-              color: @blue;
-            }
-
-            #battery.full,
-            #battery.plugged {
-              color: @lavender;
-            }
-
-            #temperature.warning {
-              color: @mauve;
-            }
-
-            #temperature.critical {
-              color: @red;
-            }
-
             #network.disabled,
             #network.disconnected,
             #network.linked {
@@ -778,6 +778,10 @@
               color: @lavender;
             }
 
+            #gamemode.running {
+              color: @blue;
+            }
+
             #systemd-failed-units.degraded {
               color: @red;
             }
@@ -786,26 +790,22 @@
               color: @lavender;
             }
 
-            #gamemode.running {
-              color: @blue;
-            }
-
-            #idle_inhibitor:hover,
-            #backlight:hover,
-            #wireplumber:hover,
-            #bluetooth:hover,
             #battery:hover,
             #cpu:hover,
             #load:hover,
             #temperature:hover,
             #memory:hover,
             #disk:hover,
+            #idle_inhibitor:hover,
+            #backlight:hover,
+            #wireplumber:hover,
+            #bluetooth:hover,
             #network:hover,
-            #clock:hover,
-            #user:hover,
+            #gamemode:hover,
             #systemd-failed-units:hover,
             #custom-swaynotificationcenter:hover,
-            #gamemode:hover {
+            #clock:hover,
+            #user:hover {
               background-color: @surface0;
             }
 
