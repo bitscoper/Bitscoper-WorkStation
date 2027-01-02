@@ -11,9 +11,9 @@
   config = {
     boot.extraModulePackages = with config.boot.kernelPackages; [
       # openafs # FIXME: Build Failure
-      # zfs_unstable # BUG: Marked as Broken
       apfs
       bcachefs
+      zfs_unstable
     ];
 
     networking.hostId = builtins.substring 0 8 (builtins.hashString "sha256" config.networking.fqdn);

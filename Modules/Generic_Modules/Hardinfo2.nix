@@ -61,7 +61,7 @@
                 pkgs.runCommand "${key}_from_Hardinfo2_Desktop_File" { } ''
                   set -euo pipefail
 
-                  ${pkgs.lib.getExe pkgs.python314FreeThreading} - << 'EOF' > $out
+                  ${pkgs.lib.getExe pkgs.python315} - << 'EOF' > $out
                   import configparser
 
                   parser = configparser.ConfigParser(strict=False)

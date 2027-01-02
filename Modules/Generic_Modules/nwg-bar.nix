@@ -13,7 +13,7 @@
       (final: previous: {
         nwg-bar = previous.nwg-bar.overrideAttrs (oldAttributes: {
           postPatch = (oldAttributes.postPatch or "") + ''
-            ${pkgs.lib.getExe pkgs.python314FreeThreading} - <<'PY'
+            ${pkgs.lib.getExe pkgs.python315} - <<'PY'
             from pathlib import Path
 
             path = Path("main.go")

@@ -16,8 +16,8 @@
         visible = true;
         readOnly = false;
         description = "Name of Preferred Sans-serif Font";
-        default = "NotoSans Nerd Font";
-        example = "NotoSans Nerd Font";
+        default = "Noto Sans";
+        example = "Noto Sans";
       };
 
       serif = pkgs.lib.mkOption {
@@ -26,18 +26,8 @@
         visible = true;
         readOnly = false;
         description = "Name of Preferred Serif Font";
-        default = "NotoSerif Nerd Font";
-        example = "NotoSerif Nerd Font";
-      };
-
-      monospace = pkgs.lib.mkOption {
-        type = pkgs.lib.types.str;
-        internal = false;
-        visible = true;
-        readOnly = false;
-        description = "Name of Preferred Monospace Font";
-        default = "NotoMono Nerd Font Mono";
-        example = "NotoMono Nerd Font Mono";
+        default = "Noto Serif";
+        example = "Noto Serif";
       };
 
       emoji = pkgs.lib.mkOption {
@@ -49,6 +39,16 @@
         default = "Noto Color Emoji";
         example = "Noto Color Emoji";
       };
+
+      monospace = pkgs.lib.mkOption {
+        type = pkgs.lib.types.str;
+        internal = false;
+        visible = true;
+        readOnly = false;
+        description = "Name of Preferred Monospace Font";
+        default = "NotoMono Nerd Font Mono";
+        example = "NotoMono Nerd Font Mono";
+      };
     };
   };
 
@@ -56,8 +56,8 @@
     customOptions.namesOfPreferredFonts = {
       sansSerif = "NotoSans Nerd Font";
       serif = "NotoSerif Nerd Font";
-      monospace = "NotoMono Nerd Font Mono";
       emoji = "Noto Color Emoji";
+      monospace = "NotoMono Nerd Font Mono";
     };
 
     fonts = {
@@ -69,11 +69,10 @@
           noto-fonts
           noto-fonts-cjk-sans
           noto-fonts-cjk-serif
-          noto-fonts-color-emoji
           noto-fonts-lgc-plus
-        ]
-        ++ [
-          config.home-manager.users."${config.customOptions.usernameOfTheNormalUser}".gtk.font.package
+          noto-fonts-color-emoji
+
+          nerd-fonts.noto
         ]
         ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
           with pkgs;
@@ -90,10 +89,6 @@
         cache32Bit = true;
 
         defaultFonts = {
-          monospace = [
-            config.customOptions.namesOfPreferredFonts.monospace
-          ];
-
           sansSerif = [
             config.customOptions.namesOfPreferredFonts.sansSerif
           ];
@@ -104,6 +99,10 @@
 
           emoji = [
             config.customOptions.namesOfPreferredFonts.emoji
+          ];
+
+          monospace = [
+            config.customOptions.namesOfPreferredFonts.monospace
           ];
         };
 
@@ -143,7 +142,7 @@
         gtk = {
           font = {
             name = config.customOptions.namesOfPreferredFonts.sansSerif;
-            package = pkgs.nerd-fonts.noto;
+            package = pkgs.noto-fonts;
             size = builtins.floor (config.customOptions.factorOfSize * 1.5);
           };
 
