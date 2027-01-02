@@ -61,9 +61,9 @@
     hardware.block.scheduler."mmcblk[0-9]*" = "bfq";
 
     environment.systemPackages = with pkgs; [
+      # mmc-utils # FIXME: Build Failure
       f3
       f3-qt
-      mmc-utils
       rpi-imager
     ];
   };

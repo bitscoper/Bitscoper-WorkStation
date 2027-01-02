@@ -22,7 +22,7 @@ in
     environment.systemPackages =
       with pkgs;
       [
-        # metadata-cleaner # FIXME: Build Failure
+        # packet # FIXME: Build Failure
         acl
         acpica-tools
         acpidump-all
@@ -151,6 +151,7 @@ in
         lyx
         macchanger
         memtester
+        metadata-cleaner
         metronome
         mfcuk
         mfoc
@@ -164,7 +165,6 @@ in
         openai-whisper
         openssl
         otree
-        packet
         paleta
         paper-clip
         patchelf
@@ -331,7 +331,7 @@ in
       ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (
         with pkgs;
         [
-          megasync # Open Source
+          # megasync # Open Source # FIXME: Build Failure
         ]
       );
   };

@@ -35,7 +35,6 @@
         dmidecode
         efibootmgr
         efivar
-        fwupd-efi
         gnome-firmware
         mokutil
         uefitool

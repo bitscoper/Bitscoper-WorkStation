@@ -40,11 +40,11 @@
               ];
             };
 
-            markitdown-mcp = {
-              enabled = true;
+            # markitdown-mcp = {
+            #   enabled = true;
 
-              command = pkgs.lib.getExe pkgs.markitdown-mcp;
-            };
+            #   command = pkgs.lib.getExe pkgs.markitdown-mcp;
+            # }; # FIXME: Build Failure
 
             mcp-k8s-go = {
               enabled = true;
@@ -103,11 +103,11 @@
     ];
 
     environment.systemPackages = with pkgs; [
+      # markitdown-mcp # FIXME: Build Failure
       codebase-memory-mcp
       fastcrw
       firefox-devtools-mcp
       markitdown
-      markitdown-mcp
       mcp-k8s-go
       mcp-nixos
       mcp-server-fetch

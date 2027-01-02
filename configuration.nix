@@ -93,7 +93,7 @@
     ./Modules/Generic_Modules/nwg-bar.nix
     ./Modules/Generic_Modules/nwg-drawer.nix
     ./Modules/Generic_Modules/Ollama.nix
-    ./Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix
+    ./Modules/Generic_Modules/Open_Broadcaster_Software_Studio+Video4Linux2.nix
     ./Modules/Generic_Modules/OpenSSH.nix
     ./Modules/Generic_Modules/PHP.nix
     ./Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix

@@ -41,7 +41,6 @@
                 # decimal # BUG: Marked as Broken
                 # gnupg # BUG: Marked as Broken
                 # imap # BUG: Marked as Broken
-                # inotify # FIXME: Build Failure
                 # memprof # FIXME: Build Failure
                 # xdebug # BUG: Marked as Broken
                 # yaml # BUG: Marked as Broken
@@ -57,6 +56,7 @@
                 ftp
                 iconv
                 imagick
+                inotify
                 intl
                 mailparse
                 mbstring

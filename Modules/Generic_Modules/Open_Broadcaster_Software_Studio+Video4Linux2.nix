@@ -64,5 +64,9 @@
         }; # Settings > Appearance > Theme, Style
       }
     ];
+
+    environment.systemPackages = with pkgs; [
+      v4l-utils # Includes edid-decode
+    ];
   };
 }

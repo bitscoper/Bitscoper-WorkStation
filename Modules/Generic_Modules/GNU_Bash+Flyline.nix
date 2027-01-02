@@ -62,8 +62,6 @@
               export PS1="''${PS1#$'\n'}"
               export PS1="''${PS1#\\n}"
 
-              export RPS1='\e[38;2;69;71;90m \T\e[0m'
-
               export PROMPT_RULER=$'\e[38;2;69;71;90m─\e[0m'
 
               _restore_prompt_ruler() {

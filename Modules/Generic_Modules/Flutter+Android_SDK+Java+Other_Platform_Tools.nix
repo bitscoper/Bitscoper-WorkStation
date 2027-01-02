@@ -74,14 +74,15 @@ in
       systemPackages =
         with pkgs;
         [
+          # cmake-lint # FIXME: Build Failure
           # darling-dmg # BUG: Marked as Broken
           # python314Packages.pymobiledevice3 # BUG: Marked as Broken
+          # trueseeing # FIXME: Build Failure
           aapt
           clang_22
           clang-analyzer
           clang-tools
           cmake-format
-          cmake-lint
           flutter
           msitools
           ninja
@@ -93,7 +94,6 @@ in
           swift
           swift-format
           swiftpm
-          trueseeing
           zenity
 
           (cmake.override {

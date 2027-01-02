@@ -40,7 +40,6 @@
               coolbear.systemd-unit-file
               cweijan.vscode-database-client2
               davidanson.vscode-markdownlint
-              davidlday.languagetool-linter
               dbaeumer.vscode-eslint
               dendron.adjust-heading-level
               docker.docker
@@ -54,7 +53,6 @@
               gruntfuggly.todo-tree
               hars.cppsnippets
               hbenl.vscode-test-explorer
-              humao.rest-client
               ibm.output-colorizer
               iciclesoft.workspacesort
               iliazeus.vscode-ansi

@@ -11,33 +11,49 @@
   _class = "nixos";
 
   options = {
-    customOptions.hardwareSpecificConfiguration.screen = {
-      width = pkgs.lib.mkOption {
+    customOptions.hardwareSpecificConfiguration = {
+      generationOfIntelCpu = pkgs.lib.mkOption {
         type = pkgs.lib.types.int;
         internal = false;
         visible = true;
         readOnly = false;
-        description = "Width of Screen";
-        default = 1920;
-        example = 1920;
+        description = "Generation of Intel CPU";
+        default = 11;
+        example = 11;
       };
 
-      height = pkgs.lib.mkOption {
-        type = pkgs.lib.types.int;
-        internal = false;
-        visible = true;
-        readOnly = false;
-        description = "Height of Screen";
-        default = 1080;
-        example = 1080;
+      screen = {
+        width = pkgs.lib.mkOption {
+          type = pkgs.lib.types.int;
+          internal = false;
+          visible = true;
+          readOnly = false;
+          description = "Width of Screen";
+          default = 1920;
+          example = 1920;
+        };
+
+        height = pkgs.lib.mkOption {
+          type = pkgs.lib.types.int;
+          internal = false;
+          visible = true;
+          readOnly = false;
+          description = "Height of Screen";
+          default = 1080;
+          example = 1080;
+        };
       };
     };
   };
 
   config = {
-    customOptions.hardwareSpecificConfiguration.screen = {
-      width = 1920;
-      height = 1080;
+    customOptions.hardwareSpecificConfiguration = {
+      generationOfIntelCpu = 11;
+
+      screen = {
+        width = 1920;
+        height = 1080;
+      };
     };
 
     nixpkgs.hostPlatform.system = "x86_64-linux";

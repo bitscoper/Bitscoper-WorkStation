@@ -10,7 +10,7 @@
 
   config = {
     environment.systemPackages = with pkgs; [
-      carburetor
+      # carburetor # FIXME: Build Failure
       onionshare-gui
 
       (tor-browser.override {

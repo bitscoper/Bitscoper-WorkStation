@@ -127,12 +127,6 @@
       }
     ];
 
-    environment = {
-      systemPackages = with pkgs; [
-        hyprland-qt-support
-      ];
-
-      sessionVariables.QT_QPA_PLATFORM = "wayland";
-    };
+    environment.sessionVariables.QT_QPA_PLATFORM = "wayland";
   };
 }

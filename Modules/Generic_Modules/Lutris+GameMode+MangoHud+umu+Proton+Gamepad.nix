@@ -134,7 +134,7 @@ in
         [
           evtest
           evtest-qt
-          linuxConsoleTools
+          linuxconsoletools
           protonup-qt
         ]
         ++ pkgs.lib.optionals config.nixpkgs.config.allowUnfree (

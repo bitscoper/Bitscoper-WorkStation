@@ -664,8 +664,6 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      hyprland-protocols
-
       (nwg-displays.override {
         hyprlandSupport = config.programs.hyprland.enable;
       })

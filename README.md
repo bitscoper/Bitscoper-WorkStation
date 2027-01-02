@@ -99,7 +99,7 @@ My NixOS Configuration
 - [nwg-bar](Modules/Generic_Modules/nwg-bar.nix)
 - [nwg-drawer](Modules/Generic_Modules/nwg-drawer.nix)
 - [Ollama](Modules/Generic_Modules/Ollama.nix)
-- [Open Broadcaster Software Studio](Modules/Generic_Modules/Open_Broadcaster_Software_Studio.nix)
+- [Open Broadcaster Software Studio, Video4Linux2](Modules/Generic_Modules/Open_Broadcaster_Software_Studio+Video4Linux2.nix)
 - [OpenSSH](Modules/Generic_Modules/OpenSSH.nix)
 - [PHP](Modules/Generic_Modules/PHP.nix)
 - [PipeWire, WirePlumber, Easy Effects, Real Time Audio](Modules/Generic_Modules/PipeWire+WirePlumber+Easy_Effects+Real_Time_Audio.nix)

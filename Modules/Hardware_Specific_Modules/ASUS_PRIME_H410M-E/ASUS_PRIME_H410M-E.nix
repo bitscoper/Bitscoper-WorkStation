@@ -10,7 +10,21 @@
 {
   _class = "nixos";
 
+  options = {
+    customOptions.hardwareSpecificConfiguration.generationOfIntelCpu = pkgs.lib.mkOption {
+      type = pkgs.lib.types.int;
+      internal = false;
+      visible = true;
+      readOnly = false;
+      description = "Generation of Intel CPU";
+      default = 10;
+      example = 10;
+    };
+  };
+
   config = {
+    customOptions.hardwareSpecificConfiguration.generationOfIntelCpu = 10;
+
     nixpkgs.hostPlatform.system = "x86_64-linux";
 
     boot = {
@@ -48,7 +62,7 @@
 
       graphics = {
         extraPackages = with pkgs; [
-          # intel-media-sdk # BUG: Marked as Vulnerable
+          # intel-media-sdk # BUG: Marked as Insecure
           intel-compute-runtime-legacy1
           intel-media-driver
         ];

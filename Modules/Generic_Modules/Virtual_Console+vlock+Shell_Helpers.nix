@@ -27,13 +27,14 @@
     boot.consoleLogLevel = 4; # 4 = KERN_WARNING
 
     environment.systemPackages = with pkgs; [
+      vlock
+
       daemon
       parallel-full
       poop # POOP = Performance Optimizer Observation Platform
       time
       tsukae
       undollar
-      vlock
       which
     ];
 
